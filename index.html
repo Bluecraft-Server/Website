@@ -1,0 +1,1610 @@
+<!--
+// ______  _                                   __  _   
+// | ___ \| |                                 / _|| |  
+// | |_/ /| | _   _   ___   ___  _ __   __ _ | |_ | |_ 
+// | ___ \| || | | | / _ \ / __|| '__| / _` ||  _|| __|
+// | |_/ /| || |_| ||  __/| (__ | |   | (_| || |  | |_ 
+// \____/ |_| \__,_| \___| \___||_|    \__,_||_|   \__|
+//                                                     
+//
+//我爱初音未来!我爱初音未来!我爱初音未来!我爱初音未来!我爱初音未来!
+// 如果你会前端开发，请加入我们！这对我们有极大的帮助！
+// QQ群：555822991  
+// 老师公益服很累的，我们就讨口饭吃
+// 原生框架真难写
+// 还请高抬贵手，不要DDOS我们，  ~(>_<~)
+// 特别感谢：
+// 盒盒Note_Block
+// KFACBT
+// MZCompute GmbH.
+// Layaot
+//
+-->
+
+<!doctype html>
+<html lang="zh_CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="这里是Bluecraft服务器的官网哟！" name="description">
+    <meta content="Bluecraft管理组" name="author">
+    <title>欢迎来到Bluecraft!</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="./images/logo.ico" rel="icon">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;400;700&display=swap" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/bluecraft.css" rel="stylesheet">
+    <link href="css/style.css?v=20261211" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="css/range.css" rel="stylesheet">
+    <link href="css/mascot.css" rel="stylesheet">
+    <link href="css/hardware.css?v=20261207" rel="stylesheet">
+    <link href="css/navbar.css?v=20261207c" rel="stylesheet">
+    <style>
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header class="site-header">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-lg-12 col-12 d-flex flex-wrap">
+                    <p class="d-flex me-4 mb-0">
+                        <strong class="text-dark"><a style="color: azure;">欢迎来到Bluecraft!</a></strong>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <nav class="navbar navbar-expand-lg bc-navbar" id="bcNavbar">
+        <div class="container rounded-5">
+            <div class="bc-brand-wrap">
+                <a class="navbar-brand" href="#section_1">
+                    <img alt="Bluecraft Logo" class="logo-image" src="./images/BluecraftLogo.svg" loading="lazy" decoding="async">
+                </a>
+            </div>
+
+            <a class="btn custom-btn d-lg-none ms-auto me-4"
+               href="https://qm.qq.com/cgi-bin/qm/qr?k=Bj137bEZihI3Bt1LpopIG0ZwvwWbBA7r&jump_from=webapi&authKey=tRbFjScgGBaj5GoFt5/I0Z4fhw885oAq8GPoQ6+ZhnNnXb1i5QRmc5Cg6cZ0mTXo">点我入群</a>
+            <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
+                    class="navbar-toggler"
+                    data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center ms-auto me-lg-4 text-center">
+                    <span class="bc-nav-indicator" aria-hidden="true"></span>
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_1">主页</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_2">关于</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#mascot">看板娘</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_3">玩家建筑</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_4">管理委员会</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_5">服务器类型</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#hardware">服务器硬件</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#section_6">玩家评价</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="#notice">公告</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <span class="ban-player"><a class="nav-link click-scroll"
+                                                    href="ban-players.html">封禁名单</a></span>
+                    </li>
+                </ul>
+
+                <a class="btn custom-btn d-lg-block d-none"
+                   href="https://qm.qq.com/cgi-bin/qm/qr?k=Bj137bEZihI3Bt1LpopIG0ZwvwWbBA7r&jump_from=webapi&authKey=tRbFjScgGBaj5GoFt5/I0Z4fhw885oAq8GPoQ6+ZhnNnXb1i5QRmc5Cg6cZ0mTXo"
+                   target="_blank">加入</a>
+            </div>
+            <div class="bc-nav-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </nav>
+    <div class="bc-nav-backdrop" id="bcNavBackdrop" aria-hidden="true"></div>
+
+
+    <section class="hero-section" id="section_1">
+        <div class="section-overlay"></div>
+
+        <div class="container d-flex justify-content-center align-items-center">
+            <div class="row">
+
+                <div class="col-12 mt-auto mb-5 text-center">
+                    <small>welcome to</small>
+
+                    <h1 class="text-white mb-5">BLUECRAFT-SERVER</h1>
+                    <div class="middle">
+                        <a class="btg" href="choose.html" target="_blank" title="我们的B站账号">
+                            <i class="fa-brands fa-bilibili"></i>
+                        </a>
+                        <a class="btg" href="https://qm.qq.com/q/BLdfQdDAl4" target="_blank" title="加入服务器官方QQ群">
+                            <i class="fa-brands fa-qq"></i>
+                        </a>
+                        <a class="btg" href="https://www.123pan.com/s/QPp0Vv-A8gud" target="_blank"
+                           title="下载游戏客户端">
+                            <i class="fa-brands fa-windows"></i>
+                        </a>
+                        <a class="btg" href="https://mcsrvstat.us/server/ddns.hayaseyuuka.top:52228" target="_blank" title="查看服务器状态">
+                            <i class="fa-solid fa-server"></i>
+                        </a>
+                    </div>
+
+
+                </div>
+
+                <div class="col-lg-12 col-12 mt-auto d-flex flex-column flex-lg-row text-center">
+                    <div class="date-wrap">
+                        <h5 class="text-white">
+                            <i class="custom-icon bi-clock me-2"></i>
+                            <span id="bc-live-date">-- - --<sup>th</sup>, --- ----</span>
+                        </h5>
+                        <script>
+                        (function () {
+                            var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                            function pad(n) { return (n < 10 ? '0' : '') + n; }
+                            function suffix(n) {
+                                if (n % 100 >= 11 && n % 100 <= 13) return 'th';
+                                var r = n % 10;
+                                return r === 1 ? 'st' : r === 2 ? 'nd' : r === 3 ? 'rd' : 'th';
+                            }
+                            function render() {
+                                var el = document.getElementById('bc-live-date');
+                                if (!el) return;
+                                var d = new Date();
+                                var n = d.getDate();
+                                el.innerHTML = pad(d.getMonth() + 1) + ' - ' + n + '<sup>' + suffix(n) + '</sup>, '
+                                             + MON[d.getMonth()] + ' ' + d.getFullYear();
+                            }
+                            render();
+                            setInterval(render, 60000);
+                        })();
+                        </script>
+                    </div>
+
+                    <div class="location-wrap mx-auto py-3 py-lg-0">
+                        <h5 class="text-white">
+                            <i class="custom-icon bi-geo-alt me-2"></i>
+                            SHENZHEN GUANGDONG CHINA
+                        </h5>
+                    </div>
+                    <script src="js/visit.js"></script>
+                    <div class="social-share">
+                        <!--
+
+                                [MusicBtn] Start
+                                Powered by MZCompute GmbH. [wang@mingze.de], https://mingze.de/
+                                特别感谢mingze为官网所做的音乐播放系统!
+
+                            -->
+                        <div class="nextaudio">
+                            <button id="prev-song" aria-label="上一曲">
+                                <img alt="上一曲" class="music-status" src="./images/music_prev.png" loading="lazy"/>
+                            </button>
+                            <button data-hover-text="关闭背景音乐" id="audio-control" aria-label="播放/暂停背景音乐">
+                                <img alt="播放/暂停" class="music-status" id="music-status" src="./images/music_pause.png" loading="lazy"/>
+                            </button>
+                            <audio id="bg-music" preload="metadata">
+                                <source src="./audio/dayundonghui.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2093257374.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098477277.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2093257379.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2093260104.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098477280.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098477269.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2093257354.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098477531.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098477275.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098478093.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=2098478355.mp3">
+                                <source src="https://music.163.com/song/media/outer/url?id=1939101450.mp3">
+                            </audio>
+                            <button id="next-song" aria-label="下一曲">
+                                <img alt="下一曲" class="music-status" src="./images/music_next.png" loading="lazy"/>
+                            </button>
+                        </div>
+                        <!-- [MusicBtn] End -->
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="video-wrap">
+            <video autoplay="" class="custom-video" loop="" muted="" poster="">
+                <source src="video/Homepage_background.mp4" type="video/mp4">
+
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+
+    <section class="about-section section-padding" id="section_2">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-12 mb-4 mb-lg-0 d-flex align-items-center">
+                    <div class="services-info">
+                        <h2 class="guanyutext mb-4">SERVER 2024-2026</h2>
+
+                        <p class="guanyutext">本服务器是一个运营了两年多左右的公益服务器</p>
+
+                        <h6 class="guanyutext mt-4">服务器玩法</h6>
+
+                        <p class="guanyutext">
+                            经过数个周目的迭代和管理组人员变更，现服务器玩法为高版本轻量插件服模式，我们正在考虑复活一或者二周目因为区块故障但我们当时技术有限无法修复而封存的存档，这些存档承载了老玩家太多的回忆，因为AI在进步，我们不忍就此封存，决定修复！
+                        </p>
+
+                        <h6 class="guanyutext mt-4">服务器长期计划</h6>
+
+                        <p class="guanyutext">Bluecraft服务器硬件为纯自有本地搭建，管理组会一直致力于为玩家们提供更好的游玩体验！绝不跑路！绝不圈钱！</p>
+
+                        <h6 class="guanyutext mt-4">服务器模组类型</h6>
+
+                        <p class="guanyutext">
+                            本服拥有大量的工业玩法模组（如机械动力以及机械动力的大多数附属模组、通用机械以及它的附属模组、龙之研究、AE2以及它的附属模组），冒险类模组有Alex的生物以及Alex的洞穴、遗物、暮色森林，趣味性模组有农夫乐事、懒人厨房、YSM、TACZ。</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-12 mb-5">
+                    <div class="about-text-wrap">
+                        <iframe allowfullscreen="true"
+                                border="0"
+                                src="//player.bilibili.com/player.html?isOutside=true&aid=113263773746533&bvid=BV1vi1CYTEkq&cid=26177702839&p=1&autoplay=1"></iframe>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== 服务器看板娘 ===== -->
+    <section class="mascot-section section-padding" id="mascot">
+        <span class="mascot-deco mascot-deco-1" aria-hidden="true"></span>
+        <span class="mascot-deco mascot-deco-2" aria-hidden="true"></span>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4 mb-lg-5">
+                    <span class="mascot-eyebrow">Bluecraft Mascot</span>
+                    <h2 class="mascot-title">服务器看板娘</h2>
+                </div>
+            </div>
+
+            <div class="mascot-layout">
+                <div class="mascot-col-visual">
+                    <div class="mascot-stage">
+                        <figure class="mascot-figure">
+                            <picture>
+                                <source srcset="images/mascot/kizuna.webp" type="image/webp">
+                                <img src="images/mascot/kizuna.png" alt="Bluecraft 看板娘 绊" width="1028" height="1400" loading="lazy" decoding="async">
+                            </picture>
+                        </figure>
+                        <span class="mascot-signature">Illust. @BC_KeoKE</span>
+                    </div>
+                </div>
+
+                <div class="mascot-col-info">
+                    <div class="mascot-card">
+                        <div class="mascot-name-row">
+                            <h3 class="mascot-name">绊</h3>
+                            <span class="mascot-name-sub">Bluecraft 服务器看板娘</span>
+                        </div>
+
+                        <ul class="mascot-tags">
+                            <li><i class="bi-rulers"></i>身高 <span>160cm</span></li>
+                            <li><i class="bi-speedometer2"></i>体重 <span>70kg</span></li>
+                            <li><i class="bi-droplet-half"></i>属性 <span>水系</span></li>
+                            <li><i class="bi-heart-fill"></i>最爱 <span>甜寿司</span></li>
+                        </ul>
+
+                        <p class="mascot-desc">
+                            喜欢吃甜寿司的水系小女孩。头顶戴着「拼夕夕巨款太阳镜」，身后拖着蓝色的游泳圈，
+                            手边还放着一个神奇的包——里面可能装着一些关于游泳的装备，或者一些奇怪的东西（谁知道呢）。
+                        </p>
+
+                        <h4 class="mascot-subtitle">随身物品</h4>
+                        <ul class="mascot-items">
+                            <li class="mascot-item" tabindex="0">
+                                <div class="mascot-item-img"><img src="images/mascot/item-ring.png" alt="游泳圈" loading="lazy"></div>
+                                <strong>游泳圈</strong>
+                                <small>蓝色的，透明的</small>
+                            </li>
+                            <li class="mascot-item" tabindex="0">
+                                <div class="mascot-item-img"><img src="images/mascot/item-bag.png" alt="神奇的包" loading="lazy"></div>
+                                <strong>神奇的包</strong>
+                                <small>谁知道装了啥</small>
+                            </li>
+                            <li class="mascot-item" tabindex="0">
+                                <div class="mascot-item-img"><img src="images/mascot/item-gun.png" alt="速帕里46" loading="lazy"></div>
+                                <strong>速帕里46</strong>
+                                <small>蓝白涂装</small>
+                            </li>
+                            <li class="mascot-item" tabindex="0">
+                                <div class="mascot-item-img"><img src="images/mascot/item-charm.png" alt="憨憨的挂件" loading="lazy"></div>
+                                <strong>憨憨的挂件</strong>
+                                <small>挂在枪上</small>
+                            </li>
+                            <li class="mascot-item" tabindex="0">
+                                <div class="mascot-item-img"><img src="images/mascot/item-halo.png" alt="光环" loading="lazy"></div>
+                                <strong>光环</strong>
+                                <small>青色三角光环</small>
+                            </li>
+                        </ul>
+
+                        <div class="mascot-actions">
+                            <a class="btn custom-btn" href="images/mascot/kizuna-sheet.jpg" id="mascotSheetBtn">
+                                <i class="bi-images"></i>查看完整设定图
+                            </a>
+                            <a class="btn custom-btn custom-border-btn" href="https://qm.qq.com/q/BLdfQdDAl4" target="_blank">
+                                <i class="bi-chat-heart"></i>进群和她打招呼
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 看板娘设定图灯箱 -->
+    <div class="mascot-lightbox" id="mascotLightbox" role="dialog" aria-modal="true" aria-label="看板娘设定图" aria-hidden="true">
+        <button class="mascot-lightbox-close" type="button" aria-label="关闭">&times;</button>
+        <div class="mascot-lightbox-body">
+            <picture>
+                <source data-mascot-srcset="images/mascot/kizuna-sheet.webp" type="image/webp">
+                <img data-mascot-src="images/mascot/kizuna-sheet.jpg" alt="看板娘 绊 设定图" width="2400" height="1200">
+            </picture>
+        </div>
+        <p class="mascot-lightbox-tip">点击空白处或按 Esc 关闭 · <a href="images/mascot/kizuna-sheet.jpg" target="_blank">新标签页打开</a></p>
+    </div>
+
+    <section class="slider bglunbo" id="section_3">
+        <div class="container">
+            <div class="row justify-content-center d-flex flex-wrap">
+                <div class="col-xxl-6 col-10">
+                    <h2 class="mb-4 mt-5 border-bottom border-2">玩家建筑</h2>
+                    <div class="carousel auto-play">
+                        <ul class="slides pwdmzcomputegmbh-1">
+                            <li class="slide" id="slide-1">
+                                <img alt="img1" src="images/architecture/1.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-2">
+                                <img alt="img2" src="images/architecture/2.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-3">
+                                <img alt="img3" src="images/architecture/3.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-4">
+                                <img alt="img4" src="images/architecture/4.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-5">
+                                <img alt="img5" src="images/architecture/5.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-6">
+                                <img alt="img6" src="images/architecture/6.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-7">
+                                <img alt="img7" src="images/architecture/7.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-8">
+                                <img alt="img8" src="images/architecture/8.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-9">
+                                <img alt="img9" src="images/architecture/9.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-10">
+                                <img alt="img10" src="images/architecture/10.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-11">
+                                <img alt="img11" src="images/architecture/11.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-12">
+                                <img alt="img12" src="images/architecture/12.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-13">
+                                <img alt="img13" src="images/architecture/13.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-14">
+                                <img alt="img14" src="images/architecture/14.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-15">
+                                <img alt="img15" src="images/architecture/15.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-16">
+                                <img alt="img16" src="images/architecture/16.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-17">
+                                <img alt="img17" src="images/architecture/17.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-18">
+                                <img alt="img18" src="images/architecture/18.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-19">
+                                <img alt="img19" src="images/architecture/19.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-20">
+                                <img alt="img20" src="images/architecture/20.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-21">
+                                <img alt="img21" src="images/architecture/21.png" loading="lazy" decoding="async"/>
+                            </li>
+                            <li class="slide" id="slide-22">
+                                <img alt="img22" src="images/architecture/22.png" loading="lazy" decoding="async"/>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <div class="col-xxl-6 col-10" id="notice">
+                    <h2 class="mb-4 mt-5 border-bottom border-2">服务器公告</h2>
+                    <div class="content ps-4">
+                                              <h5 class="pb-2">v1.0.0.3维护公告</h5>
+                                                <p>服务器二周目暂时打赢复活赛</p>
+                                                <p>目前已修复 无法进入服务器问题 （连接超时）</p>
+                                                <p>但可能需要清除玩家存档数据 可联系管理进行补偿</p>
+                                                <p>自己家附近的坐标可能需要自己找一下</p>
+                                                <p>关于mods版本低的问题</p>
+                                                <p>服务器是直接用当年的核心端文件复活的 在服务器测试完全没问题之后会考虑更新</p>
+                                                <p>目前服务器内整合包均没有任何形式的优化 模组 正在制作新的优化整合包 预计最快今天完成</p>
+                                                <p>如果想使用群内整合包进行服务器体验 请不要打开光影 同时内存建议分配8~10g 否则容易炸内存</p>
+                                                <p>再次提醒：这是测试服，很有可能会回档。不要在里面新造建筑！等管理完全确认没问题再继续</p>
+
+                                              </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+    <section class="artists-section section-padding" id="section_4">
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <div class="col-12 text-center">
+                    <h2 class="mb-4">管理委员会</h2>
+                </div>
+                <div class="row justify-content-center" id="committeeList">
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="Asumi" data-roles="OWNER,DEV,WEB,OPS" data-job="服务器拥有者，服务器测试员，网站设计，服务器物理运维">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=2126887706&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="汐羽" data-roles="OPS,DEV" data-job="服务器内运维,服务器测试员">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=1075099879&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="3890P" data-roles="OPS,Agent,DEV" data-job="服务器运维，Agent管理员，服务器测试员">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=1046648392&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="KFACBT" data-roles="OPS,Web,DEV" data-job="服务器运维，网页开发，服务器测试员">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=104616965&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="gsk4130" data-roles="PVP,YSM" data-job="PVP武器数据调整,YSM模型审核">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=1339822665&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="The_Yc" data-roles="ARCH,LUGUAN,RPG" data-job="服务器建筑师，鹭关宗宗主,副本制作">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=2478763282&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="艾可希雅" data-roles="ARCH,PLAN" data-job="服务器建筑师，任务制作">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=1391742718&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="Nokeya514" data-roles="RPG,DEV" data-job="副本制作，服务器测试员">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=9027776&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="encypt" data-roles="DEV,PLAN" data-job="服务器测试员,任务制作">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=1742441909&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="Dr_Falling" data-roles="Mascot" data-job="服务器吉祥物">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=3296786749&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+<div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap" data-name="杏子" data-roles="Mascot" data-job="服务器吉祥物">
+                                <img class="artists-image img-fluid" src="https://q1.qlogo.cn/g?b=qq&nk=2099247681&s=640">
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+            
+            </div>
+            <div class="committee-controls">
+              <div class="committee-dots"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="pricing-section section-padding section-bg" id="section_5">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8 col-12 mx-auto">
+                    <h2 class="text-center mb-4">服务器分类</h2>
+                </div>
+
+                <div class="col-lg-6 col-12">
+                    <div class="pricing-thumb">
+                        <div class="d-flex">
+                            <div>
+                                <b class="P2Ptext"
+                                   style="color: rgb(0, 102, 255);"><small>主要服务器</small></b><br><b
+                                    style="color:rgb(0, 255, 0)">平均114514ms</b></br>
+
+                                <p>生存，自动化玩家请玩TA<br>
+                                <p style="color: rgb(0, 255, 0);">优点：</p></br></p>
+                            </div>
+
+                            <p class="pricing-tag ms-auto">生存玩家<span>玩TA</span></p>
+                        </div>
+
+                        <ul class="pricing-list mt-3">
+                            <li class="pricing-list-item">不会换挡</li>
+
+                            <li class="pricing-list-item">会ban一些物品</li>
+
+                            <li class="pricing-list-item">材料商店</li>
+
+                            <li class="pricing-list-item">工业福音</li>
+                        </ul>
+
+                        <a class="link-fx-1 color-contrast-higher mt-4" href="https://qm.qq.com/q/BLdfQdDAl4">
+                            <span>即刻出发！</span>
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
+                                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="16" cy="16" r="15.5"></circle>
+                                    <line x1="10" x2="16" y1="18" y2="12"></line>
+                                    <line x1="16" x2="22" y1="12" y2="18"></line>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+           
+                <div class="col-lg-6 col-12">
+                    <div class="pricing-thumb">
+                        <div class="d-flex">
+                            <div>
+                                <b class="P2Ptext"
+                                   style="color: rgb(255, 0, 0);"><small>PVP服务器</small></b><br><b
+                                    style="color:rgb(0, 255, 0)">平均114514ms</b></br>
+
+                                <p>PVP玩家请玩TA<br>
+                                <p style="color: rgb(0, 255, 0);">优点：</p></br></p>
+                            </div>
+
+                            <p class="pricing-tag ms-auto">PVP玩家<span>玩TA</span></p>
+                        </div>
+
+                        <ul class="pricing-list mt-3">
+                            <li class="pricing-list-item">搜寻与爆破</li>
+
+                            <li class="pricing-list-item">冲锋团队竞技(开发中)</li>
+
+                            <li class="pricing-list-item">据点争夺(开发中)</li>
+
+                            <li class="pricing-list-item">生化模式(开发中)</li>
+                        </ul>
+
+                        <a class="link-fx-1 color-contrast-higher mt-4" href="https://qm.qq.com/q/BLdfQdDAl4">
+                            <span>即刻出发！</span>
+                            <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
+                                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="16" cy="16" r="15.5"></circle>
+                                    <line x1="10" x2="16" y1="18" y2="12"></line>
+                                    <line x1="16" x2="22" y1="12" y2="18"></line>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-12 d-flex justify-content-center">
+                    <div class="server-status-container">
+                    <h3>服务器状态</h3>
+                    <div class="server-status" id="serverStatus" data-server-ip="ddns.hayaseyuuka.top" data-server-port="52228">
+                      <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">检查中...</span>
+                      </div>
+                      <div class="server-info">
+                        <p>玩家数量: <span id="playerCount">-</span></p>
+                        <p>服务器版本: <span id="serverVersion">-</span></p>
+
+                        <p>查询耗时: <span id="serverLatency">-</span></p>
+                        <p>在线玩家: <span id="playerNames">-</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 服务器硬件 ===== -->
+    <section class="hardware-section section-padding" id="hardware">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <span class="hardware-eyebrow">Bluecraft Infrastructure</span>
+                    <h2 class="hardware-title">服务器硬件</h2>
+                    <p class="hardware-subtitle">
+                        四台自建物理服务器协同运行，覆盖游戏主服、企业级存储、智能 Agent 运维与本地多模态 AI 算力。
+                    </p>
+                </div>
+            </div>
+
+            <div class="hw-overview">
+                <div class="hw-stat">
+                    <span class="hw-stat-val">4 台</span>
+                    <span class="hw-stat-label">自建物理节点</span>
+                </div>
+                <div class="hw-stat">
+                    <span class="hw-stat-val">448 GB</span>
+                    <span class="hw-stat-label">集群总内存</span>
+                </div>
+                <div class="hw-stat">
+                    <span class="hw-stat-val">132 GB</span>
+                    <span class="hw-stat-label">GPU 总显存</span>
+                </div>
+                <div class="hw-stat">
+                    <span class="hw-stat-val">43 TB+</span>
+                    <span class="hw-stat-label">企业级高速存储</span>
+                </div>
+            </div>
+
+            <div class="hw-grid">
+                <!-- 1. 主服务器 -->
+                <article class="hw-card hw-main">
+                    <div class="hw-card-head">
+                        <div>
+                            <span class="hw-node-tag"><i class="bi-server"></i>Node 01 · 核心节点</span>
+                            <h3 class="hw-card-title">主服务器</h3>
+                            <span class="hw-card-model">高性能游戏主服 &amp; 本地大模型节点</span>
+                        </div>
+                        <div class="hw-card-icon" aria-hidden="true"><i class="bi-cpu"></i></div>
+                    </div>
+
+                    <ul class="hw-specs">
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-cpu"></i>处理器</span>
+                            <span class="hw-spec-val">AMD Ryzen 9 5950X</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-memory"></i>内存</span>
+                            <span class="hw-spec-val">128GB</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-gpu-card"></i>显卡</span>
+                            <span class="hw-spec-val">NVIDIA TITAN V 12GB × 2</span>
+                        </li>
+                    </ul>
+
+                    <div class="hw-role">
+                        <p>承载 Bluecraft 核心服务端稳定运行，双路 TITAN V 显卡为本地 <strong>Qwen 4 35B</strong> 大语言模型提供推理算力支持。</p>
+                        <div class="hw-chips">
+                            <span>核心游戏服</span>
+                            <span>Qwen 4 35B</span>
+                            <span>双卡 TITAN V</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. 存储服务器 -->
+                <article class="hw-card hw-storage">
+                    <div class="hw-card-head">
+                        <div>
+                            <span class="hw-node-tag"><i class="bi-hdd-stack"></i>Node 02 · 存储节点</span>
+                            <h3 class="hw-card-title">存储服务器</h3>
+                            <span class="hw-card-model">戴尔 PowerEdge R340</span>
+                        </div>
+                        <div class="hw-card-icon" aria-hidden="true"><i class="bi-hdd-stack"></i></div>
+                    </div>
+
+                    <ul class="hw-specs">
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-cpu"></i>处理器</span>
+                            <span class="hw-spec-val">Intel Xeon E-2134</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-memory"></i>内存</span>
+                            <span class="hw-spec-val">32GB</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-device-hdd"></i>固态硬盘</span>
+                            <span class="hw-spec-val">Intel S3610 800GB MLC 企业级固态</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-hdd"></i>机械硬盘</span>
+                            <span class="hw-spec-val">西数 HC530 14TB × 2 + HA710 10TB × 1（企业级氦气盘）</span>
+                        </li>
+                    </ul>
+
+                    <div class="hw-role">
+                        <p>基于企业级机架平台与 MLC 固态 + 氦气机械盘组合，为服务器存档、备份、镜像与资源文件提供高可靠数据存储。</p>
+                        <div class="hw-chips">
+                            <span>PowerEdge R340</span>
+                            <span>企业级 MLC</span>
+                            <span>38TB 氦气盘阵列</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Agent 服务器 -->
+                <article class="hw-card hw-agent">
+                    <div class="hw-card-head">
+                        <div>
+                            <span class="hw-node-tag"><i class="bi-robot"></i>Node 03 · Agent 节点</span>
+                            <h3 class="hw-card-title">Agent 服务器</h3>
+                            <span class="hw-card-model">戴尔 Precision 5820</span>
+                        </div>
+                        <div class="hw-card-icon" aria-hidden="true"><i class="bi-robot"></i></div>
+                    </div>
+
+                    <ul class="hw-specs">
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-cpu"></i>处理器</span>
+                            <span class="hw-spec-val">Intel Core i9-7900X</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-memory"></i>内存</span>
+                            <span class="hw-spec-val">32GB</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-gpu-card"></i>显卡</span>
+                            <span class="hw-spec-val">NVIDIA GTX TITAN X 12GB</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-device-hdd"></i>硬盘</span>
+                            <span class="hw-spec-val">Intel 傲腾 900P 280GB</span>
+                        </li>
+                    </ul>
+
+                    <div class="hw-role">
+                        <p>运行多个智能 Agent 协助管理服务器日常运行，并在 QQ 群内陪伴玩家、提供情绪价值；可联动调度主服务器的 <strong>Qwen 4</strong> 模型整理 Agent 兴趣点，并调用本地 <strong>GTX TITAN X</strong> 完成 TTS 语音合成。</p>
+                        <div class="hw-chips">
+                            <span>多 Agent 运维</span>
+                            <span>QQ 群互动</span>
+                            <span>Qwen 4 联动</span>
+                            <span>TTS 语音合成</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. AI 算力服务器 -->
+                <article class="hw-card hw-ai">
+                    <div class="hw-card-head">
+                        <div>
+                            <span class="hw-node-tag"><i class="bi-lightning-charge"></i>Node 04 · 算力节点</span>
+                            <h3 class="hw-card-title">AI 算力服务器</h3>
+                            <span class="hw-card-model">泰安 sTRX4/SP3 平台</span>
+                        </div>
+                        <div class="hw-card-icon" aria-hidden="true"><i class="bi-gpu-card"></i></div>
+                    </div>
+
+                    <ul class="hw-specs">
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-cpu"></i>处理器</span>
+                            <span class="hw-spec-val">AMD EPYC 7352</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-memory"></i>内存</span>
+                            <span class="hw-spec-val">256GB</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-gpu-card"></i>显卡</span>
+                            <span class="hw-spec-val">双路 RTX 4090 48GB（共 96GB 显存）</span>
+                        </li>
+                        <li>
+                            <span class="hw-spec-key"><i class="bi-device-hdd"></i>硬盘</span>
+                            <span class="hw-spec-val">Lexar 4TB</span>
+                        </li>
+                    </ul>
+
+                    <div class="hw-role">
+                        <p>提供澎湃本地多模态算力，为 Agent 驱动本地视频生成与 <strong>NoobAI</strong> 图像生成服务，同时支持小规模模型推理与训练任务。</p>
+                        <div class="hw-chips">
+                            <span>双路 RTX 4090 48G</span>
+                            <span>本地视频生成</span>
+                            <span>NoobAI 生图</span>
+                            <span>模型推理与训练</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模态框容器 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">来自玩家:</h3>
+            <p id="modal-text">这里是模态框的内容。</p>
+        </div>
+    </div>
+
+    <section class="evaluation-section section-padding visible-xs visible-on-pc" id="section_6">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 player-list">
+                    <div class="evaluation-card">
+                        <h3 class="evaluation-title text-center">玩家对我们的评价</h3>
+                        <p class="evaluation-subtitle text-center">游玩过我们服务器的玩家累计超过 <span class="highlight-number">3000+</span></p>
+                        <p class="evaluation-note text-center">
+                        点击ID即可看见评论(排名不分先后，第一排是评论了的，后面都是因为收集评论，有事没参与上)</p>
+                    <ul class="player-list chips">
+                        <li title="是服主啦~(Asumi)">Railroad8620</li>
+                        <li title="也是服主啦~">Misaka19090CN</li>
+                        <li title="科技mod超级多，tps不算太稳定">BionicTeio</li>
+                        <li title="好玩，直接玩到爽利辣">FW_Dog_Egg</li>
+                        <li title="服务器环境非常好,大家都挺乐于助人的。">encypt</li>
+                        <li title="好玩滴很那（赞赏），就是有时候会卡爆？还有什么时候加个雾中人和冰与火（">BP</li>
+                        <li title="What can I say gskout , 不知道我这个究极定位是吧😡坐下🤣是骡子是马😡😠遛一溜就知道了 老弟🤣🤣">
+                            gsk4130
+                        </li>
+                        <li title="Yc是我儿">hsx78987</li>
+                        <li title="Ciallo～(∠・ω< )⌒★">SORASAKI0HINA</li>
+                        <li title="男娘服主">Tendon_Aris</li>
+                        <li title="非常好服务器，使我肝脏旋转，爱来自一个普普通通的模组玩家（什么时候让我夹杂点私货，例如镇守府mod或者命令方块链（））">
+                            Oriental_Legend
+                        </li>
+                        <li title="(^-^)  好玩 就是有些时候有点小卡 不过没关系">Cyan_flower_</li>
+                        <li title="非常好的服务器 使我的电脑旋转 加七咒">Ushio_Noa_G</li>
+                        <li title="羁绊是个死废材（确信">Suisur0ru</li>
+                        <li title="总体可以，就是有时候ping感人">Freedon_2004</li>
+                        <li title="里面各个都是人才说话又好听，超喜欢在里面的">Folinic__</li>
+                        <li title="人好服好管理好，有萌新陆续的加入真是太好了">AlisDDD</li>
+                        <li title="好 一伯昏">heihei317</li>
+                        <li title="补偿多，好玩，爱玩，就是有时候太卡">fafa</li>
+                        <li title="都挺好的 那个生存区能不能什么怪都刷 我太需要刷女巫了（bushi）">Rainy_cherry</li>
+                        <li title="豪玩，就是不知道该肝什么꒰ঌ(🎀 ᗜ`v´ᗜ 🌸)໒꒱💈✅">junshichunyu</li>
+                        <li title="好玩，虽然好些MOD玩不明白，但还是豪玩🤓👍">SENSEIfromSCHALE</li>
+                        <li title="非常好的服务器，时不时开银趴">nokeya514</li>
+                        <li title="🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌🦌">
+                            yucdRPG
+                        </li>
+                        <li title="豪玩，后面加一个冰与火之歌就好了">wsx</li>
+                        <li title="玩了这么久了，dddd">aHedwig</li>
+                        <li title="READY TO FIRE!😡FIRE!😡希望加入12榜大炮😋😋😋服务器很好，使我的gt720大战光影😋😋😋
+
+                                READY TO FIRE!😡FIRE!😡希望加入12榜大炮😋😋😋服务器很好，使我的gt720大战光影😋😋😋">win110808
+                        </li>
+                        <li title="服主是男娘">Ayanamiii_</li>
+                        <li>The_Yc</li>
+                        <li>ProngLon</li>
+                        <li>Shturman</li>
+                        <li>CGLeueLi_</li>
+                        <li>Dr_Falling</li>
+                        <li>chang_chun</li>
+                        <li>MieAii</li>
+                        <li>Forever_Millenni</li>
+                        <li>XY_Size</li>
+                        <li>zaishiwo</li>
+                        <li>KLuoNuoYa</li>
+                        <li>i0u8</li>
+                        <li>yoyokosan</li>
+                        <li>ColorGlazeLL</li>
+                        <li>Luximiyaqwq</li>
+                        <li>towa</li>
+                        <li>CasterYuuka_QX</li>
+                        <li>saugd2333</li>
+                        <li>EWQSDAW</li>
+                        <li>HINA_MIYU</li>
+                        <li>BaiZhi7058</li>
+                        <li>yixuel</li>
+                        <li>youxiwangxiaotao</li>
+                        <li>_Shirasu_Azusa</li>
+                        <li>mcfanzhi</li>
+                        <li>IsThisMinaCraft</li>
+                        <li>miaowwwu</li>
+                        <li>Hkszk</li>
+                        <li>Aniuer</li>
+                        <li>NightBreezer</li>
+                        <li>YuzuQueen404</li>
+                        <li>The_Note_Block</li>
+                        <li>yvanfangwLYB</li>
+                        <li>SuperMarimo5355</li>
+                        <li>MGC_bebanHypixel</li>
+                        <li>Aly_Rlyeh</li>
+                        <li>Suisur0ru</li>
+                        <li>LKJ2000_Railway</li>
+                        <li>MGC_Turbine</li>
+                        <li>Forever_Xqian</li>
+                        <li>sky_rocket</li>
+                        <li>Baxianbaxian</li>
+                        <li>Syncyn_R</li>
+                        <li>fkyoufdk</li>
+                        <li>dfghas</li>
+                        <li>shangguang1</li>
+                        <li>Hina_Z1xv0</li>
+                        <li>Hai_LiYu</li>
+                        <li>MaNiuBi</li>
+                        <li>Irisplume</li>
+                        <li>Manb</li>
+                        <li>cnmbbbbbbbbbb</li>
+                        <li>No324AL_1S</li>
+                        <li>caomufei</li>
+                        <li>Kernel</li>
+                        <li>azurena</li>
+                        <li>Cavy</li>
+                        <li>cs20yi</li>
+                        <li>darkfantasy</li>
+                        <li>eyfu</li>
+                        <li>Flowerfalls</li>
+                        <li>FuFu</li>
+                        <li>Apdx</li>
+                        <li>SORASAKI0HINA</li>
+                        <li>aHedwig</li>
+                        <li>hammev</li>
+                        <li>CS2OYI</li>
+                        <li>ylb4130</li>
+                        <li>Cheems</li>
+                        <li>chonbay</li>
+                        <li>Chara</li>
+                        <li>EWQSDAW</li>
+                        <li>LKJ2000_Railway</li>
+                        <li>CGLeueLi_</li>
+                        <li>Qionghuaiye</li>
+                        <li>hua__luo</li>
+                        <li>theremable</li>
+                        <li>KFACBT</li>
+                        <li>yucdRPG</li>
+                        <li>morningChina4130</li>
+                        <li>Nina</li>
+                        <li>Watson_emir</li>
+                        <li>yechendd</li>
+                        <li>The_Linglong</li>
+                        <li>LonelyEagleZ</li>
+                        <li>AgenesXuanxi</li>
+                        <li>ShaLangBaiZi_NB</li>
+                        <li>AlphaHaYA</li>
+                        <li>MC_Hoshino</li>
+                        <li>T1Nan_ching</li>
+                        <li>KrXeRn_HXT</li>
+                        <li>SafeTangy258</li>
+                        <li>yuancheng</li>
+                        <li>CRF4</li>
+                        <li>SCHALE_R</li>
+                        <li>greg_CN</li>
+                        <li>ABCLD</li>
+                        <li>Lzhiming</li>
+                        <li>HakariAtsuko120A</li>
+                        <li>Cookedshayo</li>
+                        <li>Sachiyo</li>
+                        <li>Huhara</li>
+                        <li>wuiyuoVo</li>
+                        <li>Half_Head_Knight</li>
+                        <li>wkaka</li>
+                        <li>Snowlights</li>
+                        <li>El_Shadoll</li>
+                        <li>Azusa</li>
+                        <li>mingrenone</li>
+                        <li>leeyujia1980</li>
+                        <li>yizhilurenjia</li>
+                        <li>azammm</li>
+                        <li>aquuuu</li>
+                        <li>misss</li>
+                        <li>3BM60_T72B3M</li>
+                        <li>CCY_lhch</li>
+                        <li>MWT</li>
+                        <li>Albulus</li>
+                        <li>dioins</li>
+                        <li>Speechless</li>
+                        <li>SHshijian</li>
+                        <li>yingzhichuan</li>
+                        <li>Yuge</li>
+                        <li>APIHHX</li>
+                        <li>caiyu1116</li>
+                        <li>0Wei0</li>
+                        <li>BenbiBryant</li>
+                        <li>wolvesED</li>
+                        <li>Denge12345</li>
+                        <li>milkiooo</li>
+                        <li>AAA650</li>
+                        <li>kiruno</li>
+                        <li>A1bcu</li>
+                        <li>Mou_hong</li>
+                        <li>zzaouoazz</li>
+                        <li>yayijie</li>
+                        <li>lujiuyi610</li>
+                        <li>staroffcial</li>
+                        <li>evenfine</li>
+                        <li>songss_00</li>
+                        <li>momoi_dsk</li>
+                        <li>xiao_E</li>
+                        <li>Rin_Kagawa</li>
+                        <li>fuqianyv</li>
+                        <li>Lzx_NB_666</li>
+                        <li>shiyi_aaa</li>
+                        <li>FuQianyu</li>
+                        <li>what_mainning</li>
+                        <li>Szechuan416</li>
+                        <li>iAzusa</li>
+                        <li>AzusaZzZz</li>
+                        <li>bba_cczQKy</li>
+                        <li>woon</li>
+                        <li>moumi</li>
+                        <li>Saiba_Midori_404</li>
+                        <li>XiaZuo_NO_Wakamo</li>
+                        <li>yazijituiren</li>
+                        <li>Caixvwkb32767</li>
+                        <li>MiMing</li>
+                        <li>142536pry</li>
+                        <li>2403</li>
+                        <li>Tian___QIng</li>
+                        <li>motwuyu31436</li>
+                        <li>Chao_Cheng</li>
+                        <li>moling2004</li>
+                        <li>wxh135530</li>
+                        <li>Watermoon_</li>
+                        <li>yueguoban</li>
+                        <li>ZZskje0f</li>
+                        <li>domheid</li>
+                        <li>AlisDDD</li>
+                        <li>iroha2403</li>
+                        <li>wuyu</li>
+                        <li>SZ312</li>
+                        <li>Katerina_114514</li>
+                        <li>Planetarium_chan</li>
+                        <li>xiaolaiya</li>
+                        <li>Alice_HirushiA</li>
+                        <li>jiaotang6</li>
+                        <li>MuChen2022</li>
+                        <li>YBDDBB</li>
+                        <li>Nitoreist</li>
+                        <li>Dr_OMO</li>
+                        <li>Hagiwara_Miona</li>
+                        <li>XXmmm</li>
+                        <li>yumiman</li>
+                        <li>Ankuhyo</li>
+                        <li>Chesed_lethargic</li>
+                        <li>TsumugiQAQ</li>
+                        <li>LEBUSISU</li>
+                        <li>QAZ</li>
+                        <li>Thezhuzhu</li>
+                        <li>Liya080</li>
+                        <li>MilkcoffeeSakura</li>
+                        <li>MLMilktea</li>
+                        <li>fdsfffzc</li>
+                        <li>Package_sensei</li>
+                        <li>TheHHOrangeCat</li>
+                        <li>sijidewu</li>
+                        <li>Mier</li>
+                        <li>manysday</li>
+                        <li>Folinic__</li>
+                        <li>ACEqyi</li>
+                        <li>gamemode</li>
+                        <li>yuzu112</li>
+                        <li>offer</li>
+                        <li>szy</li>
+                        <li>fmx___</li>
+                        <li>ZTSMHY</li>
+                        <li>Shuke_CN</li>
+                        <li>Zenzenyyds</li>
+                        <li>lan_tong</li>
+                        <li>Lurensama</li>
+                        <li>Swordsbody</li>
+                        <li>Yu_duo10109</li>
+                        <li>Syc1026</li>
+                        <li>GDDSaibaMidori</li>
+                        <li>Light_Rainy</li>
+                        <li>TheYellowRiver</li>
+                        <li>yuuka1522</li>
+                        <li>Jiu_Gu_lol</li>
+                        <li>Hoanaa</li>
+                        <li>atelielegy_sn</li>
+                        <li>Ushieo_Noa</li>
+                        <li>luosiyi</li>
+                        <li>Samiuer_S</li>
+                        <li>Komeji_Koishi514</li>
+                        <li>yanye</li>
+                        <li>Zero_Alicia</li>
+                        <li>DYC102</li>
+                        <li>Oriental_Legend</li>
+                        <li>jndoge</li>
+                        <li>M_AB</li>
+                        <li>zwitterion_</li>
+                        <li>xilinjiang</li>
+                        <li>Wakamo_Nun</li>
+                        <li>InosakiLiNai</li>
+                        <li>XiaoChun</li>
+                        <li>SAIBAMOMOI</li>
+                        <li>Elaina10171224</li>
+                        <li>Feng_link</li>
+                        <li>TianQi_</li>
+                        <li>Tenton_Alice</li>
+                        <li>sherlock88</li>
+                        <li>KirieKyosuku</li>
+                        <li>VXQVE</li>
+                        <li>lolnot</li>
+                        <li>Is_MuChenYa_QwQ</li>
+                        <li>qiy</li>
+                    </ul>
+                        </div>
+                </div>
+                <p class="evaluation-footnote text-center mb-5">当然不可能就这些，服务器还有其它的玩家</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="site-footer-top">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-6 col-12">
+                    <h2 class="text-white mb-lg-0">Bluecraft</h2>
+                </div>
+
+                <div class="col-lg-6 col-12 d-flex justify-content-lg-end align-items-center">
+                    <ul class="social-icon d-flex justify-content-lg-end">
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6 col-12 mb-4 pb-2">
+                <h5 class="site-footer-title mb-3">导航</h5>
+
+                <ul class="site-footer-links">
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#section_1">主页</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#section_2">关于</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#mascot">看板娘</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#section_3">管理委员会</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#section_4">玩家建筑</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#section_5">服务器类型</a>
+                    </li>
+
+                    <li class="site-footer-link-item">
+                        <a class="site-footer-link" href="#hardware">服务器硬件</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0">
+                <h5 class="site-footer-title mb-3">联系我们？</h5>
+
+                <p class="text-white d-flex mb-1">
+                    <a class="site-footer-link" href="/404.html">
+                        181-6139-0703
+                    </a>
+                </p>
+
+                <p class="text-white d-flex">
+                    <a class="site-footer-link" href="mailto:c99484711@126.com">
+                        通过邮件来联系我们
+                    </a>
+                </p>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-11 mb-4 mb-lg-0 mb-md-0">
+                <h5 class="site-footer-title mb-3">开源仓库</h5>
+
+                <p class="text-white d-flex mt-3 mb-2">
+                    Bluecraft任何项目都为开源，包括此网站</p>
+
+                <a class="link-fx-1 color-contrast-higher mt-3"
+                   href="https://github.com/Bluecraft-Server/Bluecraft-Server.github.io">
+                    <span>点击查看开源仓库</span>
+                    <svg aria-hidden="true" class="icon" viewBox="0 0 32 32">
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="16" cy="16" r="15.5"></circle>
+                            <line x1="10" x2="16" y1="18" y2="12"></line>
+                            <line x1="16" x2="22" y1="12" y2="18"></line>
+                        </g>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="site-footer-bottom">
+        <div class="container">
+            <div class="row d-lg-flex flex-lg-row-reverse">
+
+                <div class="col-lg-12 col-12 order-lg-2 mt-5">
+                    <p class="copyright-text" style="color: aqua;">本网站由：Asumi\KFACBT\Layaot共同开发！</p>
+                    <a style="color: aliceblue;">本站已运行：</a><span id=span_dt_dt style="color: #ffffff;"></span>
+                    <br>
+                    <p class="copyright-text" style="display: inline;">网站内图片均由 Bluecraft © 2024 版权所有</p>
+                    <a href="https://icp.gov.moe/?keyword=20255023" target="_blank">萌ICP备20255023号</a>
+                </div>
+
+                <div class="col-lg-12 col-12 order-lg-1 mt-lg-5">
+                    <ul class="site-footer-links">
+                        <li class="site-footer-link-item">
+                            <a class="fa-brands fa-qq" href="#">通过QQ &amp; 联系负责人</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- 实时液态玻璃折射滤镜（供回到顶部按钮的 backdrop-filter 调用） -->
+<svg width="0" height="0" style="position:fixed;pointer-events:none;" aria-hidden="true">
+    <defs>
+        <filter id="bc-liquid-glass" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.014" numOctaves="2" seed="7" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/>
+            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
+
+<!-- 液态玻璃回到顶部按钮（置于 body 直接子级，确保移动端 fixed 定位稳定） -->
+<button class="bc-back-to-top" id="bcBackToTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"></path>
+        <path d="M5 12l7-7 7 7"></path>
+    </svg>
+</button>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/index.js"></script>
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/navbar.js?v=20261207b"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="js/click-scroll.js"></script>
+<script src="js/custom.js?v=20261211"></script>
+<script src="js/server-status.js"></script>
+<script src="js/mascot.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const AUTO_PLAY_SECOND = 2500; // 自动播放的时间间隔
+        const carousel = document.querySelector('.carousel');
+        const slidesContainer = carousel.querySelector('.slides'); // 获取.slides容器
+        const slideCount = slidesContainer.children.length;
+        const slideWidth = slidesContainer.children[0].clientWidth;
+
+        let autoPlayTimer = null;
+        let initialTouchX = 0;
+        let touchStartTime = 0;
+
+        // 初始化点状导航的激活状态
+        const dots = document.querySelectorAll('.dot');
+        const setActiveDot = (index) => {
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+        };
+
+        // 停止自动播放
+        const stopAutoPlay = () => {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+        };
+
+        // 恢复自动播放
+        const resumeAutoPlay = () => {
+            if (!autoPlayTimer) {
+                autoPlayTimer = setInterval(scrollRight, AUTO_PLAY_SECOND);
+            }
+        };
+
+        const scrollRight = () => {
+            let currentLeft = slidesContainer.scrollLeft;
+            if (currentLeft + slideWidth > slideWidth * (slideCount - 1)) { // 修改此处的比较条件
+                slidesContainer.scrollLeft = 0; // 循环到第一张
+            } else {
+                slidesContainer.scrollLeft = currentLeft + slideWidth;
+            }
+            setActiveDot((currentLeft + slideWidth) / slideWidth % slideCount); // 修改此处的索引计算
+        };
+
+        const scrollLeft = () => {
+            let currentLeft = slidesContainer.scrollLeft;
+            if (currentLeft - slideWidth < 0) {
+                slidesContainer.scrollLeft = slideWidth * (slideCount - 1); // 确保这里是倒数第二张，而不是最后一张
+            } else {
+                slidesContainer.scrollLeft = currentLeft - slideWidth;
+            }
+            setActiveDot(Math.floor(currentLeft / slideWidth));
+        };
+
+        // 触摸事件处理
+        slidesContainer.addEventListener('touchstart', (e) => {
+            initialTouchX = e.touches[0].clientX;
+            touchStartTime = e.timeStamp;
+            stopAutoPlay();
+        });
+
+        slidesContainer.addEventListener('touchmove', (e) => {
+            e.preventDefault(); // 阻止默认滚动行为
+        });
+
+        slidesContainer.addEventListener('touchend', (e) => {
+            const touchDeltaX = e.changedTouches[0].clientX - initialTouchX;
+            if (touchDeltaX > 10) { // 向右滑动
+                scrollLeft();
+            } else if (touchDeltaX < -10) { // 向左滑动
+                scrollRight();
+            }
+            resumeAutoPlay();
+        });
+
+        const leftArrow = document.querySelector('.arrow-left');
+        const rightArrow = document.querySelector('.arrow-right');
+        if (leftArrow) leftArrow.addEventListener('click', scrollLeft);
+        if (rightArrow) rightArrow.addEventListener('click', scrollRight);
+
+        // 初始化
+        setActiveDot(0);
+        resumeAutoPlay(); // 页面加载完成后开始自动播放
+    });
+</script>
+
+<script>
+    // 获取ul元素
+    const ulElement = document.querySelector('.player-list ul');
+
+    // 定义一个变量来存储动画的播放状态
+    let isPaused = false;
+
+    // 为ul元素添加鼠标悬停和鼠标离开事件
+    ulElement.addEventListener('mouseenter', () => {
+        // 当鼠标悬停在ul元素上时，暂停动画
+        if (!isPaused) {
+            isPaused = true;
+            ulElement.style.animationPlayState = 'paused';
+        }
+    });
+
+    ulElement.addEventListener('mouseleave', () => {
+        // 当鼠标离开ul元素时，1秒后恢复动画
+        if (isPaused) {
+            isPaused = false;
+            setTimeout(() => {
+                ulElement.style.animationPlayState = 'running';
+            }, 500);
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var modal = document.getElementById("modal");
+        var modalTitle = document.getElementById("modal-title");
+        var modalText = document.getElementById("modal-text");
+        var close = document.getElementsByClassName("close")[0];
+        var players = document.querySelectorAll('.player-list li');
+
+        // 点击 li 元素显示模态框
+        players.forEach(function (player) {
+            player.addEventListener('click', function () {
+                // 获取 li 元素的文本内容和 title 属性内容
+                var textContent = this.textContent.trim();
+                var titleContent = this.getAttribute('title') || "该玩家并未评价，可能是上学去了~wwwww"; // 如果没有 title 属性，显示“无标题”
+
+                // 设置模态框的标题为 li 元素的文本内容
+                modalTitle.textContent = "玩家ID: " + textContent;
+                // 设置模态框的文本内容为 li 元素的 title 属性内容
+                modalText.textContent = "评论: " + titleContent;
+
+                // 显示模态框
+                modal.style.display = "block";
+            });
+        });
+
+        // 模态框关闭逻辑
+        close.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // 点击模态框外部区域关闭模态框
+        window.onclick = function (event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var lazyImages = [].slice.call(document.querySelectorAll('img[data-src]'));
+        var config = {
+            root: null,  // 观察相对于视口
+            rootMargin: '0px',
+            threshold: 0.1  // 目标元素有10%进入视口时触发
+        };
+
+        var observer = new IntersectionObserver(handleIntersect, config);
+
+        lazyImages.forEach(function (image) {
+            observer.observe(image);
+        });
+
+        function handleIntersect(entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var img = entry.target;
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src');
+                    observer.unobserve(img);  // 加载后停止观察
+                }
+            });
+        }
+    });
+    document.addEventListener('contextmenu', function (e) {
+        if (e.target.tagName === 'IMG') {
+            e.preventDefault();
+        }
+    });
+</script>
+<script language="javascript">
+    function show_date_time() {
+        window.setTimeout("show_date_time()", 1000);
+        var BirthDay = new Date("August 25, 2024 00:00:00");
+        var today = new Date();
+        var timeold = today.getTime() - BirthDay.getTime();
+        var sectimeold = timeold / 1000; // 总秒数
+        var msPerDay = 24 * 60 * 60 * 1000;
+        var msPerHour = 60 * 60 * 1000;
+
+        // 计算天数
+        var days = Math.floor(timeold / msPerDay);
+        // 计算剩余的毫秒数（减去已经计算过的天数）
+        timeold -= days * msPerDay;
+        var hours = Math.floor(timeold / msPerHour);
+        // 计算剩余的毫秒数（减去已经计算过的小时数）
+        timeold -= hours * msPerHour;
+        var minutes = Math.floor(timeold / (1000 * 60));
+        // 计算剩余的秒数
+        var seconds = Math.floor((timeold % (1000 * 60)) / 1000);
+
+        // 创建运行天数显示的HTML，为每个时间单位单独设置颜色
+        var runtimeDisplay =
+            '<span style="color: #00fff2;">' + days + '</span> 天 ' +
+            '<span style="color: #00fff2;">' + hours + '</span> 小时 ' +
+            '<span style="color: #00fff2;">' + minutes + '</span> 分 ' +
+            '<span style="color: #00fff2;">' + seconds + '</span> 秒';
+
+        // 设置页面元素的innerHTML
+        document.getElementById("span_dt_dt").innerHTML = runtimeDisplay;
+    }
+
+    show_date_time();
+</script>
+</body>
+</html>

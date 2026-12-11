@@ -1,0 +1,344 @@
+/*---------------------------------------
+  HARDWARE 服务器硬件展示区块
+-----------------------------------------*/
+.hardware-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(74, 163, 255, 0.10) 0, rgba(74, 163, 255, 0) 40%),
+        radial-gradient(circle at 88% 82%, rgba(92, 225, 230, 0.14) 0, rgba(92, 225, 230, 0) 44%),
+        linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+}
+
+.hardware-eyebrow {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #034fff 0%, #3d83e4 35%, #05a2f6 70%, #00ffa6 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: heroGradientFlow 8s ease-in-out infinite;
+    margin-bottom: 6px;
+}
+
+.hardware-title {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.hardware-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #4aa3ff, #6ad0ff);
+}
+
+.hardware-subtitle {
+    color: #6c757d;
+    font-size: 17px;
+    max-width: 680px;
+    margin: 0 auto 28px;
+}
+
+/* 集群总览指标条 */
+.hw-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.hw-stat {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 249, 255, 0.96) 100%);
+    border: 1px solid rgba(52, 152, 219, 0.18);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.06);
+}
+
+.hw-stat-val {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #0d6efd 0%, #05a2f6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hw-stat-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* 4 台服务器 2x2 卡片网格 */
+.hw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.hw-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 250, 255, 0.98) 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(52, 152, 219, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    padding: 26px 26px 24px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hw-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--hw-accent-1, #4aa3ff), var(--hw-accent-2, #6ad0ff));
+}
+
+.hw-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(13, 110, 253, 0.12);
+    border-color: rgba(52, 152, 219, 0.35);
+}
+
+/* 不同节点的微妙主题色区分 */
+.hw-card.hw-main    { --hw-accent-1: #0d6efd; --hw-accent-2: #00dbff; }
+.hw-card.hw-storage { --hw-accent-1: #00a8cc; --hw-accent-2: #2ecc71; }
+.hw-card.hw-agent   { --hw-accent-1: #6f42c1; --hw-accent-2: #4aa3ff; }
+.hw-card.hw-ai      { --hw-accent-1: #034fff; --hw-accent-2: #00ffa6; }
+
+/* 卡片头部 */
+.hw-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.hw-node-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--hw-accent-1), var(--hw-accent-2));
+    margin-bottom: 8px;
+}
+
+.hw-card-title {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.hw-card-model {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.hw-card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--hw-accent-1);
+    background: linear-gradient(135deg, rgba(74, 163, 255, 0.14), rgba(0, 219, 255, 0.10));
+    border: 1px solid rgba(52, 152, 219, 0.20);
+}
+
+/* 参数规格列表 */
+.hw-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hw-specs li {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed rgba(52, 152, 219, 0.16);
+    font-size: 15px;
+    line-height: 1.5;
+    color: #2c3e50;
+    font-weight: 400;
+}
+
+.hw-specs li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.hw-spec-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #3498db;
+    white-space: nowrap;
+}
+
+.hw-spec-val {
+    color: #2c3e50;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* 职责说明区（贴合网站公告卡片的左竖条浅蓝风格） */
+.hw-role {
+    margin-top: auto;
+    position: relative;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.09), rgba(92, 225, 230, 0.05));
+    border: 1px solid rgba(52, 152, 219, 0.20);
+    border-radius: 12px;
+    padding: 14px 16px 14px 18px;
+}
+
+.hw-role::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, var(--hw-accent-1), var(--hw-accent-2));
+}
+
+.hw-role p {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #34495e;
+    font-weight: 400;
+}
+
+.hw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hw-chips span {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f6fb2;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(52, 152, 219, 0.24);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+/* ---------- 响应式适配 ---------- */
+@media screen and (max-width: 991.98px) {
+    .hw-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hw-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .hw-card {
+        padding: 22px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hardware-subtitle {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    .hw-overview {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .hw-stat {
+        padding: 12px 10px;
+    }
+
+    .hw-stat-val {
+        font-size: 23px;
+    }
+
+    .hw-stat-label {
+        font-size: 12.5px;
+    }
+
+    .hw-card {
+        padding: 20px 16px 18px;
+    }
+
+    .hw-card-title {
+        font-size: 21px;
+    }
+
+    .hw-card-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .hw-specs li {
+        grid-template-columns: 68px minmax(0, 1fr);
+        font-size: 14px;
+    }
+
+    .hw-role {
+        padding: 12px 14px 12px 16px;
+    }
+
+    .hw-role p {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hardware-eyebrow { animation: none; }
+    .hw-card { transition: none; }
+}

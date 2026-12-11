@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="这里是Bluecraft服务器的封禁人员名单" name="description">
+    <meta content="Bluecraft管理组" name="author">
+    <title>封禁人员名单</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="./images/logo.ico" rel="icon">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;400;700&display=swap" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/bluecraft.css" rel="stylesheet">
+    <link href="css/navbar.css?v=20261207c" rel="stylesheet">
+    <style>
+        /* 封禁名单页为浅色背景，让顶栏初始即保持与主页吸顶态一致的深蓝毛玻璃质感 */
+        .bc-navbar .container {
+            background: rgba(14, 28, 52, 0.82);
+            border-color: rgba(0, 219, 255, 0.28);
+            box-shadow: 0 12px 32px rgba(6, 20, 48, 0.24);
+            backdrop-filter: blur(16px) saturate(170%);
+            -webkit-backdrop-filter: blur(16px) saturate(170%);
+        }
+
+        .ban-page-content {
+            padding-top: 96px;
+            padding-bottom: 60px;
+        }
+
+        .modal {
+            z-index: 1060;
+            padding-top: 12vh;
+        }
+
+        .modal-backdrop {
+            z-index: 1050; /* 确保遮罩层低于模态框且高于顶栏 */
+        }
+
+        .ban-list {
+            margin-top: 50px;
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            white-space: normal;
+        }
+
+        .ban-list li {
+            margin-right: 30px;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            background: rgba(178, 39, 39, 0.9);
+            color: white;
+            border-radius: var(--border-radius-small);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .ban-list li:hover {
+            background: rgba(101, 22, 22, 1);
+        }
+
+
+    </style>
+</head>
+<body>
+
+<main>
+    <header class="site-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 col-12 d-flex flex-wrap">
+                    <p class="d-flex me-4 mb-0">
+                        <strong class="text-dark"><a style="color: azure;">欢迎来到Bluecraft!</a></strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg bc-navbar" id="bcNavbar">
+        <div class="container rounded-5">
+            <div class="bc-brand-wrap">
+                <a class="navbar-brand" href="index.html">
+                    <img alt="Bluecraft Logo" class="logo-image" src="./images/BluecraftLogo.svg" loading="lazy" decoding="async">
+                </a>
+            </div>
+
+            <a class="btn custom-btn d-lg-none ms-auto me-4"
+               href="https://qm.qq.com/cgi-bin/qm/qr?k=Bj137bEZihI3Bt1LpopIG0ZwvwWbBA7r&jump_from=webapi&authKey=tRbFjScgGBaj5GoFt5/I0Z4fhw885oAq8GPoQ6+ZhnNnXb1i5QRmc5Cg6cZ0mTXo">点我入群</a>
+            <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
+                    class="navbar-toggler"
+                    data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center ms-auto me-lg-4 text-center">
+                    <span class="bc-nav-indicator" aria-hidden="true"></span>
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html">主页</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#section_2">关于</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#mascot">看板娘</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#section_3">玩家建筑</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#section_4">管理委员会</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#section_5">服务器类型</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#hardware">服务器硬件</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#section_6">玩家评价</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link click-scroll" href="index.html#notice">公告</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <span class="ban-player"><a class="nav-link click-scroll active" aria-current="page"
+                                                    href="ban-players.html">封禁名单</a></span>
+                    </li>
+                </ul>
+
+                <a class="btn custom-btn d-lg-block d-none"
+                   href="https://qm.qq.com/cgi-bin/qm/qr?k=Bj137bEZihI3Bt1LpopIG0ZwvwWbBA7r&jump_from=webapi&authKey=tRbFjScgGBaj5GoFt5/I0Z4fhw885oAq8GPoQ6+ZhnNnXb1i5QRmc5Cg6cZ0mTXo"
+                   target="_blank">加入</a>
+            </div>
+            <div class="bc-nav-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </nav>
+    <div class="bc-nav-backdrop" id="bcNavBackdrop" aria-hidden="true"></div>
+
+
+    <div class="container ban-page-content">
+        <h2 class="border-bottom">封禁名单</h2>
+        <ul class="ban-list" id="bannedList">
+            <!-- 用户列表会在这里生成 -->
+        </ul>
+    </div>
+</main>
+
+<!-- 模态框 -->
+<div aria-hidden="true" aria-labelledby="modalLabel" class="modal" id="userModal" role="dialog" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel">被封禁用户信息</h5>
+                <button class="btn-close" data-bs-dismiss="modal" type="button">
+                </button>
+            </div>
+            <div class="modal-body">
+                <p><strong>用户名:</strong> <span id="userName"></span></p>
+                <p><strong>封禁理由:</strong> <span id="banReason"></span></p>
+                <p><strong>封禁者:</strong> <span id="bannedBy"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 示例数据
+    const bannedUsers = [
+        {name: "用户1", reason: "违规行为", bannedBy: "管理员A"},
+        {name: "用户2", reason: "恶意评论", bannedBy: "管理员B"},
+        {name: "用户3", reason: "账户盗用", bannedBy: "管理员C"},
+    ];
+
+    // 生成用户列表
+    const bannedList = document.getElementById('bannedList');
+    bannedUsers.forEach(user => {
+        const listItem = document.createElement('li');
+        listItem.textContent = user.name;
+        listItem.style.cursor = 'pointer';
+        listItem.onclick = () => showModal(user);
+        bannedList.appendChild(listItem);
+    });
+
+    // 显示模态框
+    function showModal(user) {
+        document.getElementById('userName').textContent = user.name;
+        document.getElementById('banReason').textContent = user.reason;
+        document.getElementById('bannedBy').textContent = user.bannedBy;
+        $('#userModal').modal('show');
+    }
+</script>
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/navbar.js?v=20261207b"></script>
+</body>
+</html>

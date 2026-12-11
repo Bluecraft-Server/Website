@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - 页面未找到</title>
+    <link rel="stylesheet" href="./css/404style.css">
+    <style>
+        .logo {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 100px; /* 根据需要调整 LOGO 宽度 */
+            height: auto; /* 高度自适应 */
+            z-index: 10; /* 确保 LOGO 在最上层 */
+        }
+    </style>
+</head>
+<body>
+    <section class="error-body">
+        <!-- 背景视频 -->
+        <video preload="auto" class="background" src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/396624/err.mp4" autoplay muted loop></video>
+        <!-- LOGO -->
+        <img src="./images/BluecraftLogo.svg" alt="Bluecraft Logo" class="logo">
+        <div class="message">
+            <h1 t="404">404</h1>
+            <div class="bottom">
+                <p>这个地方很奇怪，我们换个地方吧老师！</p>
+                <a href="index.html">返回主页面</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

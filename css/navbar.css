@@ -1,0 +1,476 @@
+/* 仅在主内容区与评价区裁切横向溢出，避免在 html/body 上同时设 overflow-x: hidden 破坏移动端 window 滚动 */
+main {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.evaluation-section {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+/*---------------------------------------
+  NAVBAR 顶栏交互与视觉优化
+-----------------------------------------*/
+.bc-navbar {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding: 0 12px;
+    background: transparent !important;
+    transition: top 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.bc-navbar.is-scrolled {
+    top: 10px;
+}
+
+.bc-navbar.is-hidden {
+    transform: translateY(calc(-100% - 24px));
+}
+
+.bc-navbar .container {
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+    padding: 6px 18px;
+    border-radius: 999px !important;
+    background: rgba(14, 28, 52, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 24px rgba(6, 20, 48, 0.14);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                padding 0.3s ease,
+                border-radius 0.25s ease;
+}
+
+.bc-navbar.is-scrolled .container,
+.bc-navbar.is-menu-open .container {
+    background: rgba(14, 28, 52, 0.82);
+    border-color: rgba(0, 219, 255, 0.28);
+    box-shadow: 0 12px 32px rgba(6, 20, 48, 0.28);
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+.bc-navbar.is-scrolled .container {
+    padding: 4px 18px;
+}
+
+/* Logo 区域平滑缩放 */
+.bc-navbar .bc-brand-wrap {
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.bc-navbar .navbar-brand {
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.bc-navbar .logo-image {
+    height: 46px;
+    width: auto;
+    max-height: none;
+    transition: height 0.28s ease, transform 0.25s ease;
+}
+
+.bc-navbar.is-scrolled .logo-image {
+    height: 38px;
+}
+
+.bc-navbar .navbar-brand:hover .logo-image {
+    transform: scale(1.04);
+}
+
+/* 桌面端导航列表与滑动指示器 */
+.bc-navbar .navbar-nav {
+    position: relative;
+    gap: 2px;
+}
+
+.bc-navbar .nav-item {
+    position: relative;
+    z-index: 1;
+}
+
+.bc-navbar .navbar-nav .nav-link {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    padding: 9px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.bc-navbar .navbar-nav .nav-link:hover,
+.bc-navbar .navbar-nav .nav-link:focus-visible {
+    color: #ffffff;
+    font-weight: 500;
+    outline: none;
+}
+
+.bc-navbar .navbar-nav .nav-link.active {
+    color: #7ee8ff;
+    font-weight: 500;
+}
+
+/* 封禁名单独立警示态 */
+.bc-navbar .navbar-nav .ban-player .nav-link:hover,
+.bc-navbar .navbar-nav .ban-player .nav-link.active {
+    color: #ff8a8a;
+    background: rgba(231, 76, 60, 0.18);
+    font-weight: 500;
+}
+
+/* 桌面端滑动胶囊指示器 */
+.bc-nav-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 36px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(74, 163, 255, 0.30), rgba(0, 219, 255, 0.22));
+    border: 1px solid rgba(0, 219, 255, 0.45);
+    box-shadow: 0 0 14px rgba(0, 219, 255, 0.18);
+    transform: translate3d(0, -50%, 0);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+}
+
+.bc-nav-indicator.is-visible {
+    opacity: 1;
+}
+
+/* 右侧加入按钮 */
+.bc-navbar .custom-btn {
+    background: linear-gradient(135deg, #0d6efd 0%, #05a2f6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 8px 20px;
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(13, 110, 253, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.bc-navbar .custom-btn:hover {
+    background: linear-gradient(135deg, #0d6efd 0%, #00dbff 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 219, 255, 0.38);
+    filter: brightness(1.04);
+}
+
+/* 胶囊底部阅读进度条 */
+.bc-nav-progress {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bc-nav-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #034fff 0%, #05a2f6 55%, #00ffa6 100%);
+    will-change: transform;
+}
+
+/* 移动端遮罩 */
+.bc-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1020;
+    background: rgba(6, 16, 36, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.bc-nav-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 中等桌面屏微调，避免 10 个导航项拥挤 */
+@media screen and (min-width: 992px) and (max-width: 1199.98px) {
+    .bc-navbar .navbar-nav {
+        margin-right: 8px !important;
+        gap: 0;
+    }
+
+    .bc-navbar .navbar-nav .nav-link {
+        font-size: 13.5px;
+        padding: 8px 7px;
+    }
+
+    .bc-navbar .logo-image {
+        height: 38px;
+    }
+}
+
+/* 移动端 / 平板折叠菜单体验优化 */
+@media screen and (max-width: 991.98px) {
+    .bc-navbar {
+        top: 46px;
+        padding: 0 10px;
+    }
+
+    .bc-navbar.is-scrolled {
+        top: 8px;
+    }
+
+    .bc-navbar .container {
+        border-radius: 24px !important;
+        padding: 6px 14px;
+    }
+
+    .bc-navbar.is-scrolled .container {
+        padding: 5px 14px;
+    }
+
+    .bc-navbar .logo-image {
+        height: 40px;
+    }
+
+    .bc-navbar.is-scrolled .logo-image {
+        height: 36px;
+    }
+
+    .bc-nav-indicator {
+        display: none;
+    }
+
+    .bc-nav-progress {
+        left: 18px;
+        right: 18px;
+    }
+
+    .bc-navbar .navbar-collapse {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 8px;
+    }
+
+    .bc-navbar .navbar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px 0 10px !important;
+        margin: 0 !important;
+    }
+
+    .bc-navbar .navbar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 10px 12px !important;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 15px;
+    }
+
+    .bc-navbar .navbar-nav .nav-link.active {
+        background: linear-gradient(135deg, rgba(74, 163, 255, 0.30), rgba(0, 219, 255, 0.22));
+        border-color: rgba(0, 219, 255, 0.5);
+        color: #ffffff;
+    }
+
+    .bc-navbar .navbar-nav .nav-item:last-of-type:nth-of-type(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .bc-navbar .navbar-nav .ban-player .nav-link {
+        color: #ffb3b3;
+        background: rgba(231, 76, 60, 0.10);
+        border-color: rgba(231, 76, 60, 0.28);
+    }
+
+    .bc-navbar .navbar-nav .ban-player {
+        display: block;
+        width: 100%;
+    }
+
+    .bc-navbar .custom-btn.d-lg-none {
+        padding: 7px 14px;
+        font-size: 13px;
+        margin-right: 12px !important;
+    }
+}
+
+/*---------------------------------------
+  BACK TO TOP 实时液态玻璃回到顶部按钮（纯图标）
+-----------------------------------------*/
+.bc-back-to-top {
+    position: fixed;
+    right: 22px;
+    right: max(22px, env(safe-area-inset-right));
+    bottom: 24px;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 1015;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    /* 高透实时液态玻璃：让背后滚动的页面内容真实折射透出 */
+    background: radial-gradient(
+        120% 120% at 28% 20%,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(210, 238, 255, 0.22) 42%,
+        rgba(14, 42, 82, 0.26) 100%
+    );
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(10px) saturate(210%) brightness(1.08);
+    backdrop-filter: url(#bc-liquid-glass) blur(6px) saturate(210%) brightness(1.08);
+    -webkit-backdrop-filter: blur(12px) saturate(210%) brightness(1.08);
+    box-shadow:
+        0 10px 30px rgba(10, 32, 72, 0.20),
+        0 2px 10px rgba(0, 219, 255, 0.16),
+        inset 0 2px 2px rgba(255, 255, 255, 0.80),
+        inset 1px 0 2px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(0, 195, 255, 0.28),
+        inset 0 -1px 1px rgba(14, 38, 76, 0.22);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 16px, 0) scale(0.9);
+    transition: opacity 0.28s ease,
+                visibility 0.28s ease,
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+/* 液态玻璃顶部镜面高光与底部焦散光晕 */
+.bc-back-to-top::before {
+    content: "";
+    position: absolute;
+    inset: 2px 5px auto 5px;
+    height: 46%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.06) 75%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.bc-back-to-top::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 3px 10px;
+    height: 22%;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(126, 232, 255, 0.55) 0%, rgba(126, 232, 255, 0) 75%);
+    pointer-events: none;
+}
+
+.bc-back-to-top svg {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 1px 3px rgba(10, 28, 60, 0.55));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bc-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (hover: hover) {
+    .bc-back-to-top:hover {
+        border-color: rgba(255, 255, 255, 0.82);
+        background: radial-gradient(
+            120% 120% at 28% 20%,
+            rgba(255, 255, 255, 0.56) 0%,
+            rgba(180, 236, 255, 0.30) 45%,
+            rgba(13, 62, 130, 0.30) 100%
+        );
+        transform: translate3d(0, -3px, 0) scale(1.06);
+        box-shadow:
+            0 14px 36px rgba(10, 32, 72, 0.24),
+            0 0 22px rgba(0, 219, 255, 0.32),
+            inset 0 2px 3px rgba(255, 255, 255, 0.92),
+            inset 0 -3px 8px rgba(0, 219, 255, 0.38);
+    }
+
+    .bc-back-to-top:hover svg {
+        transform: translateY(-2px);
+    }
+}
+
+.bc-back-to-top:focus-visible {
+    border-color: rgba(0, 219, 255, 0.85);
+    outline: none;
+}
+
+.bc-back-to-top:active {
+    transform: translate3d(0, 0, 0) scale(0.94);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+@media screen and (max-width: 991.98px) {
+    .bc-back-to-top {
+        right: 16px;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        width: 50px;
+        height: 50px;
+    }
+
+    .bc-back-to-top svg {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bc-navbar,
+    .bc-navbar .container,
+    .bc-nav-indicator,
+    .bc-nav-backdrop,
+    .bc-back-to-top,
+    .bc-back-to-top svg {
+        transition: none;
+    }
+}

@@ -1,0 +1,433 @@
+/*---------------------------------------
+  MASCOT 看板娘展示区块
+-----------------------------------------*/
+.mascot-section {
+    --mascot-cyan: #5ce1e6;
+    --mascot-blue: #4aa3ff;
+    --mascot-blue-2: #6ad0ff;
+    --mascot-ink: #2c3e50;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 18% 30%, rgba(92, 225, 230, 0.22) 0, rgba(92, 225, 230, 0) 42%),
+        radial-gradient(circle at 85% 80%, rgba(74, 163, 255, 0.18) 0, rgba(74, 163, 255, 0) 45%),
+        linear-gradient(180deg, #f0f8ff 0%, #e8f4ff 100%);
+}
+
+/* 背景装饰：光环 & 三角（取自设定图中的光环设计） */
+.mascot-deco {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    border: 2px solid rgba(92, 225, 230, 0.35);
+}
+
+.mascot-deco::after {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    border: 1px solid rgba(92, 225, 230, 0.35);
+}
+
+.mascot-deco-1 { width: 420px; height: 420px; top: -140px; right: -120px; }
+.mascot-deco-2 { width: 260px; height: 260px; bottom: -90px; left: -80px; }
+
+.mascot-section .container { position: relative; z-index: 1; }
+
+/* 主布局：使用独立 CSS Grid，避免受 bootstrap.min.css 中被修改的 .col-lg-5 影响 */
+.mascot-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 36px;
+    align-items: center;
+}
+
+.mascot-col-visual,
+.mascot-col-info {
+    min-width: 0;
+}
+
+/* 标题 */
+.mascot-eyebrow {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #034fff 0%, #3d83e4 35%, #05a2f6 70%, #00ffa6 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: heroGradientFlow 8s ease-in-out infinite;
+    margin-bottom: 6px;
+}
+
+.mascot-title {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 0;
+}
+
+.mascot-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--mascot-blue), var(--mascot-blue-2));
+}
+
+/* 立绘舞台 */
+.mascot-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100%;
+    padding: 20px 10px 0;
+}
+
+.mascot-stage::before {
+    /* 立绘背后的光圈 */
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(92%, 460px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(214, 240, 255, 0.75) 45%, rgba(214, 240, 255, 0) 70%);
+    box-shadow: 0 0 0 2px rgba(92, 225, 230, 0.35), 0 0 0 22px rgba(92, 225, 230, 0.08);
+    animation: mascotPulse 4.5s ease-in-out infinite;
+}
+
+.mascot-figure {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 440px;
+    animation: mascotFloat 5s ease-in-out infinite;
+}
+
+.mascot-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 24px rgba(13, 110, 253, 0.18));
+    transition: transform .4s ease;
+}
+
+.mascot-stage:hover .mascot-figure img { transform: scale(1.02) rotate(-0.6deg); }
+
+.mascot-signature {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    font-size: 12px;
+    color: #7f8c8d;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+@keyframes mascotFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes mascotPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(92, 225, 230, 0.35), 0 0 0 22px rgba(92, 225, 230, 0.08); }
+    50% { box-shadow: 0 0 0 2px rgba(92, 225, 230, 0.55), 0 0 0 34px rgba(92, 225, 230, 0.04); }
+}
+
+/* 资料卡 */
+.mascot-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 247, 250, 0.96) 100%);
+    border-radius: 16px;
+    border: 1px solid rgba(52, 152, 219, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    position: relative;
+}
+
+.mascot-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--mascot-blue), var(--mascot-cyan));
+}
+
+.mascot-name-row {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 6px;
+}
+
+.mascot-name {
+    font-size: 64px;
+    line-height: 1;
+    margin: 0;
+    color: var(--mascot-ink);
+}
+
+.mascot-name-sub {
+    font-size: 16px;
+    color: #6c757d;
+    padding-bottom: 6px;
+}
+
+.mascot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.mascot-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #4aa3ff 0%, #6ad0ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 -2px 6px rgba(255, 255, 255, 0.25);
+}
+
+.mascot-tags li span { font-weight: 400; opacity: .9; }
+
+.mascot-desc {
+    color: var(--mascot-ink);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.mascot-subtitle {
+    font-size: 18px;
+    color: #3498db;
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mascot-subtitle::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(52, 152, 219, 0.35), rgba(52, 152, 219, 0));
+}
+
+/* 随身物品 */
+.mascot-items {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.mascot-item {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.10), rgba(52, 152, 219, 0.04));
+    border: 1px solid rgba(52, 152, 219, 0.22);
+    border-radius: 14px;
+    padding: 12px 8px 10px;
+    text-align: center;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    cursor: default;
+}
+
+.mascot-item:hover,
+.mascot-item:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.10);
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.16), rgba(92, 225, 230, 0.10));
+}
+
+.mascot-item-img {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.mascot-item-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.mascot-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--mascot-ink);
+    line-height: 1.3;
+}
+
+.mascot-item small {
+    display: block;
+    font-size: 12px;
+    color: #7f8c8d;
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+/* 按钮 */
+.mascot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.mascot-actions .custom-btn { font-size: 15px; padding: 10px 22px; }
+.mascot-actions .custom-btn i { margin-right: 6px; }
+
+/* 设定图灯箱 */
+.mascot-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(10, 20, 40, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.mascot-lightbox.is-open { opacity: 1; visibility: visible; }
+
+.mascot-lightbox-body {
+    max-width: min(1400px, 100%);
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    transform: scale(.96);
+    transition: transform .25s ease;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mascot-lightbox.is-open .mascot-lightbox-body { transform: scale(1); }
+
+.mascot-lightbox-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mascot-lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 26px;
+    line-height: 44px;
+    cursor: pointer;
+}
+
+.mascot-lightbox-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+.mascot-lightbox-tip {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin: 0;
+    text-align: center;
+}
+
+.mascot-lightbox-tip a { color: var(--primary-color); }
+
+body.mascot-lock { overflow: hidden; }
+
+/* ---------- 响应式 ---------- */
+@media screen and (max-width: 1199px) {
+    .mascot-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 991px) {
+    .mascot-layout { grid-template-columns: 1fr; gap: 24px; }
+    .mascot-stage { padding-top: 0; margin-bottom: 4px; }
+    .mascot-figure { max-width: 340px; }
+    .mascot-stage::before { width: min(80%, 360px); }
+    .mascot-card { padding: 26px 22px; }
+    .mascot-name { font-size: 52px; }
+    .mascot-items { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 767px) {
+    .mascot-deco-1 { width: 260px; height: 260px; top: -90px; right: -90px; }
+    .mascot-deco-2 { display: none; }
+    .mascot-figure { max-width: 280px; }
+    .mascot-items { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .mascot-desc { font-size: 16px; }
+    .mascot-lightbox { padding: 60px 10px 16px; }
+    .mascot-lightbox-body { max-height: calc(100vh - 140px); }
+    /* 手机上设定图较宽，允许横向滑动查看细节 */
+    .mascot-lightbox-body img { width: 200%; max-width: none; }
+}
+
+@media screen and (max-width: 480px) {
+    .mascot-figure { max-width: 240px; }
+    .mascot-card { padding: 22px 16px; }
+    .mascot-name { font-size: 44px; }
+    .mascot-tags li { font-size: 13px; padding: 5px 11px; }
+    .mascot-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mascot-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: left;
+        padding: 12px 16px;
+    }
+    .mascot-item:last-child:nth-child(odd) .mascot-item-img {
+        height: 48px;
+        width: 48px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    .mascot-item-img { height: 56px; }
+    .mascot-actions .custom-btn { flex: 1 1 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot-figure,
+    .mascot-stage::before,
+    .mascot-eyebrow { animation: none; }
+}
