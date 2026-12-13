@@ -8,7 +8,7 @@
   "nodes": [
     {
       "id": "main",
-      "tag": "Node 01 · 核心节点",
+      "tag": "Node 01 / 核心节点",
       "tagIcon": "bi-server",
       "icon": "bi-cpu",
       "title": "主服务器",
@@ -23,7 +23,7 @@
     },
     {
       "id": "storage",
-      "tag": "Node 02 · 存储节点",
+      "tag": "Node 02 / 存储节点",
       "tagIcon": "bi-hdd-stack",
       "icon": "bi-hdd-stack",
       "title": "存储服务器",
@@ -39,7 +39,7 @@
     },
     {
       "id": "agent",
-      "tag": "Node 03 · Agent 节点",
+      "tag": "Node 03 / Agent 节点",
       "tagIcon": "bi-robot",
       "icon": "bi-robot",
       "title": "Agent 服务器",
@@ -55,7 +55,7 @@
     },
     {
       "id": "ai",
-      "tag": "Node 04 · 算力节点",
+      "tag": "Node 04 / 算力节点",
       "tagIcon": "bi-lightning-charge",
       "icon": "bi-gpu-card",
       "title": "AI 算力服务器",

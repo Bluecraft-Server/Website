@@ -96,23 +96,24 @@ function getInitials(name: string): string {
     padding: 7px 14px;
     border-radius: var(--bc-radius-pill);
     border: 1px solid var(--bc-border);
-    background: rgba(13, 22, 41, 0.72);
+    background: #ffffff;
     color: var(--bc-ink-secondary);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
   }
 
   .bc-role-tab:hover {
-    border-color: var(--bc-border-strong);
-    color: var(--bc-ink);
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan-deep);
   }
 
   .bc-role-tab.is-active {
-    background: var(--bc-cyan);
+    background: linear-gradient(135deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 100%);
     border-color: transparent;
-    color: #04101f;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(18, 138, 250, 0.25);
   }
 
   .bc-committee-grid {
@@ -125,7 +126,7 @@ function getInitials(name: string): string {
     padding: 18px 20px;
     display: flex;
     align-items: flex-start;
-    gap: 15px;
+    gap: 14px;
   }
 
   .bc-member-card.is-hidden {
@@ -134,13 +135,13 @@ function getInitials(name: string): string {
 
   .bc-member-avatar-wrap {
     position: relative;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
     overflow: hidden;
     flex-shrink: 0;
-    border: 2px solid rgba(56, 189, 248, 0.35);
-    background: rgba(56, 189, 248, 0.16);
+    border: 2px solid var(--bc-border);
+    background: var(--bc-surface-tint);
   }
 
   .bc-member-fallback {
@@ -151,8 +152,8 @@ function getInitials(name: string): string {
     justify-content: center;
     font-family: var(--bc-font-mono);
     font-size: 16px;
-    font-weight: 700;
-    color: var(--bc-cyan-bright);
+    font-weight: 800;
+    color: var(--bc-cyan);
   }
 
   .bc-member-avatar {
@@ -169,29 +170,30 @@ function getInitials(name: string): string {
   }
 
   .bc-member-head h3 {
-    margin: 0 0 7px;
-    font-size: 17px;
-    font-weight: 700;
-    color: #fff;
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--bc-ink);
+    word-break: break-word;
   }
 
   .bc-member-roles {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
   .bc-role-pill {
+    padding: 2px 8px;
+    border-radius: var(--bc-radius-xs);
     font-family: var(--bc-font-mono);
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.06em;
-    padding: 2px 8px;
-    border-radius: var(--bc-radius-xs);
-    color: var(--role-color, var(--bc-cyan-bright));
-    background: color-mix(in srgb, var(--role-color, #38bdf8) 15%, transparent);
-    border: 1px solid color-mix(in srgb, var(--role-color, #38bdf8) 38%, transparent);
+    color: var(--role-color, var(--bc-cyan-deep));
+    background: color-mix(in srgb, var(--role-color, var(--bc-cyan)) 12%, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--role-color, var(--bc-cyan)) 28%, transparent);
   }
 
   .role-owner { --role-color: var(--role-owner); }
@@ -214,13 +216,13 @@ function getInitials(name: string): string {
     line-height: 1.6;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .bc-committee-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 620px) {
     .bc-committee-grid {
       grid-template-columns: 1fr;
     }
@@ -229,26 +231,28 @@ function getInitials(name: string): string {
 
 <script>
   const tabsWrap = document.getElementById('bcCommitteeTabs');
-  const memberCards = Array.from(document.querySelectorAll<HTMLElement>('.bc-member-card'));
+  const grid = document.getElementById('bcCommitteeGrid');
 
-  tabsWrap?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-role-tab');
-    if (!btn) return;
-    const filter = btn.dataset.roleFilter || 'ALL';
+  tabsWrap?.querySelectorAll<HTMLButtonElement>('.bc-role-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = (tab.dataset.roleFilter || 'ALL').toUpperCase();
+      tabsWrap.querySelectorAll('.bc-role-tab').forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
 
-    tabsWrap.querySelectorAll<HTMLButtonElement>('.bc-role-tab').forEach((t) => {
-      const active = t === btn;
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-
-    memberCards.forEach((card) => {
-      const roles = (card.dataset.roles || '').split(',');
-      const match =
-        filter === 'ALL' ||
-        roles.includes(filter) ||
-        (filter === 'PVP' && roles.includes('YSM'));
-      card.classList.toggle('is-hidden', !match);
+      grid?.querySelectorAll<HTMLElement>('.bc-member-card').forEach((card) => {
+        if (filter === 'ALL') {
+          card.classList.remove('is-hidden');
+          return;
+        }
+        const roles = (card.dataset.roles || '').split(',');
+        const match = filter === 'PVP'
+          ? roles.includes('PVP') || roles.includes('YSM')
+          : roles.includes(filter);
+        card.classList.toggle('is-hidden', !match);
+      });
     });
   });
 </script>

@@ -15,7 +15,7 @@ const defaultTrack = SITE.bgm.tracks[0];
     <div class="bc-bgm-wrap" id="bcBgmWrap">
       <div class="bc-bgm-panel" id="bcBgmPanel" aria-hidden="true">
         <div class="bc-bgm-head">
-          <span class="bc-bgm-badge">BGM // OPT-IN</span>
+          <span class="bc-bgm-badge">BGM // SCHALE AUDIO</span>
           <button class="bc-bgm-close" id="bcBgmClose" type="button" aria-label="收起播放器">
             <X size={14} aria-hidden="true" />
           </button>
@@ -88,36 +88,38 @@ const defaultTrack = SITE.bgm.tracks[0];
   }
 
   .bc-dock-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     border: 1px solid var(--bc-border-strong);
-    background: rgba(9, 17, 35, 0.86);
-    color: var(--bc-cyan-bright);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--bc-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--bc-shadow-md);
+    backdrop-filter: blur(12px);
     transition:
-      transform 200ms var(--bc-ease),
-      border-color 200ms ease,
-      box-shadow 200ms ease,
-      opacity 220ms ease;
+      transform 180ms var(--bc-ease),
+      border-color 180ms ease,
+      color 180ms ease,
+      background-color 180ms ease,
+      opacity 200ms ease;
   }
 
   .bc-dock-btn:hover {
     transform: translateY(-2px);
-    border-color: var(--bc-cyan-bright);
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan);
     box-shadow: var(--bc-shadow-md), var(--bc-glow-cyan);
   }
 
   .bc-bgm-toggle.is-playing {
-    border-color: var(--bc-cyan-bright);
-    background: rgba(56, 189, 248, 0.2);
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    background: linear-gradient(135deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 100%);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--bc-glow-btn);
   }
 
   .bc-top-btn {
@@ -134,33 +136,29 @@ const defaultTrack = SITE.bgm.tracks[0];
 
   .bc-bgm-wrap {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
   }
 
   .bc-bgm-panel {
     position: absolute;
     right: 0;
-    bottom: 56px;
+    bottom: 54px;
     width: 264px;
-    padding: 14px 16px;
+    padding: 15px 16px;
     border-radius: var(--bc-radius-md);
-    background: rgba(9, 17, 35, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--bc-border-strong);
+    box-shadow: var(--bc-shadow-lg);
     backdrop-filter: blur(16px);
-    box-shadow: var(--bc-shadow-lg), var(--bc-glow-cyan);
     opacity: 0;
+    transform: translateY(8px) scale(0.96);
     pointer-events: none;
-    transform: translateY(10px) scale(0.96);
-    transform-origin: bottom right;
     transition: opacity 200ms var(--bc-ease), transform 200ms var(--bc-ease);
   }
 
   .bc-bgm-panel.is-open {
     opacity: 1;
-    pointer-events: auto;
     transform: translateY(0) scale(1);
+    pointer-events: auto;
   }
 
   .bc-bgm-head {
@@ -173,49 +171,75 @@ const defaultTrack = SITE.bgm.tracks[0];
   .bc-bgm-badge {
     font-family: var(--bc-font-mono);
     font-size: 10px;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     color: var(--bc-cyan);
   }
 
   .bc-bgm-close {
-    background: transparent;
-    border: 0;
-    color: var(--bc-ink-muted);
-    cursor: pointer;
-    padding: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--bc-border);
+    background: var(--bc-surface-tint);
+    color: var(--bc-ink-secondary);
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 
   .bc-bgm-close:hover {
     color: var(--bc-ink);
+    border-color: var(--bc-cyan);
   }
 
   .bc-bgm-title {
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--bc-ink);
     margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .bc-bgm-controls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 10px;
   }
 
-  .bc-bgm-play {
+  .bc-bgm-play,
+  .bc-bgm-mute {
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    border: 0;
-    background: var(--bc-cyan);
-    color: #04101f;
+    border-radius: 8px;
+    border: 1px solid var(--bc-border);
+    background: var(--bc-surface-tint);
+    color: var(--bc-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .bc-bgm-play {
+    background: var(--bc-cyan);
+    border-color: var(--bc-cyan);
+    color: #ffffff;
+  }
+
+  .bc-bgm-play:hover {
+    background: var(--bc-cyan-deep);
+  }
+
+  .bc-bgm-mute:hover {
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan);
   }
 
   .bc-bgm-play .icon-pause,
@@ -223,23 +247,20 @@ const defaultTrack = SITE.bgm.tracks[0];
     display: none;
   }
 
-  .bc-bgm-play.is-playing .icon-play,
+  .bc-bgm-play.is-playing .icon-play {
+    display: none;
+  }
+
+  .bc-bgm-play.is-playing .icon-pause {
+    display: block;
+  }
+
   .bc-bgm-mute.is-muted .icon-vol {
     display: none;
   }
 
-  .bc-bgm-play.is-playing .icon-pause,
   .bc-bgm-mute.is-muted .icon-mute {
     display: block;
-  }
-
-  .bc-bgm-mute {
-    background: transparent;
-    border: 0;
-    color: var(--bc-ink-secondary);
-    cursor: pointer;
-    padding: 4px;
-    display: inline-flex;
   }
 
   .bc-bgm-range {
@@ -252,9 +273,7 @@ const defaultTrack = SITE.bgm.tracks[0];
     font-family: var(--bc-font-mono);
     font-size: 10px;
     color: var(--bc-ink-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.4;
   }
 
   @media (max-width: 600px) {
@@ -267,18 +286,19 @@ const defaultTrack = SITE.bgm.tracks[0];
 
 <script>
   const topBtn = document.getElementById('bcBackToTop');
-  const toggleBtn = document.getElementById('bcBgmToggle');
-  const panel = document.getElementById('bcBgmPanel');
-  const closeBtn = document.getElementById('bcBgmClose');
-  const playBtn = document.getElementById('bcBgmPlay');
-  const muteBtn = document.getElementById('bcBgmMute');
-  const volumeInput = document.getElementById('bcBgmVolume') as HTMLInputElement | null;
-  const audio = document.getElementById('bcBgmAudio') as HTMLAudioElement | null;
+  const bgmToggle = document.getElementById('bcBgmToggle');
+  const bgmPanel = document.getElementById('bcBgmPanel');
+  const bgmClose = document.getElementById('bcBgmClose');
+  const bgmPlay = document.getElementById('bcBgmPlay');
+  const bgmMute = document.getElementById('bcBgmMute');
+  const bgmVolume = document.getElementById('bcBgmVolume') as HTMLInputElement | null;
+  const bgmAudio = document.getElementById('bcBgmAudio') as HTMLAudioElement | null;
 
-  // Back to Top
-  const updateTopVisibility = () => {
-    topBtn?.classList.toggle('is-visible', window.scrollY > 420);
-  };
+  function updateTopVisibility() {
+    if (!topBtn) return;
+    topBtn.classList.toggle('is-visible', window.scrollY > 420);
+  }
+
   window.addEventListener('scroll', updateTopVisibility, { passive: true });
   updateTopVisibility();
 
@@ -286,56 +306,57 @@ const defaultTrack = SITE.bgm.tracks[0];
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // BGM Player
-  if (audio && toggleBtn && panel && playBtn && muteBtn && volumeInput) {
-    audio.volume = Number(volumeInput.value || '0.35');
+  function setPanelOpen(open: boolean) {
+    if (!bgmPanel || !bgmToggle) return;
+    bgmPanel.classList.toggle('is-open', open);
+    bgmPanel.setAttribute('aria-hidden', String(!open));
+    bgmToggle.setAttribute('aria-expanded', String(open));
+  }
 
-    const setOpen = (open: boolean) => {
-      panel.classList.toggle('is-open', open);
-      panel.setAttribute('aria-hidden', String(!open));
-      toggleBtn.setAttribute('aria-expanded', String(open));
-    };
+  bgmToggle?.addEventListener('click', () => {
+    const isOpen = bgmPanel?.classList.contains('is-open');
+    setPanelOpen(!isOpen);
+  });
 
-    toggleBtn.addEventListener('click', () => {
-      setOpen(!panel.classList.contains('is-open'));
-    });
+  bgmClose?.addEventListener('click', () => setPanelOpen(false));
 
-    closeBtn?.addEventListener('click', () => setOpen(false));
+  if (bgmAudio && bgmPlay && bgmMute && bgmVolume) {
+    bgmAudio.volume = Number(bgmVolume.value || '0.35');
 
     const syncPlayUI = () => {
-      const playing = !audio.paused;
-      playBtn.classList.toggle('is-playing', playing);
-      toggleBtn.classList.toggle('is-playing', playing);
+      const playing = !bgmAudio.paused;
+      bgmPlay.classList.toggle('is-playing', playing);
+      bgmToggle?.classList.toggle('is-playing', playing);
     };
 
-    playBtn.addEventListener('click', async () => {
-      if (audio.paused) {
+    bgmPlay.addEventListener('click', async () => {
+      if (bgmAudio.paused) {
         try {
-          await audio.play();
+          await bgmAudio.play();
         } catch {
-          // User interaction blocked or load error
+          // Ignore autoplay/playback error
         }
       } else {
-        audio.pause();
+        bgmAudio.pause();
       }
       syncPlayUI();
     });
 
-    muteBtn.addEventListener('click', () => {
-      audio.muted = !audio.muted;
-      muteBtn.classList.toggle('is-muted', audio.muted);
+    bgmMute.addEventListener('click', () => {
+      bgmAudio.muted = !bgmAudio.muted;
+      bgmMute.classList.toggle('is-muted', bgmAudio.muted);
     });
 
-    volumeInput.addEventListener('input', () => {
-      const val = Number(volumeInput.value);
-      audio.volume = val;
-      if (val > 0 && audio.muted) {
-        audio.muted = false;
-        muteBtn.classList.remove('is-muted');
+    bgmVolume.addEventListener('input', () => {
+      const val = Number(bgmVolume.value);
+      bgmAudio.volume = val;
+      if (val > 0 && bgmAudio.muted) {
+        bgmAudio.muted = false;
+        bgmMute.classList.remove('is-muted');
       }
     });
 
-    audio.addEventListener('pause', syncPlayUI);
-    audio.addEventListener('play', syncPlayUI);
+    bgmAudio.addEventListener('play', syncPlayUI);
+    bgmAudio.addEventListener('pause', syncPlayUI);
   }
 </script>

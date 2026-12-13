@@ -3,19 +3,20 @@ import { ExternalLink, Mail, MessageSquare, Download, Tv, Code2, Clock } from '@
 import { SITE } from '../data/site';
 
 const quickLinks = [
-  { label: '关于与玩法', href: '/#about' },
-  { label: '3 步快速进服', href: '/#quickstart' },
   { label: '服务器与实时状态', href: '/#servers' },
+  { label: '关于与玩法', href: '/#about' },
   { label: '公告动态', href: '/#notices' },
-  { label: '看板娘「绊」', href: '/#mascot' },
   { label: '建筑画廊', href: '/#architecture' },
+  { label: '看板娘「绊」', href: '/#mascot' },
   { label: '物理硬件集群', href: '/#hardware' },
   { label: '管理委员会', href: '/#committee' },
+  { label: '玩家评价与荣誉墙', href: '/#reviews' },
   { label: '封禁人员公示', href: '/ban-players' },
 ];
 ---
 
 <footer class="bc-footer">
+  <div class="bc-footer-stripe" aria-hidden="true"></div>
   <div class="bc-container">
     <div class="bc-footer-grid">
       <!-- Brand & Uptime -->
@@ -33,7 +34,7 @@ const quickLinks = [
         <div class="bc-uptime-box" data-founded-at={SITE.foundedAt}>
           <div class="bc-uptime-head">
             <Clock size={14} aria-hidden="true" />
-            <span>稳定运行时长 / UPTIME</span>
+            <span>稳定运行时长 // UPTIME</span>
           </div>
           <code class="bc-uptime-val" id="bcUptimeCounter">计算中…</code>
         </div>
@@ -112,17 +113,26 @@ const quickLinks = [
 <style>
   .bc-footer {
     position: relative;
-    padding-top: 64px;
+    padding-top: 60px;
     padding-bottom: 36px;
-    background: #040710;
+    background: #ffffff;
     border-top: 1px solid var(--bc-border);
+  }
+
+  .bc-footer-stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 50%, rgba(18, 138, 250, 0.12) 100%);
   }
 
   .bc-footer-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 38px;
     border-bottom: 1px solid var(--bc-border-subtle);
   }
 
@@ -145,6 +155,7 @@ const quickLinks = [
     display: block;
     font-family: var(--bc-font-mono);
     font-size: 10px;
+    font-weight: 600;
     letter-spacing: 0.14em;
     color: var(--bc-cyan);
   }
@@ -163,7 +174,7 @@ const quickLinks = [
     gap: 4px;
     padding: 12px 16px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(13, 22, 41, 0.72);
+    background: var(--bc-surface-tint);
     border: 1px solid var(--bc-border);
   }
 
@@ -173,13 +184,14 @@ const quickLinks = [
     gap: 6px;
     font-family: var(--bc-font-mono);
     font-size: 11px;
+    font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan);
   }
 
   .bc-uptime-val {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--bc-ink);
   }
 
@@ -187,7 +199,7 @@ const quickLinks = [
     margin: 0 0 16px;
     font-family: var(--bc-font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bc-cyan);
@@ -213,12 +225,13 @@ const quickLinks = [
     align-items: center;
     gap: 8px;
     font-size: 14px;
+    font-weight: 500;
     color: var(--bc-ink-secondary);
     transition: color 160ms ease, transform 160ms ease;
   }
 
   .bc-footer-list a:hover {
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan);
     transform: translateX(2px);
   }
 
@@ -232,7 +245,7 @@ const quickLinks = [
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    padding-top: 24px;
+    padding-top: 22px;
     font-size: 12.5px;
     color: var(--bc-ink-muted);
   }
@@ -246,11 +259,12 @@ const quickLinks = [
 
   .bc-icp-link {
     color: var(--bc-ink-secondary);
+    font-weight: 500;
     transition: color 160ms ease;
   }
 
   .bc-icp-link:hover {
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan);
   }
 
   .sep {

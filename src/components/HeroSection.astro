@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import { Copy, Download, MessageSquare, Tv, ChevronDown, Sparkles, Server, Users, ShieldCheck } from '@lucide/astro';
+import { Copy, Download, MessageSquare, Tv, ChevronRight } from '@lucide/astro';
 import { SITE } from '../data/site';
 import heroFallbackSrc from '../assets/architecture/1.png';
 
@@ -8,12 +8,30 @@ const heroPoster = await getImage({
   src: heroFallbackSrc,
   width: 1600,
   format: 'webp',
-  quality: 80,
+  quality: 82,
 });
+
+const quickSteps = [
+  {
+    num: '01',
+    title: '下载官方整合包',
+    note: '123 网盘获取，建议分配 8~10GB 内存',
+  },
+  {
+    num: '02',
+    title: '添加并直连地址',
+    note: `多人游戏填入 ${SITE.server.address}`,
+  },
+  {
+    num: '03',
+    title: '加入官方 QQ 群',
+    note: `群号 ${SITE.links.qqGroupNumber}，获取更新与开荒组队`,
+  },
+];
 ---
 
 <section class="bc-hero" id="hero">
-  <!-- Background Media Layer -->
+  <!-- Full-Bleed Live Minecraft Video Backdrop -->
   <div class="bc-hero-media" aria-hidden="true">
     <img
       class="bc-hero-poster"
@@ -39,114 +57,101 @@ const heroPoster = await getImage({
     <div class="bc-hero-grid"></div>
   </div>
 
-  <div class="bc-container bc-hero-content">
-    <!-- Top Live Status Badge -->
-    <div class="bc-hero-status-row">
-      <a href="#servers" class="bc-hero-pill" id="bcHeroStatusPill">
-        <span class="bc-dot is-loading" id="bcHeroDot"></span>
-        <span class="bc-hero-pill-label" id="bcHeroStatusText">正在检测服务器状态…</span>
-        <span class="bc-hero-pill-sep">//</span>
-        <span class="bc-hero-pill-loc">BARE-METAL CLUSTER</span>
-      </a>
-    </div>
-
-    <!-- Main Headline -->
-    <div class="bc-hero-copy">
-      <h1 class="bc-hero-title">
-        <span class="bc-hero-brand">BLUECRAFT</span>
-        <span class="bc-hero-tagline">纯自有物理机 — 公益 Minecraft 模组与轻插件社区</span>
-      </h1>
-      <p class="bc-hero-desc">
-        自 2024 年 8 月稳定运行至今。无氪金特权、无商业套路——集合工业科技、奇幻冒险、枪械对抗与高自由度建筑，与 3000+ 玩家一起构建长久留存的方块世界。
-      </p>
-    </div>
-
-    <!-- Focused Join Bar (IP Copy + Primary Actions) -->
-    <div class="bc-join-console bc-hud-frame">
-      <div class="bc-join-ip-row">
-        <div class="bc-join-ip-meta">
-          <span class="bc-join-ip-label">SERVER ADDRESS // JAVA EDITION</span>
-          <code class="bc-join-ip-value">{SITE.server.address}</code>
-        </div>
-        <button
-          class="bc-btn bc-btn-primary bc-join-copy-btn"
-          type="button"
-          data-copy-text={SITE.server.address}
-          data-copy-success={`已复制服务器地址：${SITE.server.address}`}
-        >
-          <Copy size={16} aria-hidden="true" />
-          <span>一键复制 IP</span>
-        </button>
-      </div>
-
-      <div class="bc-join-actions">
-        <a
-          class="bc-btn bc-btn-outline"
-          href={SITE.links.clientDownload}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Download size={16} aria-hidden="true" />
-          <span>下载整合包</span>
-        </a>
-        <a
-          class="bc-btn bc-btn-outline"
-          href={SITE.links.qqGroup}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MessageSquare size={16} aria-hidden="true" />
-          <span>加入 QQ 群 ({SITE.links.qqGroupNumber})</span>
-        </a>
-        <a
-          class="bc-btn bc-btn-ghost"
-          href={SITE.links.bilibili}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Tv size={16} aria-hidden="true" />
-          <span>Bilibili 频道</span>
+  <div class="bc-container bc-hero-inner">
+    <div class="bc-hero-main">
+      <!-- Live Status Pill -->
+      <div class="bc-hero-status-row">
+        <a href="#servers" class="bc-hero-pill" id="bcHeroStatusPill">
+          <span class="bc-dot is-loading" id="bcHeroDot"></span>
+          <span class="bc-hero-pill-label" id="bcHeroStatusText">正在检测服务器状态…</span>
+          <span class="bc-hero-pill-sep">//</span>
+          <span class="bc-hero-pill-loc">BARE-METAL CLUSTER</span>
         </a>
       </div>
+
+      <!-- Main Editorial Copy -->
+      <div class="bc-hero-copy">
+        <h1 class="bc-hero-title">
+          <span class="bc-hero-brand">BLUECRAFT</span>
+          <span class="bc-hero-tagline">纯自有物理机 — 公益 Minecraft 模组与轻插件社区</span>
+        </h1>
+        <p class="bc-hero-desc">
+          自 2024 年 8 月稳定运行至今。零氪金特权、无商业套路——聚合工业科技、奇幻冒险、枪械对抗与高自由度建筑，与 3000+ 玩家共建长久留存的方块世界。
+        </p>
+      </div>
+
+      <!-- Floating Pure-White Schale Join Bar -->
+      <div class="bc-join-console bc-hud-frame">
+        <div class="bc-join-ip-row">
+          <div class="bc-join-ip-meta">
+            <span class="bc-join-ip-label">SERVER ADDRESS // JAVA EDITION</span>
+            <code class="bc-join-ip-value">{SITE.server.address}</code>
+          </div>
+          <button
+            class="bc-btn bc-btn-primary bc-join-copy-btn"
+            type="button"
+            data-copy-text={SITE.server.address}
+            data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+          >
+            <Copy size={16} aria-hidden="true" />
+            <span>一键复制 IP</span>
+          </button>
+        </div>
+
+        <div class="bc-join-actions">
+          <a
+            class="bc-btn bc-btn-outline"
+            href={SITE.links.clientDownload}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Download size={16} aria-hidden="true" />
+            <span>下载整合包</span>
+          </a>
+          <a
+            class="bc-btn bc-btn-outline"
+            href={SITE.links.qqGroup}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageSquare size={16} aria-hidden="true" />
+            <span>加入 QQ 群 ({SITE.links.qqGroupNumber})</span>
+          </a>
+          <a
+            class="bc-btn bc-btn-ghost"
+            href={SITE.links.bilibili}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Tv size={16} aria-hidden="true" />
+            <span>Bilibili 频道</span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Bottom Key Trust Metrics -->
-    <div class="bc-hero-metrics">
-      <div class="bc-hero-metric">
-        <Server size={16} aria-hidden="true" />
-        <div>
-          <strong>4 台物理节点</strong>
-          <span>448GB 内存 / 双路 4090</span>
-        </div>
+    <!-- Integrated Compact 3-Step Quick Start Dock -->
+    <div class="bc-hero-dock" aria-label="三步快速进服指引">
+      <div class="bc-hero-dock-label">
+        <span>QUICK START</span>
+        <strong>三步进服</strong>
       </div>
-      <div class="bc-hero-metric">
-        <ShieldCheck size={16} aria-hidden="true" />
-        <div>
-          <strong>100% 公益运营</strong>
-          <span>零氪金 / 绝不圈钱跑路</span>
-        </div>
-      </div>
-      <div class="bc-hero-metric">
-        <Users size={16} aria-hidden="true" />
-        <div>
-          <strong>3000+ 玩家足迹</strong>
-          <span>友善互助的二次元社区</span>
-        </div>
-      </div>
-      <div class="bc-hero-metric">
-        <Sparkles size={16} aria-hidden="true" />
-        <div>
-          <strong>持续进化生态</strong>
-          <span>工业模组 / 轻插件 / 存档复活</span>
-        </div>
+      <div class="bc-hero-dock-steps">
+        {quickSteps.map((step, idx) => (
+          <div class="bc-hero-step">
+            <span class="bc-hero-step-num">{step.num}</span>
+            <div class="bc-hero-step-text">
+              <strong>{step.title}</strong>
+              <span>{step.note}</span>
+            </div>
+            {idx < quickSteps.length - 1 && (
+              <ChevronRight size={15} class="bc-hero-step-arrow" aria-hidden="true" />
+            )}
+          </div>
+        ))}
       </div>
     </div>
   </div>
-
-  <a class="bc-scroll-cue" href="#quickstart" aria-label="向下滚动查看进服指南">
-    <span>SCROLL</span>
-    <ChevronDown size={16} aria-hidden="true" />
-  </a>
 </section>
 
 <style>
@@ -155,8 +160,8 @@ const heroPoster = await getImage({
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-top: calc(var(--bc-nav-height) + 32px);
-    padding-bottom: 64px;
+    padding-top: calc(var(--bc-nav-height) + 40px);
+    padding-bottom: 42px;
     overflow: hidden;
   }
 
@@ -174,7 +179,7 @@ const heroPoster = await getImage({
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
 
   .bc-hero-video {
@@ -186,33 +191,45 @@ const heroPoster = await getImage({
     opacity: 1;
   }
 
+  /* Bright luminous Blue Archive sky scrim — keeps video vivid on the right, ultra-legible on the left */
   .bc-hero-scrim {
     position: absolute;
     inset: 0;
-    background: rgba(5, 8, 17, 0.74);
+    background:
+      linear-gradient(
+        104deg,
+        rgba(246, 250, 255, 0.94) 0%,
+        rgba(242, 248, 255, 0.84) 44%,
+        rgba(232, 244, 255, 0.42) 76%,
+        rgba(224, 242, 254, 0.22) 100%
+      ),
+      linear-gradient(180deg, rgba(245, 249, 255, 0.35) 0%, transparent 28%, rgba(245, 249, 255, 0.92) 100%);
   }
 
   .bc-hero-grid {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(103, 232, 249, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(103, 232, 249, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 85%);
+      linear-gradient(rgba(18, 138, 250, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 138, 250, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.7) 0%, transparent 72%);
   }
 
-  .bc-hero-content {
+  .bc-hero-inner {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    gap: clamp(32px, 5vw, 52px);
+  }
+
+  .bc-hero-main {
+    max-width: 680px;
   }
 
   .bc-hero-status-row {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
   .bc-hero-pill {
@@ -221,23 +238,26 @@ const heroPoster = await getImage({
     gap: 9px;
     padding: 7px 16px;
     border-radius: var(--bc-radius-pill);
-    background: rgba(8, 15, 31, 0.78);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--bc-border-strong);
     backdrop-filter: blur(12px);
+    box-shadow: var(--bc-shadow-sm);
     font-family: var(--bc-font-mono);
     font-size: 12px;
+    font-weight: 600;
     color: var(--bc-ink);
-    transition: border-color 180ms ease, transform 180ms ease;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
 
   .bc-hero-pill:hover {
-    border-color: var(--bc-cyan-bright);
+    border-color: var(--bc-cyan);
     transform: translateY(-1px);
+    box-shadow: var(--bc-shadow-md);
   }
 
   .bc-hero-pill-sep {
     color: var(--bc-cyan);
-    opacity: 0.55;
+    opacity: 0.65;
   }
 
   .bc-hero-pill-loc {
@@ -246,55 +266,55 @@ const heroPoster = await getImage({
   }
 
   .bc-hero-copy {
-    max-width: 820px;
-    margin-bottom: 30px;
+    margin-bottom: 26px;
   }
 
   .bc-hero-title {
     margin: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .bc-hero-brand {
     font-family: var(--bc-font-sans);
-    font-size: clamp(46px, 8.2vw, 88px);
+    font-size: clamp(46px, 7.6vw, 84px);
     font-weight: 800;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    color: var(--bc-cyan-bright);
-    text-shadow: 0 8px 32px rgba(56, 189, 248, 0.28);
+    line-height: 0.98;
+    letter-spacing: 0.06em;
+    background: linear-gradient(125deg, #0b6ed4 0%, #128afa 55%, #00b4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(18, 138, 250, 0.16));
   }
 
   .bc-hero-tagline {
-    font-size: clamp(18px, 2.3vw, 24px);
-    font-weight: 700;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 800;
     color: var(--bc-ink);
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
   }
 
   .bc-hero-desc {
-    margin: 14px auto 0;
-    max-width: 650px;
-    font-size: clamp(14.5px, 1.4vw, 16px);
+    margin: 12px 0 0;
+    max-width: 590px;
+    font-size: clamp(14.5px, 1.35vw, 15.8px);
     color: var(--bc-ink-secondary);
     line-height: 1.75;
+    font-weight: 500;
   }
 
-  /* Tactical Join Console */
+  /* Pure White Frosted Schale Join Console */
   .bc-join-console {
     width: 100%;
-    max-width: 680px;
     padding: 18px 20px;
     border-radius: var(--bc-radius-md);
-    background: rgba(8, 16, 33, 0.82);
+    background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--bc-border-strong);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: var(--bc-shadow-lg), 0 0 42px rgba(56, 189, 248, 0.14);
-    margin-bottom: 34px;
+    box-shadow: var(--bc-shadow-lg);
   }
 
   .bc-join-ip-row {
@@ -302,24 +322,24 @@ const heroPoster = await getImage({
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding: 12px 14px;
+    padding: 12px 15px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(4, 9, 20, 0.72);
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    margin-bottom: 14px;
-    text-align: left;
+    background: var(--bc-surface-tint);
+    border: 1px solid var(--bc-border);
+    margin-bottom: 12px;
   }
 
   .bc-join-ip-meta {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
   }
 
   .bc-join-ip-label {
     font-family: var(--bc-font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
+    font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--bc-cyan);
   }
@@ -327,7 +347,7 @@ const heroPoster = await getImage({
   .bc-join-ip-value {
     font-size: clamp(15px, 2vw, 19px);
     font-weight: 700;
-    color: #fff;
+    color: var(--bc-ink);
     word-break: break-all;
   }
 
@@ -341,72 +361,136 @@ const heroPoster = await getImage({
     gap: 10px;
   }
 
-  /* Bottom Metrics Strip */
-  .bc-hero-metrics {
-    width: 100%;
-    max-width: 960px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .bc-hero-metric {
+  /* Compact 3-Step Quick Start Dock */
+  .bc-hero-dock {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: var(--bc-radius-sm);
-    background: rgba(11, 19, 38, 0.62);
-    border: 1px solid var(--bc-border-subtle);
-    backdrop-filter: blur(10px);
-    text-align: left;
+    gap: 20px;
+    padding: 14px 20px;
+    border-radius: var(--bc-radius-md);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--bc-border);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--bc-shadow-md);
   }
 
-  .bc-hero-metric svg {
-    color: var(--bc-cyan-bright);
+  .bc-hero-dock-label {
+    display: flex;
+    flex-direction: column;
+    padding-right: 18px;
+    border-right: 2px solid var(--bc-cyan);
     flex-shrink: 0;
   }
 
-  .bc-hero-metric strong {
-    display: block;
+  .bc-hero-dock-label span {
+    font-family: var(--bc-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-hero-dock-label strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--bc-ink);
+  }
+
+  .bc-hero-dock-steps {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .bc-hero-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .bc-hero-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(18, 138, 250, 0.24);
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--bc-cyan);
+    flex-shrink: 0;
+  }
+
+  .bc-hero-step-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .bc-hero-step-text strong {
     font-size: 13.5px;
     font-weight: 700;
     color: var(--bc-ink);
     line-height: 1.25;
   }
 
-  .bc-hero-metric span {
-    display: block;
+  .bc-hero-step-text span {
     font-size: 12px;
-    color: var(--bc-ink-muted);
-    margin-top: 2px;
+    color: var(--bc-ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* Scroll Cue */
-  .bc-scroll-cue {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    font-family: var(--bc-font-mono);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--bc-ink-muted);
-    transition: color 180ms ease;
+  .bc-hero-step-arrow {
+    color: var(--bc-cyan);
+    opacity: 0.55;
+    flex-shrink: 0;
   }
 
-  .bc-scroll-cue:hover {
-    color: var(--bc-cyan-bright);
-  }
+  @media (max-width: 960px) {
+    .bc-hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(246, 250, 255, 0.9) 0%,
+        rgba(242, 248, 255, 0.86) 65%,
+        rgba(245, 249, 255, 0.96) 100%
+      );
+    }
 
-  @media (max-width: 860px) {
-    .bc-hero-metrics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .bc-hero-dock {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .bc-hero-dock-label {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 10px;
+      padding-right: 0;
+      padding-bottom: 10px;
+      border-right: none;
+      border-bottom: 1px solid var(--bc-border);
+    }
+
+    .bc-hero-dock-steps {
+      grid-template-columns: 1fr;
+    }
+
+    .bc-hero-step-arrow {
+      display: none;
+    }
+
+    .bc-hero-step-text span {
+      white-space: normal;
     }
   }
 
@@ -430,10 +514,6 @@ const heroPoster = await getImage({
     .bc-join-actions {
       grid-template-columns: 1fr;
     }
-
-    .bc-hero-metrics {
-      grid-template-columns: 1fr;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -450,7 +530,6 @@ const heroPoster = await getImage({
   const heroDot = document.getElementById('bcHeroDot');
   const heroStatusText = document.getElementById('bcHeroStatusText');
 
-  // Fade in video once ready (skip on reduced motion or mobile)
   if (video) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.matchMedia('(max-width: 768px)').matches;

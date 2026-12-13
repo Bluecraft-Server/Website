@@ -1,58 +1,60 @@
 /* ==========================================================================
-   Bluecraft Design System — Dark Anime-Tech / Tactical HUD Tokens
+   Bluecraft Design System — Bright Blue Archive "Schale Tactical Terminal"
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Core Surfaces */
-  --bc-bg: #050811;
-  --bc-bg-alt: #080f1f;
-  --bc-bg-elevated: #0c162b;
-  --bc-surface: rgba(13, 22, 41, 0.72);
-  --bc-surface-solid: #0d1629;
-  --bc-surface-hover: rgba(18, 31, 58, 0.88);
-  --bc-glass: rgba(8, 15, 31, 0.78);
-  --bc-glass-strong: rgba(8, 14, 28, 0.92);
+  --bc-bg: #f5f9ff;
+  --bc-bg-alt: #ebf3fe;
+  --bc-bg-elevated: #ffffff;
+  --bc-surface: rgba(255, 255, 255, 0.88);
+  --bc-surface-solid: #ffffff;
+  --bc-surface-hover: #ffffff;
+  --bc-surface-tint: #f0f7ff;
+  --bc-glass: rgba(255, 255, 255, 0.82);
+  --bc-glass-strong: rgba(255, 255, 255, 0.94);
 
   /* Borders & Hairlines */
-  --bc-border: rgba(125, 185, 255, 0.14);
-  --bc-border-subtle: rgba(125, 185, 255, 0.08);
-  --bc-border-strong: rgba(56, 189, 248, 0.36);
-  --bc-border-glow: rgba(103, 232, 249, 0.55);
+  --bc-border: rgba(18, 138, 250, 0.16);
+  --bc-border-subtle: rgba(18, 138, 250, 0.09);
+  --bc-border-strong: rgba(18, 138, 250, 0.38);
+  --bc-border-glow: rgba(0, 166, 251, 0.62);
 
   /* Typography Ink */
-  --bc-ink: #f0f6ff;
-  --bc-ink-secondary: #9bb1d1;
-  --bc-ink-muted: #647c9e;
+  --bc-ink: #132238;
+  --bc-ink-secondary: #485e7b;
+  --bc-ink-muted: #768ca8;
 
-  /* Brand & Tactical Accents */
-  --bc-cyan: #38bdf8;
-  --bc-cyan-bright: #67e8f9;
-  --bc-blue: #3b82f6;
-  --bc-indigo: #6366f1;
-  --bc-accent-soft: rgba(56, 189, 248, 0.12);
-  --bc-accent-softer: rgba(56, 189, 248, 0.06);
+  /* Brand & Schale Azure Accents */
+  --bc-cyan: #128afa;
+  --bc-cyan-bright: #00a6fb;
+  --bc-cyan-deep: #0b6ed4;
+  --bc-blue: #2563eb;
+  --bc-indigo: #4f46e5;
+  --bc-accent-soft: rgba(18, 138, 250, 0.1);
+  --bc-accent-softer: rgba(18, 138, 250, 0.05);
 
   /* Semantic Status */
-  --bc-success: #34d399;
-  --bc-success-bg: rgba(52, 211, 153, 0.12);
-  --bc-success-border: rgba(52, 211, 153, 0.32);
+  --bc-success: #0ea572;
+  --bc-success-bg: rgba(14, 165, 114, 0.1);
+  --bc-success-border: rgba(14, 165, 114, 0.28);
 
-  --bc-warn: #fbbf24;
-  --bc-warn-bg: rgba(251, 191, 36, 0.12);
-  --bc-warn-border: rgba(251, 191, 36, 0.32);
+  --bc-warn: #d97706;
+  --bc-warn-bg: rgba(245, 158, 11, 0.12);
+  --bc-warn-border: rgba(245, 158, 11, 0.34);
 
-  --bc-danger: #f87171;
-  --bc-danger-bg: rgba(248, 113, 113, 0.12);
-  --bc-danger-border: rgba(248, 113, 113, 0.32);
+  --bc-danger: #dc2626;
+  --bc-danger-bg: rgba(220, 38, 38, 0.09);
+  --bc-danger-border: rgba(220, 38, 38, 0.28);
 
-  /* Shadows & Glows */
-  --bc-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-  --bc-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --bc-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
-  --bc-glow-cyan: 0 0 28px rgba(56, 189, 248, 0.22);
-  --bc-glow-btn: 0 8px 26px rgba(56, 189, 248, 0.34);
+  /* Shadows & Glows (Crisp Sky-Tinted Elevation) */
+  --bc-shadow-sm: 0 4px 16px rgba(19, 34, 56, 0.05), 0 1px 3px rgba(18, 138, 250, 0.06);
+  --bc-shadow-md: 0 12px 30px rgba(19, 34, 56, 0.08), 0 2px 8px rgba(18, 138, 250, 0.08);
+  --bc-shadow-lg: 0 22px 54px rgba(19, 34, 56, 0.12), 0 4px 16px rgba(18, 138, 250, 0.1);
+  --bc-glow-cyan: 0 10px 28px rgba(18, 138, 250, 0.18);
+  --bc-glow-btn: 0 8px 22px rgba(18, 138, 250, 0.28);
 
   /* Fonts */
   --bc-font-sans: 'Outfit', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
@@ -60,7 +62,7 @@
 
   /* Layout & Radii */
   --bc-container: 1220px;
-  --bc-nav-height: 76px;
+  --bc-nav-height: 70px;
   --bc-radius-xs: 6px;
   --bc-radius-sm: 10px;
   --bc-radius-md: 16px;
@@ -70,20 +72,20 @@
   /* Motion */
   --bc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --bc-dur-fast: 160ms;
-  --bc-dur-base: 260ms;
-  --bc-dur-slow: 520ms;
+  --bc-dur-base: 240ms;
+  --bc-dur-slow: 480ms;
 
-  /* Committee Role Colors */
-  --role-owner: #fbbf24;
-  --role-ops: #38bdf8;
-  --role-dev: #a78bfa;
-  --role-web: #67e8f9;
-  --role-pvp: #f87171;
-  --role-ysm: #f472b6;
-  --role-arch: #34d399;
-  --role-rpg: #fb923c;
-  --role-plan: #60a5fa;
-  --role-luguan: #c084fc;
-  --role-agent: #2dd4bf;
-  --role-mascot: #f9a8d4;
+  /* Committee Role Colors (Accessible on Light Surface) */
+  --role-owner: #c27803;
+  --role-ops: #0b75d9;
+  --role-dev: #6d28d9;
+  --role-web: #0284c7;
+  --role-pvp: #dc2626;
+  --role-ysm: #db2777;
+  --role-arch: #059669;
+  --role-rpg: #ea580c;
+  --role-plan: #2563eb;
+  --role-luguan: #9333ea;
+  --role-agent: #0d9488;
+  --role-mascot: #e11d74;
 }

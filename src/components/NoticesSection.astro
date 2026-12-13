@@ -66,12 +66,12 @@ import notices from '../data/notices.json';
   .bc-notice-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .bc-notice-item {
     overflow: hidden;
-    border-left: 3px solid var(--bc-cyan);
+    border-left: 4px solid var(--bc-cyan);
   }
 
   .bc-notice-item.is-warning {
@@ -87,6 +87,11 @@ import notices from '../data/notices.json';
     padding: 20px 24px;
     cursor: pointer;
     user-select: none;
+    transition: background-color 160ms ease;
+  }
+
+  .bc-notice-summary:hover {
+    background: var(--bc-surface-tint);
   }
 
   .bc-notice-summary::-webkit-details-marker {
@@ -105,8 +110,8 @@ import notices from '../data/notices.json';
     height: 40px;
     border-radius: var(--bc-radius-sm);
     background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    color: var(--bc-cyan-bright);
+    border: 1px solid rgba(18, 138, 250, 0.22);
+    color: var(--bc-cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -132,37 +137,35 @@ import notices from '../data/notices.json';
     align-items: center;
     gap: 4px;
     padding: 3px 9px;
-    border-radius: var(--bc-radius-pill);
+    border-radius: var(--bc-radius-xs);
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan-deep);
     background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.24);
-  }
-
-  .bc-notice-item.is-warning .bc-notice-badge {
-    color: var(--bc-warn);
-    background: var(--bc-warn-bg);
-    border-color: var(--bc-warn-border);
   }
 
   .bc-notice-badge.is-pin {
-    color: #04101f;
+    color: #ffffff;
     background: var(--bc-cyan);
-    border-color: transparent;
+  }
+
+  .bc-notice-item.is-warning .bc-notice-badge:not(.is-pin) {
+    color: var(--bc-warn);
+    background: var(--bc-warn-bg);
   }
 
   .bc-notice-ver,
   .bc-notice-date {
     font-family: var(--bc-font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
     color: var(--bc-ink-muted);
   }
 
   .bc-notice-head-text h3 {
     margin: 0 0 4px;
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 17.5px;
+    font-weight: 800;
     color: var(--bc-ink);
   }
 
@@ -177,32 +180,34 @@ import notices from '../data/notices.json';
     height: 34px;
     border-radius: 50%;
     border: 1px solid var(--bc-border);
+    background: #ffffff;
+    color: var(--bc-ink-secondary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--bc-ink-secondary);
     flex-shrink: 0;
-    transition: transform 220ms var(--bc-ease), border-color 180ms ease;
+    transition: transform 220ms var(--bc-ease), border-color 160ms ease, color 160ms ease;
   }
 
   .bc-notice-item[open] .bc-notice-chevron {
     transform: rotate(180deg);
-    border-color: var(--bc-border-strong);
-    color: var(--bc-cyan-bright);
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan);
   }
 
   .bc-notice-body {
     padding: 0 24px 22px 80px;
     border-top: 1px solid var(--bc-border-subtle);
+    background: #fbfdff;
   }
 
   .bc-notice-items {
     margin: 16px 0 0;
-    padding-left: 20px;
+    padding-left: 18px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    font-size: 14.5px;
+    gap: 8px;
+    font-size: 14.2px;
     color: var(--bc-ink-secondary);
     line-height: 1.75;
   }
@@ -219,7 +224,7 @@ import notices from '../data/notices.json';
     }
 
     .bc-notice-body {
-      padding: 0 18px 18px 18px;
+      padding: 0 18px 18px;
     }
   }
 </style>

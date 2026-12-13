@@ -8,7 +8,7 @@ const videoThumb = await getImage({
   src: videoBgSrc,
   width: 960,
   format: 'webp',
-  quality: 78,
+  quality: 80,
 });
 
 const highlights = [
@@ -44,7 +44,7 @@ const modTags = [
 ];
 ---
 
-<section class="bc-section" id="about">
+<section class="bc-section bc-section--alt" id="about">
   <div class="bc-container">
     <div class="bc-section-head bc-reveal">
       <h2 class="bc-section-title">关于我们与玩法特色</h2>
@@ -149,8 +149,8 @@ const modTags = [
     height: 42px;
     border-radius: var(--bc-radius-sm);
     background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    color: var(--bc-cyan-bright);
+    border: 1px solid rgba(18, 138, 250, 0.22);
+    color: var(--bc-cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -181,16 +181,17 @@ const modTags = [
     padding: 6px 12px;
     border-radius: var(--bc-radius-pill);
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--bc-ink-secondary);
-    background: rgba(13, 22, 41, 0.78);
+    background: #ffffff;
     border: 1px solid var(--bc-border);
-    transition: border-color 160ms ease, color 160ms ease;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
 
   .bc-mod-tag:hover {
-    border-color: var(--bc-border-strong);
-    color: var(--bc-cyan-bright);
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan-deep);
+    background: var(--bc-surface-tint);
   }
 
   /* Video Card */
@@ -202,7 +203,7 @@ const modTags = [
   .bc-video-stage {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: #040812;
+    background: #0d1c33;
     overflow: hidden;
   }
 
@@ -230,7 +231,7 @@ const modTags = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.62) saturate(1.1);
+    filter: brightness(0.72) saturate(1.1);
     transition: transform 500ms var(--bc-ease);
   }
 
@@ -241,7 +242,7 @@ const modTags = [
   .bc-video-scrim {
     position: absolute;
     inset: 0;
-    background: rgba(5, 8, 17, 0.62);
+    background: linear-gradient(180deg, rgba(19, 34, 56, 0.34) 0%, rgba(19, 34, 56, 0.68) 100%);
   }
 
   .bc-play-btn {
@@ -250,17 +251,16 @@ const modTags = [
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    border: 1px solid rgba(103, 232, 249, 0.65);
-    background: rgba(56, 189, 248, 0.24);
-    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 100%);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+    box-shadow: 0 10px 30px rgba(18, 138, 250, 0.45);
     margin-bottom: 16px;
-    transition: transform 200ms var(--bc-ease), background-color 200ms ease;
+    transition: transform 200ms var(--bc-ease), box-shadow 200ms ease;
   }
 
   .bc-play-btn svg {
@@ -269,8 +269,7 @@ const modTags = [
 
   .bc-play-btn:hover {
     transform: scale(1.08);
-    background: var(--bc-cyan);
-    color: #04101f;
+    box-shadow: 0 14px 36px rgba(18, 138, 250, 0.58);
   }
 
   .bc-video-caption {
@@ -285,22 +284,22 @@ const modTags = [
   .bc-video-pill {
     font-family: var(--bc-font-mono);
     font-size: 10.5px;
+    font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--bc-cyan-bright);
-    padding: 4px 10px;
+    color: #ffffff;
+    padding: 4px 11px;
     border-radius: var(--bc-radius-pill);
-    background: rgba(5, 8, 17, 0.7);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(18, 138, 250, 0.82);
   }
 
   .bc-video-caption strong {
     font-size: 16px;
-    color: #fff;
+    color: #ffffff;
   }
 
   .bc-video-caption small {
     font-size: 12.5px;
-    color: var(--bc-ink-secondary);
+    color: rgba(240, 246, 255, 0.85);
   }
 
   .bc-video-footer {
@@ -309,7 +308,8 @@ const modTags = [
     justify-content: space-between;
     gap: 12px;
     padding: 13px 18px;
-    border-top: 1px solid var(--bc-border);
+    background: #ffffff;
+    border-top: 1px solid var(--bc-border-subtle);
     font-size: 13px;
     color: var(--bc-ink-secondary);
   }
@@ -321,15 +321,16 @@ const modTags = [
   }
 
   .bc-video-bvid code {
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan-deep);
+    font-weight: 700;
   }
 
   .bc-video-footer a {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-weight: 600;
-    color: var(--bc-cyan-bright);
+    font-weight: 700;
+    color: var(--bc-cyan);
   }
 
   .bc-video-footer a:hover {

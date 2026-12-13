@@ -13,6 +13,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="bc-section bc-notfound">
     <div class="bc-container bc-notfound-inner">
       <div class="bc-notfound-visual">
+        <div class="bc-notfound-aura" aria-hidden="true"></div>
         <picture>
           <source srcset="/images/mascot/kizuna.webp" type="image/webp" />
           <img src="/images/mascot/kizuna.png" alt="Bluecraft 看板娘 绊" width="320" height="436" />
@@ -58,15 +59,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .bc-notfound-visual {
+    position: relative;
     display: flex;
     justify-content: center;
   }
 
+  .bc-notfound-aura {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 166, 251, 0.2) 0%, transparent 72%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
   .bc-notfound-visual img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 290px;
     height: auto;
-    filter: drop-shadow(0 20px 32px rgba(56, 189, 248, 0.25));
+    filter: drop-shadow(0 18px 28px rgba(18, 138, 250, 0.2));
     animation: bcFloat 6s ease-in-out infinite;
   }
 
@@ -76,13 +92,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: clamp(64px, 10vw, 112px);
     font-weight: 800;
     line-height: 1;
-    color: var(--bc-cyan-bright);
+    background: linear-gradient(135deg, var(--bc-cyan-deep) 0%, var(--bc-cyan-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .bc-notfound-msg {
     margin: 0 0 10px;
     font-size: clamp(20px, 2.4vw, 26px);
-    font-weight: 700;
+    font-weight: 800;
     color: var(--bc-ink);
   }
 

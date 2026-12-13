@@ -85,26 +85,28 @@ import hardware from '../data/hardware.json';
     padding: 20px 22px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
 
   .bc-hw-kpi-idx {
     font-family: var(--bc-font-mono);
     font-size: 10.5px;
+    font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--bc-ink-muted);
+    color: var(--bc-cyan);
   }
 
   .bc-hw-kpi-val {
     font-family: var(--bc-font-mono);
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(22px, 2.5vw, 30px);
     font-weight: 800;
-    line-height: 1.15;
-    color: var(--bc-cyan-bright);
+    line-height: 1.1;
+    color: var(--bc-ink);
   }
 
   .bc-hw-kpi-label {
-    font-size: 13.5px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--bc-ink-secondary);
   }
 
@@ -118,13 +120,13 @@ import hardware from '../data/hardware.json';
     padding: 24px 26px;
     display: flex;
     flex-direction: column;
+    gap: 16px;
   }
 
   .bc-hw-node-head {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 18px;
+    gap: 14px;
   }
 
   .bc-hw-node-icon {
@@ -132,8 +134,8 @@ import hardware from '../data/hardware.json';
     height: 44px;
     border-radius: var(--bc-radius-sm);
     background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    color: var(--bc-cyan-bright);
+    border: 1px solid rgba(18, 138, 250, 0.24);
+    color: var(--bc-cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -141,43 +143,45 @@ import hardware from '../data/hardware.json';
   }
 
   .bc-hw-node-tag {
-    display: block;
+    display: inline-block;
     font-family: var(--bc-font-mono);
     font-size: 11px;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     color: var(--bc-cyan);
     margin-bottom: 3px;
   }
 
   .bc-hw-node-head h3 {
     margin: 0 0 3px;
-    font-size: 20px;
+    font-size: 18.5px;
     font-weight: 800;
-    color: #fff;
+    color: var(--bc-ink);
   }
 
   .bc-hw-node-model {
     margin: 0;
-    font-size: 13px;
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
     color: var(--bc-ink-muted);
   }
 
   .bc-hw-specs {
-    margin: 0 0 16px;
-    padding: 12px 14px;
-    border-radius: var(--bc-radius-sm);
-    background: rgba(5, 10, 22, 0.72);
-    border: 1px solid var(--bc-border-subtle);
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: var(--bc-radius-sm);
+    background: var(--bc-surface-tint);
+    border: 1px solid var(--bc-border-subtle);
   }
 
   .bc-hw-spec-row {
-    display: grid;
-    grid-template-columns: 74px minmax(0, 1fr);
-    gap: 10px;
+    display: flex;
     align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
     font-size: 13px;
   }
 
@@ -186,28 +190,24 @@ import hardware from '../data/hardware.json';
     align-items: center;
     gap: 6px;
     font-family: var(--bc-font-mono);
-    letter-spacing: 0.06em;
-    color: var(--bc-ink-muted);
-    font-weight: 600;
-  }
-
-  .bc-hw-spec-row dt svg {
-    color: var(--bc-cyan);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--bc-cyan-deep);
     flex-shrink: 0;
   }
 
   .bc-hw-spec-row dd {
     margin: 0;
-    font-family: var(--bc-font-mono);
-    font-size: 12.5px;
     color: var(--bc-ink);
+    font-weight: 600;
+    text-align: right;
   }
 
   .bc-hw-role {
-    margin: 0 0 16px;
+    margin: 0;
     font-size: 13.8px;
     color: var(--bc-ink-secondary);
-    line-height: 1.72;
+    line-height: 1.7;
     flex: 1;
   }
 
@@ -218,16 +218,16 @@ import hardware from '../data/hardware.json';
   }
 
   .bc-hw-chips span {
-    font-family: var(--bc-font-mono);
-    font-size: 11.5px;
-    color: var(--bc-cyan-bright);
     padding: 4px 10px;
-    border-radius: var(--bc-radius-pill);
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: var(--bc-radius-xs);
+    background: var(--bc-bg);
+    border: 1px solid var(--bc-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bc-ink-secondary);
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 920px) {
     .bc-hw-overview {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -238,9 +238,17 @@ import hardware from '../data/hardware.json';
   }
 
   @media (max-width: 520px) {
-    .bc-hw-spec-row {
+    .bc-hw-overview {
       grid-template-columns: 1fr;
+    }
+
+    .bc-hw-spec-row {
+      flex-direction: column;
       gap: 2px;
+    }
+
+    .bc-hw-spec-row dd {
+      text-align: left;
     }
   }
 </style>

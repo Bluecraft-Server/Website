@@ -1,5 +1,5 @@
 ---
-import { Ruler, Scale, Droplets, Heart, Images, MessageSquare, X, ExternalLink } from '@lucide/astro';
+import { Ruler, Scale, Droplets, Heart, Images, MessageSquare, X } from '@lucide/astro';
 import { SITE } from '../data/site';
 
 const items = [
@@ -11,7 +11,7 @@ const items = [
 ];
 ---
 
-<section class="bc-section bc-section--alt bc-mascot-section" id="mascot">
+<section class="bc-section bc-mascot-section" id="mascot">
   <div class="bc-container">
     <div class="bc-section-head bc-reveal">
       <h2 class="bc-section-title">服务器看板娘「绊」</h2>
@@ -20,12 +20,15 @@ const items = [
       </p>
     </div>
 
-    <div class="bc-card bc-hud-frame bc-mascot-shell bc-reveal">
-      <!-- Left: Character Art Stage -->
-      <div class="bc-mascot-stage">
-        <div class="bc-mascot-aura" aria-hidden="true"></div>
-        <span class="bc-mascot-id-tag">UNIT // BC-KIZUNA-01</span>
-        <figure class="bc-mascot-figure">
+    <!-- Blue Archive Student Dossier Card -->
+    <div class="bc-card bc-hud-frame bc-dossier bc-reveal">
+      <div class="bc-dossier-bg-stripe" aria-hidden="true"></div>
+
+      <!-- Left: Pop-Out Character Stage -->
+      <div class="bc-dossier-stage">
+        <div class="bc-dossier-aura" aria-hidden="true"></div>
+        <span class="bc-dossier-code">UNIT // BC-KIZUNA-01</span>
+        <figure class="bc-dossier-figure">
           <picture>
             <source srcset="/images/mascot/kizuna.webp" type="image/webp" />
             <img
@@ -38,20 +41,20 @@ const items = [
             />
           </picture>
         </figure>
-        <span class="bc-mascot-credit">Illust. @BC_KeoKE</span>
+        <span class="bc-dossier-credit">Illust. @BC_KeoKE</span>
       </div>
 
-      <!-- Right: Character Dossier & Interactive Gear -->
-      <div class="bc-mascot-info">
-        <div class="bc-mascot-name-row">
+      <!-- Right: Skewed Blue-White Profile & Interactive Gear -->
+      <div class="bc-dossier-info">
+        <div class="bc-dossier-header">
           <div>
-            <span class="bc-mascot-en">KIZUNA</span>
-            <h3 class="bc-mascot-name">绊</h3>
+            <span class="bc-dossier-en">KIZUNA // STUDENT PROFILE</span>
+            <h3 class="bc-dossier-name">绊</h3>
           </div>
-          <span class="bc-mascot-role-pill">Bluecraft 官方看板娘</span>
+          <span class="bc-dossier-pill">Bluecraft 官方看板娘</span>
         </div>
 
-        <ul class="bc-mascot-stats">
+        <ul class="bc-dossier-stats">
           <li>
             <Ruler size={14} aria-hidden="true" />
             <span>身高</span>
@@ -74,14 +77,14 @@ const items = [
           </li>
         </ul>
 
-        <p class="bc-mascot-desc">
+        <p class="bc-dossier-desc">
           喜欢吃甜寿司的水系小女孩。头顶戴着「拼夕夕巨款太阳镜」，身后拖着蓝色的游泳圈，
           手边还放着一个神奇的包——里面可能装着一些关于游泳的装备，或者一些奇怪的东西（谁知道呢）。
         </p>
 
         <div class="bc-gear-head">
-          <h4>随身物品 // PERSONAL GEAR</h4>
-          <span>点击查看物品详情</span>
+          <h4>随身装备槽位 // PERSONAL GEAR</h4>
+          <span>点击切换查看详情</span>
         </div>
 
         <ul class="bc-gear-grid" id="bcMascotGear">
@@ -107,7 +110,7 @@ const items = [
           <span class="bc-gear-detail-note" id="bcGearDetailNote">{items[0].note}</span>
         </div>
 
-        <div class="bc-mascot-actions">
+        <div class="bc-dossier-actions">
           <button class="bc-btn bc-btn-primary" type="button" id="mascotSheetBtn">
             <Images size={16} aria-hidden="true" />
             <span>查看完整设定图</span>
@@ -119,7 +122,7 @@ const items = [
             rel="noopener noreferrer"
           >
             <MessageSquare size={16} aria-hidden="true" />
-            <span>进群和她打招呼</span>
+            <span>进群找绊玩</span>
           </a>
         </div>
       </div>
@@ -128,137 +131,168 @@ const items = [
 </section>
 
 <!-- Character Sheet Lightbox -->
-<div class="bc-lightbox" id="mascotLightbox" role="dialog" aria-modal="true" aria-label="看板娘设定图" aria-hidden="true">
-  <button class="bc-lightbox-close" id="mascotLightboxClose" type="button" aria-label="关闭设定图">
+<div class="bc-lightbox" id="mascotLightbox" role="dialog" aria-modal="true" aria-label="看板娘完整设定图" aria-hidden="true">
+  <button class="bc-lightbox-close" id="mascotLbClose" type="button" aria-label="关闭设定图">
     <X size={20} aria-hidden="true" />
   </button>
-  <div class="bc-mascot-lb-body">
+  <figure class="bc-mascot-lb-figure">
     <picture>
-      <source data-mascot-srcset="/images/mascot/kizuna-sheet.webp" type="image/webp" />
-      <img data-mascot-src="/images/mascot/kizuna-sheet.jpg" alt="看板娘 绊 设定图" />
+      <source srcset="/images/mascot/kizuna-sheet.webp" type="image/webp" />
+      <img src="/images/mascot/kizuna-sheet.jpg" alt="Bluecraft 看板娘 绊 完整设定图" loading="lazy" />
     </picture>
-  </div>
-  <p class="bc-mascot-lb-tip">
-    点击空白处或按 Esc 关闭 |
-    <a href="/images/mascot/kizuna-sheet.jpg" target="_blank" rel="noopener noreferrer">
-      新标签页查看原图 <ExternalLink size={12} aria-hidden="true" />
-    </a>
-  </p>
+    <figcaption>Bluecraft 官方看板娘「绊」完整角色设定图 — Illust. @BC_KeoKE</figcaption>
+  </figure>
 </div>
 
 <style>
-  .bc-mascot-section {
-    overflow: hidden;
-  }
-
-  .bc-mascot-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
-    gap: 0;
-    overflow: hidden;
-  }
-
-  .bc-mascot-stage {
+  .bc-dossier {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 36px 24px 28px;
-    background: #070e1d;
-    border-right: 1px solid var(--bc-border-subtle);
-    min-height: 460px;
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    margin-top: 26px;
+    background: #ffffff;
+    overflow: visible;
   }
 
-  .bc-mascot-aura {
+  .bc-dossier-bg-stripe {
     position: absolute;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    border: 1px dashed rgba(103, 232, 249, 0.24);
-    box-shadow: inset 0 0 60px rgba(56, 189, 248, 0.14);
+    inset: 0;
+    border-radius: var(--bc-radius-md);
+    overflow: hidden;
     pointer-events: none;
   }
 
-  .bc-mascot-id-tag {
+  .bc-dossier-bg-stripe::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -60px;
+    width: 480px;
+    height: 130%;
+    background: linear-gradient(155deg, #e0f2fe 0%, #f0f9ff 62%, transparent 100%);
+    transform: skewX(-12deg);
+  }
+
+  /* Left Character Pop-Out Stage */
+  .bc-dossier-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 22px;
+    min-height: 460px;
+  }
+
+  .bc-dossier-aura {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 166, 251, 0.22) 0%, rgba(18, 138, 250, 0.06) 55%, transparent 72%);
+    bottom: 52px;
+    pointer-events: none;
+  }
+
+  .bc-dossier-code {
     position: absolute;
     top: 18px;
     left: 20px;
-    font-family: var(--bc-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: var(--bc-cyan);
+    z-index: 3;
     padding: 4px 10px;
     border-radius: var(--bc-radius-xs);
-    background: rgba(5, 8, 17, 0.72);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid var(--bc-border);
+    font-family: var(--bc-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--bc-cyan);
   }
 
-  .bc-mascot-figure {
+  .bc-dossier-figure {
+    margin: -48px 0 0;
     position: relative;
     z-index: 2;
-    margin: 0;
-    max-width: 340px;
-    animation: bcFloat 6s ease-in-out infinite;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
   }
 
-  .bc-mascot-figure img {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
+  .bc-dossier-figure img {
+    width: auto;
+    max-height: 530px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 28px rgba(18, 138, 250, 0.18));
+    animation: bcFloat 6.5s ease-in-out infinite;
   }
 
-  .bc-mascot-credit {
+  .bc-dossier-credit {
     position: absolute;
-    right: 18px;
+    right: 16px;
     bottom: 14px;
+    z-index: 3;
     font-family: var(--bc-font-mono);
     font-size: 11px;
+    font-weight: 600;
     color: var(--bc-ink-muted);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3px 9px;
+    border-radius: var(--bc-radius-pill);
   }
 
-  .bc-mascot-info {
+  /* Right Profile Dossier */
+  .bc-dossier-info {
+    position: relative;
+    z-index: 2;
     padding: 32px 34px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
 
-  .bc-mascot-name-row {
+  .bc-dossier-header {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
+    padding-bottom: 16px;
     margin-bottom: 18px;
+    border-bottom: 2px solid var(--bc-border-subtle);
   }
 
-  .bc-mascot-en {
+  .bc-dossier-en {
     display: block;
     font-family: var(--bc-font-mono);
     font-size: 11px;
-    letter-spacing: 0.18em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     color: var(--bc-cyan);
+    margin-bottom: 4px;
   }
 
-  .bc-mascot-name {
-    margin: 2px 0 0;
-    font-size: 36px;
+  .bc-dossier-name {
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 40px);
     font-weight: 800;
     line-height: 1.05;
-    color: #fff;
+    color: var(--bc-ink);
   }
 
-  .bc-mascot-role-pill {
-    padding: 5px 12px;
-    border-radius: var(--bc-radius-pill);
-    background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.28);
+  .bc-dossier-pill {
+    position: relative;
+    padding: 6px 14px;
     font-size: 12.5px;
-    font-weight: 600;
-    color: var(--bc-cyan-bright);
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 100%);
+    border-radius: 6px;
+    transform: skewX(-12deg);
+    box-shadow: 0 4px 12px rgba(18, 138, 250, 0.25);
   }
 
-  .bc-mascot-stats {
+  .bc-dossier-stats {
     list-style: none;
     margin: 0 0 18px;
     padding: 0;
@@ -267,49 +301,53 @@ const items = [
     gap: 10px;
   }
 
-  .bc-mascot-stats li {
+  .bc-dossier-stats li {
     padding: 10px 12px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(5, 10, 22, 0.65);
+    background: var(--bc-surface-tint);
     border: 1px solid var(--bc-border-subtle);
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
 
-  .bc-mascot-stats svg {
+  .bc-dossier-stats svg {
     color: var(--bc-cyan);
+    margin-bottom: 2px;
   }
 
-  .bc-mascot-stats span {
+  .bc-dossier-stats span {
     font-size: 11.5px;
     color: var(--bc-ink-muted);
+    font-weight: 600;
   }
 
-  .bc-mascot-stats strong {
-    font-family: var(--bc-font-mono);
-    font-size: 14px;
+  .bc-dossier-stats strong {
+    font-size: 14.5px;
+    font-weight: 800;
     color: var(--bc-ink);
   }
 
-  .bc-mascot-desc {
-    margin: 0 0 22px;
-    font-size: 14.5px;
+  .bc-dossier-desc {
+    margin: 0 0 20px;
+    font-size: 14.3px;
     color: var(--bc-ink-secondary);
-    line-height: 1.8;
+    line-height: 1.78;
   }
 
   .bc-gear-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     margin-bottom: 10px;
   }
 
   .bc-gear-head h4 {
     margin: 0;
     font-family: var(--bc-font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--bc-cyan);
   }
@@ -330,27 +368,27 @@ const items = [
 
   .bc-gear-btn {
     width: 100%;
-    padding: 10px 6px;
+    padding: 10px 8px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(5, 10, 22, 0.65);
-    border: 1px solid var(--bc-border-subtle);
+    border: 1px solid var(--bc-border);
+    background: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
   }
 
   .bc-gear-btn:hover {
-    border-color: var(--bc-border-strong);
+    border-color: var(--bc-cyan);
     transform: translateY(-2px);
   }
 
   .bc-gear-btn.is-active {
-    border-color: var(--bc-cyan-bright);
-    background: rgba(56, 189, 248, 0.16);
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    background: var(--bc-surface-tint);
+    border-color: var(--bc-cyan);
+    box-shadow: 0 0 0 2px rgba(18, 138, 250, 0.14);
   }
 
   .bc-gear-thumb {
@@ -369,9 +407,10 @@ const items = [
 
   .bc-gear-btn strong {
     font-size: 11.5px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--bc-ink);
-    white-space: nowrap;
+    text-align: center;
+    line-height: 1.25;
   }
 
   .bc-gear-detail {
@@ -379,78 +418,81 @@ const items = [
     align-items: baseline;
     gap: 10px;
     flex-wrap: wrap;
-    padding: 11px 14px;
+    padding: 11px 15px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: var(--bc-surface-tint);
+    border-left: 3px solid var(--bc-cyan);
     margin-bottom: 22px;
-    font-size: 13.5px;
   }
 
   .bc-gear-detail-name {
-    font-weight: 700;
-    color: var(--bc-cyan-bright);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--bc-cyan-deep);
+    flex-shrink: 0;
   }
 
   .bc-gear-detail-note {
+    font-size: 13.5px;
     color: var(--bc-ink-secondary);
   }
 
-  .bc-mascot-actions {
+  .bc-dossier-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
   }
 
-  /* Lightbox Body */
-  .bc-mascot-lb-body {
-    max-width: min(1120px, 92vw);
-    max-height: 82vh;
-    overflow: auto;
-    border-radius: var(--bc-radius-md);
-    border: 1px solid var(--bc-border-strong);
-    box-shadow: var(--bc-shadow-lg);
+  /* Lightbox */
+  .bc-mascot-lb-figure {
+    margin: 0;
+    max-width: min(1080px, 92vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 
-  .bc-mascot-lb-body img {
-    display: block;
+  .bc-mascot-lb-figure img {
     max-width: 100%;
     max-height: 80vh;
-    width: auto;
-    height: auto;
+    border-radius: var(--bc-radius-md);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
   }
 
-  .bc-mascot-lb-tip {
-    margin: 14px 0 0;
-    font-size: 13px;
-    color: var(--bc-ink-secondary);
+  .bc-mascot-lb-figure figcaption {
+    font-size: 13.5px;
+    color: rgba(240, 246, 255, 0.88);
+    text-align: center;
   }
 
-  .bc-mascot-lb-tip a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--bc-cyan-bright);
-  }
-
-  @media (max-width: 960px) {
-    .bc-mascot-shell {
+  @media (max-width: 980px) {
+    .bc-dossier {
       grid-template-columns: 1fr;
+      margin-top: 0;
     }
 
-    .bc-mascot-stage {
-      border-right: 0;
-      border-bottom: 1px solid var(--bc-border-subtle);
+    .bc-dossier-stage {
       min-height: 360px;
+      padding-top: 44px;
     }
 
-    .bc-mascot-info {
-      padding: 24px 20px;
+    .bc-dossier-figure {
+      margin-top: 0;
+    }
+
+    .bc-dossier-figure img {
+      max-height: 380px;
+    }
+
+    .bc-dossier-info {
+      padding: 24px;
     }
   }
 
   @media (max-width: 600px) {
-    .bc-mascot-stats {
+    .bc-dossier-stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -461,45 +503,37 @@ const items = [
 </style>
 
 <script>
-  const gearContainer = document.getElementById('bcMascotGear');
+  const gearWrap = document.getElementById('bcMascotGear');
   const detailName = document.getElementById('bcGearDetailName');
   const detailNote = document.getElementById('bcGearDetailNote');
+  const sheetBtn = document.getElementById('mascotSheetBtn');
+  const lightbox = document.getElementById('mascotLightbox');
+  const lbClose = document.getElementById('mascotLbClose');
 
-  gearContainer?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-gear-btn');
-    if (!btn) return;
-    gearContainer.querySelectorAll('.bc-gear-btn').forEach((b) => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    if (detailName) detailName.textContent = btn.dataset.gearName || '';
-    if (detailNote) detailNote.textContent = btn.dataset.gearNote || '';
+  gearWrap?.querySelectorAll<HTMLButtonElement>('.bc-gear-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      gearWrap.querySelectorAll('.bc-gear-btn').forEach((el) => el.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      if (detailName) detailName.textContent = btn.dataset.gearName || '';
+      if (detailNote) detailNote.textContent = btn.dataset.gearNote || '';
+    });
   });
 
-  // Character Sheet Lightbox
-  const sheetBtn = document.getElementById('mascotSheetBtn');
-  const lb = document.getElementById('mascotLightbox');
-  const lbClose = document.getElementById('mascotLightboxClose');
-  let sheetLoaded = false;
-
   function setSheetOpen(open: boolean) {
-    if (!lb) return;
-    if (open && !sheetLoaded) {
-      const srcEl = lb.querySelector<HTMLSourceElement>('source[data-mascot-srcset]');
-      const imgEl = lb.querySelector<HTMLImageElement>('img[data-mascot-src]');
-      if (srcEl && srcEl.dataset.mascotSrcset) srcEl.srcset = srcEl.dataset.mascotSrcset;
-      if (imgEl && imgEl.dataset.mascotSrc) imgEl.src = imgEl.dataset.mascotSrc;
-      sheetLoaded = true;
-    }
-    lb.classList.toggle('is-open', open);
-    lb.setAttribute('aria-hidden', String(!open));
+    if (!lightbox) return;
+    lightbox.classList.toggle('is-open', open);
+    lightbox.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
   sheetBtn?.addEventListener('click', () => setSheetOpen(true));
   lbClose?.addEventListener('click', () => setSheetOpen(false));
-  lb?.addEventListener('click', (e) => {
-    if (e.target === lb) setSheetOpen(false);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) setSheetOpen(false);
   });
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lb?.classList.contains('is-open')) setSheetOpen(false);
+    if (e.key === 'Escape' && lightbox?.classList.contains('is-open')) {
+      setSheetOpen(false);
+    }
   });
 </script>

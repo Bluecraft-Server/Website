@@ -140,6 +140,7 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
 
   .bc-ban-stat span {
     font-size: 13px;
+    font-weight: 600;
     color: var(--bc-ink-secondary);
   }
 
@@ -148,7 +149,7 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
     font-size: 32px;
     font-weight: 800;
     line-height: 1;
-    color: var(--bc-cyan-bright);
+    color: var(--bc-cyan);
   }
 
   .bc-ban-stat strong.is-danger {
@@ -160,7 +161,7 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
   }
 
   .bc-ban-panel {
-    padding: 22px 24px;
+    overflow: hidden;
     margin-bottom: 24px;
   }
 
@@ -170,59 +171,71 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
     justify-content: space-between;
     gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    padding: 18px 22px;
+    background: var(--bc-surface-tint);
+    border-bottom: 1px solid var(--bc-border-subtle);
   }
 
   .bc-ban-search {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: var(--bc-radius-sm);
-    background: rgba(5, 10, 22, 0.78);
-    border: 1px solid var(--bc-border);
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: var(--bc-radius-pill);
+    background: #ffffff;
+    border: 1px solid var(--bc-border-strong);
     color: var(--bc-ink-muted);
+    min-width: min(360px, 100%);
     flex: 1;
-    min-width: 240px;
     max-width: 440px;
   }
 
   .bc-ban-search:focus-within {
     border-color: var(--bc-cyan);
-    color: var(--bc-cyan-bright);
+    box-shadow: 0 0 0 3px rgba(18, 138, 250, 0.12);
   }
 
   .bc-ban-search input {
-    width: 100%;
     border: 0;
+    outline: 0;
     background: transparent;
     color: var(--bc-ink);
     font-size: 14px;
-    outline: none;
+    width: 100%;
+  }
+
+  .bc-ban-search input::placeholder {
+    color: var(--bc-ink-muted);
   }
 
   .bc-ban-filters {
     display: flex;
+    align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
 
   .bc-ban-tab {
-    padding: 8px 14px;
+    padding: 7px 14px;
     border-radius: var(--bc-radius-pill);
     border: 1px solid var(--bc-border);
-    background: rgba(13, 22, 41, 0.75);
+    background: #ffffff;
     color: var(--bc-ink-secondary);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .bc-ban-tab:hover {
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan-deep);
   }
 
   .bc-ban-tab.is-active {
     background: var(--bc-cyan);
-    border-color: transparent;
-    color: #04101f;
+    border-color: var(--bc-cyan);
+    color: #ffffff;
   }
 
   .bc-ban-table-wrap {
@@ -237,22 +250,26 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
 
   .bc-ban-table th {
     text-align: left;
-    padding: 12px 14px;
+    padding: 14px 20px;
     font-family: var(--bc-font-mono);
     font-size: 12px;
+    font-weight: 700;
     letter-spacing: 0.06em;
-    color: var(--bc-cyan);
+    color: var(--bc-ink-muted);
+    background: #fbfdff;
     border-bottom: 1px solid var(--bc-border);
+    white-space: nowrap;
   }
 
   .bc-ban-table td {
-    padding: 14px;
-    color: var(--bc-ink-secondary);
+    padding: 15px 20px;
     border-bottom: 1px solid var(--bc-border-subtle);
+    color: var(--bc-ink-secondary);
+    vertical-align: middle;
   }
 
   .bc-ban-table tbody tr:hover {
-    background: rgba(56, 189, 248, 0.05);
+    background: var(--bc-surface-tint);
   }
 
   .bc-ban-table tbody tr.is-hidden {
@@ -268,14 +285,18 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
   .bc-ban-date {
     font-family: var(--bc-font-mono);
     font-size: 13px;
+    color: var(--bc-ink-muted) !important;
+    white-space: nowrap;
   }
 
   .bc-ban-badge {
-    display: inline-block;
-    padding: 3px 10px;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
     border-radius: var(--bc-radius-pill);
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .bc-ban-badge--permanent {
@@ -291,26 +312,28 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
   }
 
   .bc-ban-empty {
-    margin: 22px 0 6px;
+    margin: 0;
+    padding: 36px 20px;
     text-align: center;
-    color: var(--bc-ink-muted);
     font-size: 14px;
+    color: var(--bc-ink-muted);
   }
 
+  /* Appeal Card */
   .bc-appeal-card {
-    padding: 26px 28px;
     display: flex;
     align-items: flex-start;
-    gap: 20px;
+    gap: 18px;
+    padding: 24px 26px;
   }
 
   .bc-appeal-icon {
     width: 48px;
     height: 48px;
     border-radius: var(--bc-radius-sm);
-    background: var(--bc-warn-bg);
-    border: 1px solid var(--bc-warn-border);
-    color: var(--bc-warn);
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(18, 138, 250, 0.25);
+    color: var(--bc-cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -318,14 +341,15 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
   }
 
   .bc-appeal-body h2 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    font-weight: 700;
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--bc-ink);
   }
 
   .bc-appeal-body p {
-    margin: 0 0 18px;
-    font-size: 14.5px;
+    margin: 0 0 16px;
+    font-size: 14px;
     color: var(--bc-ink-secondary);
     line-height: 1.75;
   }
@@ -333,10 +357,10 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
   .bc-appeal-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 780px) {
     .bc-ban-stats {
       grid-template-columns: 1fr;
     }
@@ -354,27 +378,27 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
     }
 
     .bc-ban-table tr {
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      border-radius: var(--bc-radius-sm);
-      background: rgba(5, 10, 22, 0.72);
-      border: 1px solid var(--bc-border);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--bc-border);
     }
 
     .bc-ban-table td {
-      padding: 6px 0;
-      border: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      padding: 6px 0;
+      border: 0;
+      text-align: right;
     }
 
     .bc-ban-table td::before {
       content: attr(data-label);
       font-size: 12px;
+      font-weight: 700;
       color: var(--bc-ink-muted);
-      font-weight: 600;
+      text-align: left;
+      flex-shrink: 0;
     }
 
     .bc-appeal-card {
@@ -384,33 +408,41 @@ const temporaryCount = bans.filter((b) => b.type === 'temporary').length;
 </style>
 
 <script>
-  const searchEl = document.getElementById('bcBanSearch') as HTMLInputElement | null;
-  const filterWrap = document.getElementById('bcBanFilters');
-  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#bcBanTable tbody tr'));
+  const searchInput = document.getElementById('bcBanSearch') as HTMLInputElement | null;
+  const filtersWrap = document.getElementById('bcBanFilters');
+  const table = document.getElementById('bcBanTable');
   const emptyEl = document.getElementById('bcBanEmpty');
 
-  let currentType = 'all';
+  let activeType = 'all';
 
   function applyFilter() {
-    const q = (searchEl?.value || '').trim().toLowerCase();
+    if (!table) return;
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>('tbody tr'));
     let visible = 0;
+
     rows.forEach((row) => {
-      const typeMatch = currentType === 'all' || row.dataset.type === currentType;
-      const textMatch = !q || (row.dataset.search || '').includes(q);
-      const show = typeMatch && textMatch;
+      const rowType = row.dataset.type || '';
+      const rowText = row.dataset.search || '';
+      const matchType = activeType === 'all' || rowType === activeType;
+      const matchSearch = !q || rowText.includes(q);
+      const show = matchType && matchSearch;
       row.classList.toggle('is-hidden', !show);
       if (show) visible += 1;
     });
-    if (emptyEl) emptyEl.hidden = visible > 0;
+
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+    }
   }
 
-  searchEl?.addEventListener('input', applyFilter);
+  searchInput?.addEventListener('input', applyFilter);
 
-  filterWrap?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-ban-tab');
-    if (!btn) return;
-    currentType = btn.dataset.type || 'all';
-    filterWrap.querySelectorAll('.bc-ban-tab').forEach((t) => t.classList.toggle('is-active', t === btn));
-    applyFilter();
+  filtersWrap?.querySelectorAll<HTMLButtonElement>('.bc-ban-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeType = tab.dataset.type || 'all';
+      filtersWrap.querySelectorAll('.bc-ban-tab').forEach((btn) => btn.classList.toggle('is-active', btn === tab));
+      applyFilter();
+    });
   });
 </script>

@@ -82,7 +82,10 @@ const INITIAL_REVIEWS = 9;
           </span>
         ))}
       </div>
-      <p class="bc-honor-empty" id="bcHonorEmpty" hidden>没有匹配到该玩家 ID，欢迎进服留下你的足迹！</p>
+
+      <p class="bc-honor-empty" id="bcHonorEmpty" hidden>
+        未找到匹配的玩家 ID，试试更换关键词。
+      </p>
     </div>
   </div>
 </section>
@@ -95,7 +98,7 @@ const INITIAL_REVIEWS = 9;
   }
 
   .bc-review-card {
-    padding: 20px 22px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -118,9 +121,8 @@ const INITIAL_REVIEWS = 9;
     margin: 0;
     font-size: 14px;
     color: var(--bc-ink-secondary);
-    line-height: 1.72;
+    line-height: 1.75;
     flex: 1;
-    word-break: break-word;
   }
 
   .bc-review-author {
@@ -132,15 +134,15 @@ const INITIAL_REVIEWS = 9;
   }
 
   .bc-review-avatar {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--bc-accent-soft);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    color: var(--bc-cyan-bright);
+    border: 1px solid rgba(18, 138, 250, 0.25);
+    color: var(--bc-cyan-deep);
     font-family: var(--bc-font-mono);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -148,20 +150,20 @@ const INITIAL_REVIEWS = 9;
   }
 
   .bc-review-author strong {
-    font-family: var(--bc-font-mono);
-    font-size: 13px;
+    font-size: 13.5px;
+    font-weight: 700;
     color: var(--bc-ink);
   }
 
   .bc-reviews-more {
-    margin-top: 24px;
     display: flex;
     justify-content: center;
+    margin-top: 22px;
   }
 
   /* Honor Wall */
   .bc-honor-panel {
-    margin-top: 36px;
+    margin-top: 32px;
     padding: 26px 28px;
   }
 
@@ -172,8 +174,8 @@ const INITIAL_REVIEWS = 9;
     gap: 20px;
     flex-wrap: wrap;
     padding-bottom: 18px;
-    border-bottom: 1px solid var(--bc-border-subtle);
     margin-bottom: 18px;
+    border-bottom: 1px solid var(--bc-border-subtle);
   }
 
   .bc-honor-tag {
@@ -182,16 +184,17 @@ const INITIAL_REVIEWS = 9;
     gap: 6px;
     font-family: var(--bc-font-mono);
     font-size: 11px;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     color: var(--bc-cyan);
     margin-bottom: 6px;
   }
 
   .bc-honor-head h3 {
-    margin: 0 0 6px;
-    font-size: 22px;
+    margin: 0 0 4px;
+    font-size: 20px;
     font-weight: 800;
-    color: #fff;
+    color: var(--bc-ink);
   }
 
   .bc-honor-head p {
@@ -200,8 +203,9 @@ const INITIAL_REVIEWS = 9;
     color: var(--bc-ink-secondary);
   }
 
-  .bc-honor-head strong {
-    color: var(--bc-cyan-bright);
+  .bc-honor-head p strong {
+    color: var(--bc-cyan-deep);
+    font-family: var(--bc-font-mono);
   }
 
   .bc-honor-search-wrap {
@@ -214,67 +218,72 @@ const INITIAL_REVIEWS = 9;
   .bc-honor-search {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 9px 14px;
-    border-radius: var(--bc-radius-sm);
-    background: rgba(5, 10, 22, 0.78);
-    border: 1px solid var(--bc-border);
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--bc-radius-pill);
+    background: var(--bc-surface-tint);
+    border: 1px solid var(--bc-border-strong);
     color: var(--bc-ink-muted);
     min-width: 240px;
-    transition: border-color 160ms ease;
   }
 
   .bc-honor-search:focus-within {
     border-color: var(--bc-cyan);
-    color: var(--bc-cyan-bright);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(18, 138, 250, 0.12);
   }
 
   .bc-honor-search input {
-    width: 100%;
     border: 0;
+    outline: 0;
     background: transparent;
     color: var(--bc-ink);
     font-size: 13.5px;
-    outline: none;
+    width: 100%;
+  }
+
+  .bc-honor-search input::placeholder {
+    color: var(--bc-ink-muted);
   }
 
   .bc-honor-count {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 12px;
-    border-radius: var(--bc-radius-sm);
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.24);
+    padding: 7px 12px;
+    border-radius: var(--bc-radius-pill);
+    background: var(--bc-accent-soft);
+    color: var(--bc-cyan-deep);
     font-family: var(--bc-font-mono);
     font-size: 12px;
-    color: var(--bc-cyan-bright);
+    font-weight: 700;
   }
 
   .bc-honor-cloud {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    max-height: 280px;
+    max-height: 240px;
     overflow-y: auto;
-    padding-right: 6px;
+    padding-right: 4px;
   }
 
   .bc-honor-pill {
+    padding: 5px 11px;
+    border-radius: var(--bc-radius-pill);
+    background: var(--bc-surface-tint);
+    border: 1px solid var(--bc-border-subtle);
     font-family: var(--bc-font-mono);
     font-size: 12px;
+    font-weight: 600;
     color: var(--bc-ink-secondary);
-    padding: 5px 11px;
-    border-radius: var(--bc-radius-xs);
-    background: rgba(5, 10, 22, 0.68);
-    border: 1px solid var(--bc-border-subtle);
     transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
   }
 
   .bc-honor-pill:hover {
-    border-color: var(--bc-border-strong);
-    color: var(--bc-cyan-bright);
-    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan-deep);
+    background: #ffffff;
   }
 
   .bc-honor-pill.is-hidden {
@@ -283,7 +292,7 @@ const INITIAL_REVIEWS = 9;
 
   .bc-honor-empty {
     margin: 14px 0 0;
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--bc-ink-muted);
     text-align: center;
   }
@@ -294,13 +303,13 @@ const INITIAL_REVIEWS = 9;
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 620px) {
     .bc-reviews-grid {
       grid-template-columns: 1fr;
     }
 
     .bc-honor-panel {
-      padding: 20px 18px;
+      padding: 20px;
     }
 
     .bc-honor-search {
@@ -315,33 +324,39 @@ const INITIAL_REVIEWS = 9;
   const reviewsToggle = document.getElementById('bcReviewsToggle');
 
   reviewsToggle?.addEventListener('click', () => {
+    if (!reviewsGrid) return;
     const expanded = reviewsToggle.dataset.expanded === 'true';
     const next = !expanded;
     reviewsToggle.dataset.expanded = String(next);
-    reviewsGrid?.classList.toggle('is-expanded', next);
+    reviewsGrid.classList.toggle('is-expanded', next);
     const total = reviewsToggle.dataset.total || '';
-    reviewsToggle.textContent = next ? '收起部分评价' : `展开全部 ${total} 条精选玩家评价`;
+    reviewsToggle.textContent = next ? '收起部分玩家评价' : `展开全部 ${total} 条精选玩家评价`;
   });
 
   const searchInput = document.getElementById('bcHonorSearch') as HTMLInputElement | null;
-  const honorPills = Array.from(document.querySelectorAll<HTMLElement>('.bc-honor-pill'));
+  const honorCloud = document.getElementById('bcHonorCloud');
   const honorCount = document.getElementById('bcHonorCount');
   const honorEmpty = document.getElementById('bcHonorEmpty');
 
-  searchInput?.addEventListener('input', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    let visible = 0;
-    honorPills.forEach((pill) => {
-      const match = !q || (pill.dataset.player || '').includes(q);
-      pill.classList.toggle('is-hidden', !match);
-      if (match) visible += 1;
+  if (searchInput && honorCloud) {
+    const pills = Array.from(honorCloud.querySelectorAll<HTMLElement>('.bc-honor-pill'));
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      pills.forEach((pill) => {
+        const name = pill.dataset.player || '';
+        const match = !q || name.includes(q);
+        pill.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      if (honorCount) {
+        const span = honorCount.querySelector('span');
+        if (span) span.textContent = `${visible} 位`;
+      }
+      if (honorEmpty) {
+        honorEmpty.hidden = visible > 0;
+      }
     });
-    if (honorCount) {
-      const span = honorCount.querySelector('span');
-      if (span) span.textContent = `${visible} 位`;
-    }
-    if (honorEmpty) {
-      honorEmpty.hidden = visible > 0;
-    }
-  });
+  }
 </script>

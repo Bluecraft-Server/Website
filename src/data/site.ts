@@ -41,9 +41,10 @@ export const SITE = {
   },
   navItems: [
     { label: '主页', href: '/#hero', sectionId: 'hero' },
-    { label: '关于与玩法', href: '/#about', sectionId: 'about' },
     { label: '服务器', href: '/#servers', sectionId: 'servers' },
-    { label: '公告与建筑', href: '/#notices', sectionId: 'notices' },
+    { label: '关于与玩法', href: '/#about', sectionId: 'about' },
+    { label: '公告动态', href: '/#notices', sectionId: 'notices' },
+    { label: '建筑画廊', href: '/#architecture', sectionId: 'architecture' },
     { label: '看板娘', href: '/#mascot', sectionId: 'mascot' },
     { label: '硬件与团队', href: '/#hardware', sectionId: 'hardware' },
     { label: '封禁名单', href: '/ban-players', sectionId: 'ban-players', danger: true },

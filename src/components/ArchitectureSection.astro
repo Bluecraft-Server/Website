@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { Expand, ChevronLeft, ChevronRight, X, Layers } from '@lucide/astro';
+import { Expand, ChevronLeft, ChevronRight, X, Layers, Sparkles } from '@lucide/astro';
 import architectureList from '../data/architecture.json';
 
 const rawImages = import.meta.glob<{ default: ImageMetadata }>('../assets/architecture/*.{png,jpg,jpeg,webp}', {
@@ -21,9 +21,9 @@ const galleryItems = await Promise.all(
     const isFeatured = idx === 0;
     const thumb = await getImage({
       src: meta,
-      width: isFeatured ? 1200 : 720,
+      width: isFeatured ? 1280 : 720,
       format: 'webp',
-      quality: 80,
+      quality: 82,
     });
     const full = await getImage({
       src: meta,
@@ -37,22 +37,23 @@ const galleryItems = await Promise.all(
       author: entry.author,
       thumbSrc: thumb.src,
       fullSrc: full.src,
-      isFeatured,
     };
   }),
 );
 
 const validItems = galleryItems.filter((item): item is NonNullable<typeof item> => Boolean(item));
-const INITIAL_COUNT = 9;
+const spotlight = validItems[0];
+const gridItems = validItems.slice(1);
+const INITIAL_GRID_COUNT = 8;
 ---
 
-<section class="bc-section" id="architecture">
+<section class="bc-section bc-section--alt" id="architecture">
   <div class="bc-container">
     <div class="bc-arch-header bc-reveal">
       <div class="bc-section-head" style="margin-bottom: 0;">
         <h2 class="bc-section-title">玩家建筑精选画廊</h2>
         <p class="bc-section-subtitle">
-          每一帧都是 Bluecraft 玩家们在各个周目中亲手搭建的奇观与回忆，点击可开启高清灯箱浏览。
+          每一帧都是 Bluecraft 玩家们在各个周目中亲手搭建的奇观与回忆，点击任意作品可开启高清灯箱浏览。
         </p>
       </div>
       <div class="bc-arch-counter">
@@ -61,33 +62,83 @@ const INITIAL_COUNT = 9;
       </div>
     </div>
 
-    <div class="bc-bento-grid bc-reveal" id="bcArchGrid">
-      {validItems.map((item, idx) => (
+    <!-- Spotlight Featured Frame -->
+    {spotlight && (
+      <div
+        class="bc-card bc-hud-frame bc-spotlight bc-reveal"
+        id="bcArchSpotlight"
+        data-arch-items={JSON.stringify(validItems.map(({ index, title, author, fullSrc }) => ({ index, title, author, fullSrc })))}
+      >
+        <div class="bc-spotlight-media">
+          <img
+            id="bcSpotImg"
+            src={spotlight.fullSrc}
+            alt={spotlight.title}
+            loading="lazy"
+            decoding="async"
+          />
+          <button
+            type="button"
+            class="bc-spotlight-zoom"
+            id="bcSpotZoom"
+            data-spot-index="0"
+            aria-label="放大查看当前精选建筑"
+          >
+            <Expand size={16} aria-hidden="true" />
+            <span>高清大图</span>
+          </button>
+        </div>
+
+        <div class="bc-spotlight-bar">
+          <div class="bc-spotlight-info">
+            <span class="bc-spotlight-badge">
+              <Sparkles size={12} aria-hidden="true" />
+              <span id="bcSpotIdx">FEATURED // #01</span>
+            </span>
+            <h3 id="bcSpotTitle">{spotlight.title}</h3>
+            <p id="bcSpotAuthor">{spotlight.author}</p>
+          </div>
+
+          <div class="bc-spotlight-nav">
+            <button type="button" class="bc-spot-btn" id="bcSpotPrev" aria-label="上一幅精选">
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button type="button" class="bc-spot-btn" id="bcSpotNext" aria-label="下一幅精选">
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- 4-Column Clean Thumbnail Grid -->
+    <div class="bc-arch-grid bc-reveal" id="bcArchGrid">
+      {gridItems.map((item, i) => (
         <button
           type="button"
-          class={`bc-arch-card ${item.isFeatured ? 'is-featured' : ''} ${idx >= INITIAL_COUNT ? 'is-extra' : ''}`}
-          data-arch-index={idx}
+          class={`bc-arch-card ${i >= INITIAL_GRID_COUNT ? 'is-extra' : ''}`}
+          data-arch-index={item.index}
           data-full-src={item.fullSrc}
           data-title={item.title}
           data-author={item.author}
           aria-label={`查看大图：${item.title}`}
         >
-          <img src={item.thumbSrc} alt={item.title} loading="lazy" decoding="async" />
-          <div class="bc-arch-overlay">
-            <span class="bc-arch-idx">#{String(idx + 1).padStart(2, '0')}</span>
-            <div class="bc-arch-meta">
-              <strong>{item.title}</strong>
-              <span>{item.author}</span>
-            </div>
+          <div class="bc-arch-thumb">
+            <img src={item.thumbSrc} alt={item.title} loading="lazy" decoding="async" />
+            <span class="bc-arch-idx">#{String(item.index + 1).padStart(2, '0')}</span>
             <span class="bc-arch-zoom" aria-hidden="true">
-              <Expand size={15} />
+              <Expand size={14} />
             </span>
+          </div>
+          <div class="bc-arch-meta">
+            <strong>{item.title}</strong>
+            <span>{item.author}</span>
           </div>
         </button>
       ))}
     </div>
 
-    {validItems.length > INITIAL_COUNT && (
+    {gridItems.length > INITIAL_GRID_COUNT && (
       <div class="bc-arch-more-wrap bc-reveal">
         <button
           class="bc-btn bc-btn-outline"
@@ -120,7 +171,7 @@ const INITIAL_COUNT = 9;
         <strong id="bcArchLbTitle"></strong>
         <span id="bcArchLbAuthor"></span>
       </div>
-      <code id="bcArchLbCount"></code>
+      <code id="bcArchLbCounter"></code>
     </figcaption>
   </figure>
 
@@ -134,193 +185,316 @@ const INITIAL_COUNT = 9;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
-    margin-bottom: clamp(28px, 4vw, 42px);
+    margin-bottom: clamp(24px, 3.5vw, 36px);
   }
 
   .bc-arch-counter {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: var(--bc-radius-pill);
-    background: rgba(13, 22, 41, 0.78);
+    background: #ffffff;
     border: 1px solid var(--bc-border);
     font-size: 13px;
+    font-weight: 600;
+    color: var(--bc-ink-secondary);
+    box-shadow: var(--bc-shadow-sm);
+  }
+
+  .bc-arch-counter svg {
+    color: var(--bc-cyan);
+  }
+
+  .bc-arch-counter strong {
+    color: var(--bc-cyan-deep);
+    font-family: var(--bc-font-mono);
+  }
+
+  /* Spotlight Showcase */
+  .bc-spotlight {
+    overflow: hidden;
+    margin-bottom: 22px;
+    background: #ffffff;
+  }
+
+  .bc-spotlight-media {
+    position: relative;
+    aspect-ratio: 21 / 9;
+    background: #dbeafe;
+    overflow: hidden;
+  }
+
+  .bc-spotlight-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 520ms var(--bc-ease);
+  }
+
+  .bc-spotlight:hover .bc-spotlight-media img {
+    transform: scale(1.02);
+  }
+
+  .bc-spotlight-zoom {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: var(--bc-radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(19, 34, 56, 0.72);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+
+  .bc-spotlight-zoom:hover {
+    background: var(--bc-cyan);
+    border-color: var(--bc-cyan-bright);
+    transform: translateY(-1px);
+  }
+
+  .bc-spotlight-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: #ffffff;
+    border-top: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-spotlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--bc-cyan);
+    margin-bottom: 4px;
+  }
+
+  .bc-spotlight-info h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--bc-ink);
+  }
+
+  .bc-spotlight-info p {
+    margin: 2px 0 0;
+    font-size: 13.5px;
     color: var(--bc-ink-secondary);
   }
 
-  .bc-arch-counter svg,
-  .bc-arch-counter strong {
-    color: var(--bc-cyan-bright);
+  .bc-spotlight-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .bc-bento-grid {
+  .bc-spot-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--bc-radius-sm);
+    border: 1px solid var(--bc-border-strong);
+    background: var(--bc-surface-tint);
+    color: var(--bc-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .bc-spot-btn:hover {
+    background: var(--bc-cyan);
+    border-color: var(--bc-cyan);
+    color: #ffffff;
+  }
+
+  /* 4-Column Clean Grid */
+  .bc-arch-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 230px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 
   .bc-arch-card {
-    position: relative;
     padding: 0;
     border: 1px solid var(--bc-border);
     border-radius: var(--bc-radius-md);
+    background: #ffffff;
     overflow: hidden;
-    background: #080f1f;
-    cursor: pointer;
     text-align: left;
-    transition: border-color 220ms ease, transform 220ms var(--bc-ease), box-shadow 220ms ease;
+    cursor: pointer;
+    box-shadow: var(--bc-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform var(--bc-dur-base) var(--bc-ease),
+      border-color var(--bc-dur-base) var(--bc-ease),
+      box-shadow var(--bc-dur-base) var(--bc-ease);
   }
 
-  .bc-arch-card.is-featured {
-    grid-column: span 2;
-    grid-row: span 2;
+  .bc-arch-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--bc-cyan);
+    box-shadow: var(--bc-shadow-md), var(--bc-glow-cyan);
   }
 
   .bc-arch-card.is-extra {
     display: none;
   }
 
-  .bc-bento-grid.is-expanded .bc-arch-card.is-extra {
-    display: block;
+  .bc-arch-grid.is-expanded .bc-arch-card.is-extra {
+    display: flex;
   }
 
-  .bc-arch-card img {
+  .bc-arch-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #dbeafe;
+    overflow: hidden;
+  }
+
+  .bc-arch-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 420ms var(--bc-ease);
   }
 
-  .bc-arch-card:hover {
-    border-color: var(--bc-border-glow);
-    transform: translateY(-2px);
-    box-shadow: var(--bc-shadow-md), var(--bc-glow-cyan);
-  }
-
-  .bc-arch-card:hover img {
+  .bc-arch-card:hover .bc-arch-thumb img {
     transform: scale(1.05);
   }
 
-  .bc-arch-overlay {
-    position: absolute;
-    inset: 0;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: rgba(5, 8, 17, 0.36);
-  }
-
   .bc-arch-idx {
-    align-self: flex-start;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    border-radius: var(--bc-radius-xs);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--bc-cyan-deep);
     font-family: var(--bc-font-mono);
     font-size: 11px;
     font-weight: 700;
-    color: var(--bc-cyan-bright);
-    padding: 3px 8px;
-    border-radius: var(--bc-radius-xs);
-    background: rgba(5, 8, 17, 0.72);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-  }
-
-  .bc-arch-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 8px 42px 8px 10px;
-    border-radius: var(--bc-radius-xs);
-    background: rgba(5, 8, 17, 0.78);
-    backdrop-filter: blur(8px);
-  }
-
-  .bc-arch-meta strong {
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .bc-arch-meta span {
-    font-size: 12px;
-    color: var(--bc-ink-secondary);
+    box-shadow: 0 2px 8px rgba(19, 34, 56, 0.12);
   }
 
   .bc-arch-zoom {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    width: 32px;
-    height: 32px;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: rgba(56, 189, 248, 0.2);
-    border: 1px solid rgba(103, 232, 249, 0.4);
-    color: #fff;
+    background: rgba(19, 34, 56, 0.68);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0.75;
-    transition: opacity 180ms ease, transform 180ms ease;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 180ms ease, transform 180ms ease, background-color 160ms ease;
   }
 
   .bc-arch-card:hover .bc-arch-zoom {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1);
+    background: var(--bc-cyan);
+  }
+
+  .bc-arch-meta {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .bc-arch-meta strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bc-arch-meta span {
+    font-size: 12px;
+    color: var(--bc-ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .bc-arch-more-wrap {
-    margin-top: 28px;
     display: flex;
     justify-content: center;
+    margin-top: 26px;
   }
 
-  /* Lightbox Controls */
+  /* Lightbox */
   .bc-arch-lb-figure {
     margin: 0;
-    max-width: min(1140px, 88vw);
+    max-width: min(1140px, 90vw);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 14px;
   }
 
   .bc-arch-lb-figure img {
     max-width: 100%;
     max-height: 76vh;
-    width: auto;
-    height: auto;
-    margin-inline: auto;
     border-radius: var(--bc-radius-md);
-    border: 1px solid var(--bc-border-strong);
-    box-shadow: var(--bc-shadow-lg);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
   }
 
   .bc-arch-lb-caption {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 10px 16px;
+    padding: 12px 18px;
     border-radius: var(--bc-radius-sm);
-    background: rgba(13, 22, 41, 0.85);
-    border: 1px solid var(--bc-border);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
   }
 
   .bc-arch-lb-caption strong {
     display: block;
     font-size: 15px;
-    color: #fff;
+    font-weight: 700;
   }
 
   .bc-arch-lb-caption span {
     font-size: 12.5px;
-    color: var(--bc-ink-secondary);
+    color: rgba(240, 246, 255, 0.8);
   }
 
   .bc-arch-lb-caption code {
-    font-size: 13px;
-    color: var(--bc-cyan-bright);
+    font-size: 12.5px;
+    color: #7dd3fc;
+    flex-shrink: 0;
   }
 
   .bc-arch-nav {
@@ -330,18 +504,18 @@ const INITIAL_COUNT = 9;
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    border: 1px solid var(--bc-border-strong);
-    background: rgba(13, 22, 41, 0.86);
-    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    transition: background-color 160ms ease, transform 160ms ease;
   }
 
   .bc-arch-nav:hover {
-    background: rgba(56, 189, 248, 0.24);
+    background: var(--bc-cyan);
     border-color: var(--bc-cyan-bright);
   }
 
@@ -353,101 +527,144 @@ const INITIAL_COUNT = 9;
     right: 20px;
   }
 
-  @media (max-width: 900px) {
-    .bc-bento-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 210px;
-    }
-
-    .bc-arch-card.is-featured {
-      grid-column: span 2;
-      grid-row: span 1;
+  @media (max-width: 1020px) {
+    .bc-arch-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 580px) {
-    .bc-bento-grid {
-      grid-template-columns: 1fr;
-      grid-auto-rows: 220px;
+  @media (max-width: 720px) {
+    .bc-spotlight-media {
+      aspect-ratio: 16 / 10;
     }
 
-    .bc-arch-card.is-featured {
-      grid-column: span 1;
+    .bc-arch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .bc-arch-nav {
-      top: auto;
-      bottom: 22px;
-      transform: none;
+      width: 38px;
+      height: 38px;
+    }
+
+    .bc-arch-prev {
+      left: 10px;
+    }
+
+    .bc-arch-next {
+      right: 10px;
     }
   }
 </style>
 
 <script>
+  interface ArchItem {
+    index: number;
+    title: string;
+    author: string;
+    fullSrc: string;
+  }
+
+  const spotlightEl = document.getElementById('bcArchSpotlight');
+  const items: ArchItem[] = spotlightEl?.dataset.archItems ? JSON.parse(spotlightEl.dataset.archItems) : [];
+
   const grid = document.getElementById('bcArchGrid');
   const toggleBtn = document.getElementById('bcArchToggle');
-  const lb = document.getElementById('bcArchLightbox');
+
+  // Spotlight elements
+  const spotImg = document.getElementById('bcSpotImg') as HTMLImageElement | null;
+  const spotIdx = document.getElementById('bcSpotIdx');
+  const spotTitle = document.getElementById('bcSpotTitle');
+  const spotAuthor = document.getElementById('bcSpotAuthor');
+  const spotZoom = document.getElementById('bcSpotZoom');
+  const spotPrev = document.getElementById('bcSpotPrev');
+  const spotNext = document.getElementById('bcSpotNext');
+
+  // Lightbox elements
+  const lightbox = document.getElementById('bcArchLightbox');
   const lbImg = document.getElementById('bcArchLbImg') as HTMLImageElement | null;
   const lbTitle = document.getElementById('bcArchLbTitle');
   const lbAuthor = document.getElementById('bcArchLbAuthor');
-  const lbCount = document.getElementById('bcArchLbCount');
+  const lbCounter = document.getElementById('bcArchLbCounter');
   const lbClose = document.getElementById('bcArchLbClose');
-  const prevBtn = document.getElementById('bcArchPrev');
-  const nextBtn = document.getElementById('bcArchNext');
+  const lbPrev = document.getElementById('bcArchPrev');
+  const lbNext = document.getElementById('bcArchNext');
 
-  const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('.bc-arch-card'));
-  let activeIndex = 0;
+  let spotIndex = 0;
+  let lbIndex = 0;
 
-  toggleBtn?.addEventListener('click', () => {
-    const expanded = toggleBtn.dataset.expanded === 'true';
-    const nextState = !expanded;
-    toggleBtn.dataset.expanded = String(nextState);
-    grid?.classList.toggle('is-expanded', nextState);
-    const total = toggleBtn.dataset.total || String(cards.length);
-    toggleBtn.textContent = nextState ? '收起部分作品' : `展开全部 ${total} 幅建筑作品`;
-  });
+  function renderSpotlight(idx: number) {
+    if (items.length === 0) return;
+    spotIndex = (idx + items.length) % items.length;
+    const current = items[spotIndex];
+    if (spotImg) {
+      spotImg.src = current.fullSrc;
+      spotImg.alt = current.title;
+    }
+    if (spotIdx) spotIdx.textContent = `FEATURED // #${String(spotIndex + 1).padStart(2, '0')}`;
+    if (spotTitle) spotTitle.textContent = current.title;
+    if (spotAuthor) spotAuthor.textContent = current.author;
+    if (spotZoom) spotZoom.dataset.spotIndex = String(spotIndex);
+  }
 
-  function showSlide(index: number) {
-    if (cards.length === 0) return;
-    activeIndex = (index + cards.length) % cards.length;
-    const card = cards[activeIndex];
+  spotPrev?.addEventListener('click', () => renderSpotlight(spotIndex - 1));
+  spotNext?.addEventListener('click', () => renderSpotlight(spotIndex + 1));
+
+  function openLightbox(idx: number) {
+    if (!lightbox || items.length === 0) return;
+    lbIndex = (idx + items.length) % items.length;
+    const current = items[lbIndex];
     if (lbImg) {
-      lbImg.src = card.dataset.fullSrc || '';
-      lbImg.alt = card.dataset.title || '';
+      lbImg.src = current.fullSrc;
+      lbImg.alt = current.title;
     }
-    if (lbTitle) lbTitle.textContent = card.dataset.title || '';
-    if (lbAuthor) lbAuthor.textContent = card.dataset.author || '';
-    if (lbCount) {
-      lbCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-    }
+    if (lbTitle) lbTitle.textContent = current.title;
+    if (lbAuthor) lbAuthor.textContent = current.author;
+    if (lbCounter) lbCounter.textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
 
-  function setLbOpen(open: boolean) {
-    if (!lb) return;
-    lb.classList.toggle('is-open', open);
-    lb.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
-  grid?.addEventListener('click', (e) => {
-    const card = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-arch-card');
-    if (!card) return;
-    showSlide(Number(card.dataset.archIndex || '0'));
-    setLbOpen(true);
+  spotZoom?.addEventListener('click', () => openLightbox(spotIndex));
+
+  grid?.querySelectorAll<HTMLButtonElement>('.bc-arch-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.dataset.archIndex || '0');
+      openLightbox(idx);
+    });
   });
 
-  lbClose?.addEventListener('click', () => setLbOpen(false));
-  prevBtn?.addEventListener('click', () => showSlide(activeIndex - 1));
-  nextBtn?.addEventListener('click', () => showSlide(activeIndex + 1));
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => openLightbox(lbIndex - 1));
+  lbNext?.addEventListener('click', () => openLightbox(lbIndex + 1));
 
-  lb?.addEventListener('click', (e) => {
-    if (e.target === lb) setLbOpen(false);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
   });
 
   window.addEventListener('keydown', (e) => {
-    if (!lb?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') setLbOpen(false);
-    if (e.key === 'ArrowLeft') showSlide(activeIndex - 1);
-    if (e.key === 'ArrowRight') showSlide(activeIndex + 1);
+    if (!lightbox?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+  });
+
+  toggleBtn?.addEventListener('click', () => {
+    if (!grid) return;
+    const expanded = toggleBtn.dataset.expanded === 'true';
+    const next = !expanded;
+    toggleBtn.dataset.expanded = String(next);
+    grid.classList.toggle('is-expanded', next);
+    const total = toggleBtn.dataset.total || String(items.length);
+    toggleBtn.textContent = next ? '收起部分建筑作品' : `展开全部 ${total} 幅建筑作品`;
   });
 </script>

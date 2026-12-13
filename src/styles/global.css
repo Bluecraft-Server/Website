@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bluecraft Global Styles & Tactical Primitives
+   Bluecraft Global Styles & Schale Tactical Terminal Primitives
    ========================================================================== */
 
 *,
@@ -28,7 +28,7 @@ body {
   position: relative;
 }
 
-/* Subtle tactical grid backdrop */
+/* Subtle Schale blueprint grid & sky aura */
 body::before {
   content: '';
   position: fixed;
@@ -36,10 +36,11 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+    radial-gradient(circle at 12% 10%, rgba(0, 166, 251, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(18, 138, 250, 0.07) 0%, transparent 38%),
+    linear-gradient(rgba(18, 138, 250, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 138, 250, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
 img,
@@ -73,8 +74,8 @@ code {
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #fff;
+  background: rgba(18, 138, 250, 0.22);
+  color: var(--bc-ink);
 }
 
 /* Container & Sections */
@@ -87,8 +88,8 @@ code {
 
 .bc-section {
   position: relative;
-  padding-block: clamp(72px, 9vw, 112px);
-  scroll-margin-top: 68px;
+  padding-block: clamp(68px, 8vw, 104px);
+  scroll-margin-top: 66px;
 }
 
 .bc-section--alt {
@@ -101,10 +102,10 @@ code {
   padding-block: clamp(44px, 5vw, 68px);
 }
 
-/* Section Headers */
+/* Section Headers — Schale Terminal Eyebrow + Crisp Title */
 .bc-section-head {
-  max-width: 720px;
-  margin-bottom: clamp(32px, 4.5vw, 48px);
+  max-width: 740px;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .bc-section-head--center {
@@ -114,7 +115,7 @@ code {
 
 .bc-section-title {
   margin: 0;
-  font-size: clamp(28px, 3.6vw, 42px);
+  font-size: clamp(27px, 3.4vw, 40px);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -122,20 +123,18 @@ code {
 }
 
 .bc-section-subtitle {
-  margin: 12px 0 0;
-  font-size: clamp(15px, 1.4vw, 16.5px);
+  margin: 10px 0 0;
+  font-size: clamp(14.5px, 1.35vw, 16px);
   color: var(--bc-ink-secondary);
   line-height: 1.75;
 }
 
-/* Tactical Glass Cards */
+/* Crisp White Schale Cards */
 .bc-card {
   position: relative;
-  background: var(--bc-surface);
+  background: var(--bc-surface-solid);
   border: 1px solid var(--bc-border);
   border-radius: var(--bc-radius-md);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--bc-shadow-sm);
   transition:
     transform var(--bc-dur-base) var(--bc-ease),
@@ -150,7 +149,7 @@ code {
   box-shadow: var(--bc-shadow-md), var(--bc-glow-cyan);
 }
 
-/* HUD corner bracket decoration */
+/* Schale Tactical Corner Frame */
 .bc-hud-frame {
   position: relative;
 }
@@ -162,22 +161,23 @@ code {
   width: 14px;
   height: 14px;
   pointer-events: none;
-  border-color: rgba(103, 232, 249, 0.5);
+  border-color: var(--bc-cyan);
   border-style: solid;
   z-index: 2;
+  opacity: 0.72;
 }
 
 .bc-hud-frame::before {
   top: -1px;
   left: -1px;
-  border-width: 2px 0 0 2px;
+  border-width: 2.5px 0 0 2.5px;
   border-top-left-radius: var(--bc-radius-md);
 }
 
 .bc-hud-frame::after {
   bottom: -1px;
   right: -1px;
-  border-width: 0 2px 2px 0;
+  border-width: 0 2.5px 2.5px 0;
   border-bottom-right-radius: var(--bc-radius-md);
 }
 
@@ -195,6 +195,8 @@ code {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
   transition:
     transform var(--bc-dur-fast) var(--bc-ease),
     box-shadow var(--bc-dur-base) var(--bc-ease),
@@ -214,41 +216,41 @@ code {
 }
 
 .bc-btn-primary {
-  background: var(--bc-cyan);
-  color: #04101f;
+  background: linear-gradient(135deg, var(--bc-cyan) 0%, var(--bc-cyan-bright) 100%);
+  color: #ffffff;
   font-weight: 700;
   box-shadow: var(--bc-glow-btn);
 }
 
 .bc-btn-primary:hover {
   transform: translateY(-2px);
-  background: var(--bc-cyan-bright);
-  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.44);
+  background: linear-gradient(135deg, var(--bc-cyan-deep) 0%, var(--bc-cyan) 100%);
+  box-shadow: 0 12px 28px rgba(18, 138, 250, 0.36);
 }
 
 .bc-btn-outline {
-  background: rgba(14, 26, 49, 0.65);
+  background: #ffffff;
   border-color: var(--bc-border-strong);
   color: var(--bc-ink);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(19, 34, 56, 0.04);
 }
 
 .bc-btn-outline:hover {
   transform: translateY(-2px);
-  border-color: var(--bc-cyan-bright);
-  background: rgba(56, 189, 248, 0.14);
-  color: #fff;
+  border-color: var(--bc-cyan);
+  background: var(--bc-surface-tint);
+  color: var(--bc-cyan-deep);
 }
 
 .bc-btn-ghost {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.65);
   border-color: var(--bc-border);
   color: var(--bc-ink-secondary);
 }
 
 .bc-btn-ghost:hover {
   border-color: var(--bc-border-strong);
-  background: var(--bc-accent-softer);
+  background: #ffffff;
   color: var(--bc-ink);
 }
 
@@ -269,12 +271,12 @@ code {
 
 .bc-dot.is-online {
   background: var(--bc-success);
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18), 0 0 12px var(--bc-success);
+  box-shadow: 0 0 0 4px rgba(14, 165, 114, 0.18), 0 0 10px rgba(14, 165, 114, 0.4);
 }
 
 .bc-dot.is-offline {
   background: var(--bc-danger);
-  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.18);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
 }
 
 .bc-dot.is-loading {
@@ -285,7 +287,7 @@ code {
 /* Scroll Reveal */
 .bc-reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition:
     opacity var(--bc-dur-slow) var(--bc-ease),
     transform var(--bc-dur-slow) var(--bc-ease);
@@ -305,14 +307,14 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 18px;
+  padding: 11px 20px;
   border-radius: var(--bc-radius-pill);
-  background: rgba(8, 16, 34, 0.94);
-  border: 1px solid var(--bc-border-glow);
-  color: var(--bc-ink);
+  background: rgba(19, 34, 56, 0.94);
+  border: 1px solid rgba(0, 166, 251, 0.45);
+  color: #ffffff;
   font-size: 14px;
   font-weight: 500;
-  box-shadow: var(--bc-shadow-lg), var(--bc-glow-cyan);
+  box-shadow: var(--bc-shadow-lg), 0 8px 24px rgba(18, 138, 250, 0.25);
   backdrop-filter: blur(14px);
   transform: translate(-50%, 16px);
   opacity: 0;
@@ -327,7 +329,7 @@ code {
   transform: translate(-50%, 0);
 }
 
-/* Shared Lightbox */
+/* Shared Lightbox (High-contrast backdrop for crisp image viewing) */
 .bc-lightbox {
   position: fixed;
   inset: 0;
@@ -337,7 +339,7 @@ code {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(3, 6, 15, 0.92);
+  background: rgba(12, 24, 42, 0.86);
   backdrop-filter: blur(16px);
   opacity: 0;
   pointer-events: none;
@@ -356,9 +358,9 @@ code {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--bc-border-strong);
-  background: rgba(13, 22, 41, 0.85);
-  color: var(--bc-ink);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -367,7 +369,7 @@ code {
 }
 
 .bc-lightbox-close:hover {
-  background: rgba(56, 189, 248, 0.2);
+  background: var(--bc-cyan);
   border-color: var(--bc-cyan-bright);
   transform: scale(1.06);
 }
@@ -380,7 +382,7 @@ code {
 
 @keyframes bcFloat {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-7px); }
 }
 
 /* Reduced Motion */
