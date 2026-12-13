@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { Expand, ChevronLeft, ChevronRight, X, Layers, Sparkles } from '@lucide/astro';
+import { Expand, ChevronLeft, ChevronRight, X, Layers } from '@lucide/astro';
 import architectureList from '../data/architecture.json';
 
 const rawImages = import.meta.glob<{ default: ImageMetadata }>('../assets/architecture/*.{png,jpg,jpeg,webp}', {
@@ -91,10 +91,6 @@ const INITIAL_GRID_COUNT = 8;
 
         <div class="bc-spotlight-bar">
           <div class="bc-spotlight-info">
-            <span class="bc-spotlight-badge">
-              <Sparkles size={12} aria-hidden="true" />
-              <span id="bcSpotIdx">FEATURED // #01</span>
-            </span>
             <h3 id="bcSpotTitle">{spotlight.title}</h3>
             <p id="bcSpotAuthor">{spotlight.author}</p>
           </div>
@@ -271,18 +267,6 @@ const INITIAL_GRID_COUNT = 8;
     padding: 18px 24px;
     background: #ffffff;
     border-top: 1px solid var(--bc-border-subtle);
-  }
-
-  .bc-spotlight-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--bc-font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--bc-cyan);
-    margin-bottom: 4px;
   }
 
   .bc-spotlight-info h3 {
@@ -574,7 +558,6 @@ const INITIAL_GRID_COUNT = 8;
 
   // Spotlight elements
   const spotImg = document.getElementById('bcSpotImg') as HTMLImageElement | null;
-  const spotIdx = document.getElementById('bcSpotIdx');
   const spotTitle = document.getElementById('bcSpotTitle');
   const spotAuthor = document.getElementById('bcSpotAuthor');
   const spotZoom = document.getElementById('bcSpotZoom');
@@ -602,7 +585,6 @@ const INITIAL_GRID_COUNT = 8;
       spotImg.src = current.fullSrc;
       spotImg.alt = current.title;
     }
-    if (spotIdx) spotIdx.textContent = `FEATURED // #${String(spotIndex + 1).padStart(2, '0')}`;
     if (spotTitle) spotTitle.textContent = current.title;
     if (spotAuthor) spotAuthor.textContent = current.author;
     if (spotZoom) spotZoom.dataset.spotIndex = String(spotIndex);

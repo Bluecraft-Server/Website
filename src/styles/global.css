@@ -102,7 +102,7 @@ code {
   padding-block: clamp(44px, 5vw, 68px);
 }
 
-/* Section Headers — Schale Terminal Eyebrow + Crisp Title */
+/* Section Headers */
 .bc-section-head {
   max-width: 740px;
   margin-bottom: clamp(28px, 4vw, 44px);

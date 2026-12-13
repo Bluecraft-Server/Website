@@ -1,5 +1,5 @@
 ---
-import { Quote, Search, Users, Award } from '@lucide/astro';
+import { Quote, Search, Users } from '@lucide/astro';
 import reviewsData from '../data/reviews.json';
 
 const featured = reviewsData.featured;
@@ -48,10 +48,6 @@ const INITIAL_REVIEWS = 9;
     <div class="bc-card bc-hud-frame bc-honor-panel bc-reveal">
       <div class="bc-honor-head">
         <div>
-          <span class="bc-honor-tag">
-            <Award size={14} aria-hidden="true" />
-            <span>HALL OF PLAYERS // HONOR WALL</span>
-          </span>
           <h3>历史玩家荣誉墙</h3>
           <p>
             已收录 <strong>{uniqueHonorWall.length}</strong> 位代表玩家 ID（累计服务 {reviewsData.totalPlayersLabel} 位玩家），输入 ID 可快速查找你的名字。
@@ -176,18 +172,6 @@ const INITIAL_REVIEWS = 9;
     padding-bottom: 18px;
     margin-bottom: 18px;
     border-bottom: 1px solid var(--bc-border-subtle);
-  }
-
-  .bc-honor-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--bc-font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--bc-cyan);
-    margin-bottom: 6px;
   }
 
   .bc-honor-head h3 {

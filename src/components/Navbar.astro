@@ -19,7 +19,6 @@ const isHome = currentPath === '/';
       <img src="/images/BluecraftLogo.svg" alt="Bluecraft Logo" width="32" height="32" />
       <div class="bc-brand-text">
         <span class="bc-brand-name">BLUECRAFT</span>
-        <span class="bc-brand-sub">SCHALE // 2024–2026</span>
       </div>
     </a>
 
@@ -77,7 +76,7 @@ const isHome = currentPath === '/';
   <div class="bc-drawer-backdrop" id="bcDrawerBackdrop"></div>
   <div class="bc-drawer-panel" role="dialog" aria-label="移动导航菜单">
     <div class="bc-drawer-head">
-      <span class="bc-drawer-title">NAVIGATION // MENU</span>
+      <span class="bc-drawer-title">导航菜单</span>
       <button class="bc-drawer-close" id="bcDrawerClose" type="button" aria-label="关闭菜单">
         <X size={20} aria-hidden="true" />
       </button>
@@ -188,14 +187,6 @@ const isHome = currentPath === '/';
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--bc-ink);
-  }
-
-  .bc-brand-sub {
-    font-family: var(--bc-font-mono);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--bc-cyan);
   }
 
   .bc-nav-links {
@@ -476,10 +467,6 @@ const isHome = currentPath === '/';
 
   @media (max-width: 560px) {
     .bc-nav-copy {
-      display: none;
-    }
-
-    .bc-brand-sub {
       display: none;
     }
   }

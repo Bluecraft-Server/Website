@@ -27,7 +27,6 @@ const items = [
       <!-- Left: Pop-Out Character Stage -->
       <div class="bc-dossier-stage">
         <div class="bc-dossier-aura" aria-hidden="true"></div>
-        <span class="bc-dossier-code">UNIT // BC-KIZUNA-01</span>
         <figure class="bc-dossier-figure">
           <picture>
             <source srcset="/images/mascot/kizuna.webp" type="image/webp" />
@@ -48,7 +47,6 @@ const items = [
       <div class="bc-dossier-info">
         <div class="bc-dossier-header">
           <div>
-            <span class="bc-dossier-en">KIZUNA // STUDENT PROFILE</span>
             <h3 class="bc-dossier-name">绊</h3>
           </div>
           <span class="bc-dossier-pill">Bluecraft 官方看板娘</span>
@@ -83,7 +81,7 @@ const items = [
         </p>
 
         <div class="bc-gear-head">
-          <h4>随身装备槽位 // PERSONAL GEAR</h4>
+          <h4>随身装备槽位</h4>
           <span>点击切换查看详情</span>
         </div>
 
@@ -194,22 +192,6 @@ const items = [
     pointer-events: none;
   }
 
-  .bc-dossier-code {
-    position: absolute;
-    top: 18px;
-    left: 20px;
-    z-index: 3;
-    padding: 4px 10px;
-    border-radius: var(--bc-radius-xs);
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid var(--bc-border);
-    font-family: var(--bc-font-mono);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--bc-cyan);
-  }
-
   .bc-dossier-figure {
     margin: -48px 0 0;
     position: relative;
@@ -260,16 +242,6 @@ const items = [
     padding-bottom: 16px;
     margin-bottom: 18px;
     border-bottom: 2px solid var(--bc-border-subtle);
-  }
-
-  .bc-dossier-en {
-    display: block;
-    font-family: var(--bc-font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--bc-cyan);
-    margin-bottom: 4px;
   }
 
   .bc-dossier-name {

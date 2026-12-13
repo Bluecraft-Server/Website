@@ -64,8 +64,6 @@ const quickSteps = [
         <a href="#servers" class="bc-hero-pill" id="bcHeroStatusPill">
           <span class="bc-dot is-loading" id="bcHeroDot"></span>
           <span class="bc-hero-pill-label" id="bcHeroStatusText">正在检测服务器状态…</span>
-          <span class="bc-hero-pill-sep">//</span>
-          <span class="bc-hero-pill-loc">BARE-METAL CLUSTER</span>
         </a>
       </div>
 
@@ -84,7 +82,6 @@ const quickSteps = [
       <div class="bc-join-console bc-hud-frame">
         <div class="bc-join-ip-row">
           <div class="bc-join-ip-meta">
-            <span class="bc-join-ip-label">SERVER ADDRESS // JAVA EDITION</span>
             <code class="bc-join-ip-value">{SITE.server.address}</code>
           </div>
           <button
@@ -133,7 +130,6 @@ const quickSteps = [
     <!-- Integrated Compact 3-Step Quick Start Dock -->
     <div class="bc-hero-dock" aria-label="三步快速进服指引">
       <div class="bc-hero-dock-label">
-        <span>QUICK START</span>
         <strong>三步进服</strong>
       </div>
       <div class="bc-hero-dock-steps">
@@ -255,16 +251,6 @@ const quickSteps = [
     box-shadow: var(--bc-shadow-md);
   }
 
-  .bc-hero-pill-sep {
-    color: var(--bc-cyan);
-    opacity: 0.65;
-  }
-
-  .bc-hero-pill-loc {
-    color: var(--bc-ink-secondary);
-    letter-spacing: 0.08em;
-  }
-
   .bc-hero-copy {
     margin-bottom: 26px;
   }
@@ -336,14 +322,6 @@ const quickSteps = [
     min-width: 0;
   }
 
-  .bc-join-ip-label {
-    font-family: var(--bc-font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--bc-cyan);
-  }
-
   .bc-join-ip-value {
     font-size: clamp(15px, 2vw, 19px);
     font-weight: 700;
@@ -380,14 +358,6 @@ const quickSteps = [
     padding-right: 18px;
     border-right: 2px solid var(--bc-cyan);
     flex-shrink: 0;
-  }
-
-  .bc-hero-dock-label span {
-    font-family: var(--bc-font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--bc-cyan);
   }
 
   .bc-hero-dock-label strong {
@@ -496,11 +466,6 @@ const quickSteps = [
 
   @media (max-width: 768px) {
     .bc-hero-video {
-      display: none;
-    }
-
-    .bc-hero-pill-sep,
-    .bc-hero-pill-loc {
       display: none;
     }
   }

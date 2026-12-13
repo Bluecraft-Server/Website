@@ -19,7 +19,6 @@ const serverTypes = [
     id: 'survival',
     badge: '运行中',
     badgeTone: 'live',
-    tag: 'RECOMMENDED // 生存与工业',
     title: '主要生存服务器',
     subtitle: '适合生存建造、自动化产线与模组探索玩家',
     features: [
@@ -35,7 +34,6 @@ const serverTypes = [
     id: 'pvp',
     badge: '开发中',
     badgeTone: 'dev',
-    tag: 'ARENA // 多模式对抗',
     title: 'PVP 竞技服务器',
     subtitle: '面向热爱枪械对抗与战术竞技的 PVP 玩家',
     features: [
@@ -65,7 +63,6 @@ const serverTypes = [
         <article class={`bc-card bc-card--interactive bc-srv-card bc-srv-${srv.id}`}>
           <div class="bc-srv-head">
             <div>
-              <span class="bc-srv-tag">{srv.tag}</span>
               <h3>{srv.title}</h3>
               <p class="bc-srv-sub">{srv.subtitle}</p>
             </div>
@@ -122,7 +119,7 @@ const serverTypes = [
         <div class="bc-telemetry-title">
           <span class="bc-dot is-loading" id="bcBoardDot"></span>
           <div>
-            <h3>实时服务器状态 // LIVE TELEMETRY</h3>
+            <h3>实时服务器状态</h3>
             <div class="bc-telemetry-addr">
               <code>{SITE.server.address}</code>
               <button
@@ -176,7 +173,7 @@ const serverTypes = [
       </div>
 
       <div class="bc-telemetry-foot">
-        <span class="bc-motd-label">MOTD //</span>
+        <span class="bc-motd-label">MOTD</span>
         <span class="bc-motd-text" id="bcStatMotd">正在向远程状态节点请求数据…</span>
         <span class="bc-checked-at" id="bcStatChecked"></span>
       </div>
@@ -214,20 +211,6 @@ const serverTypes = [
     justify-content: space-between;
     gap: 14px;
     margin-bottom: 18px;
-  }
-
-  .bc-srv-tag {
-    display: inline-block;
-    font-family: var(--bc-font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--bc-cyan);
-    letter-spacing: 0.08em;
-    margin-bottom: 6px;
-  }
-
-  .bc-srv-pvp .bc-srv-tag {
-    color: var(--bc-warn);
   }
 
   .bc-srv-head h3 {
