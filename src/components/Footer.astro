@@ -1,0 +1,286 @@
+---
+import { ExternalLink, Mail, MessageSquare, Download, Tv, Code2, Clock } from '@lucide/astro';
+import { SITE } from '../data/site';
+
+const quickLinks = [
+  { label: '关于与玩法', href: '/#about' },
+  { label: '3 步快速进服', href: '/#quickstart' },
+  { label: '服务器与实时状态', href: '/#servers' },
+  { label: '公告动态', href: '/#notices' },
+  { label: '看板娘「绊」', href: '/#mascot' },
+  { label: '建筑画廊', href: '/#architecture' },
+  { label: '物理硬件集群', href: '/#hardware' },
+  { label: '管理委员会', href: '/#committee' },
+  { label: '封禁人员公示', href: '/ban-players' },
+];
+---
+
+<footer class="bc-footer">
+  <div class="bc-container">
+    <div class="bc-footer-grid">
+      <!-- Brand & Uptime -->
+      <div class="bc-footer-brand">
+        <a class="bc-footer-logo" href="/">
+          <img src="/images/BluecraftLogo.svg" alt="Bluecraft Logo" width="36" height="36" />
+          <div>
+            <strong>BLUECRAFT SERVER</strong>
+            <span>NON-PROFIT MINECRAFT COMMUNITY</span>
+          </div>
+        </a>
+
+        <p class="bc-footer-desc">{SITE.description}</p>
+
+        <div class="bc-uptime-box" data-founded-at={SITE.foundedAt}>
+          <div class="bc-uptime-head">
+            <Clock size={14} aria-hidden="true" />
+            <span>稳定运行时长 / UPTIME</span>
+          </div>
+          <code class="bc-uptime-val" id="bcUptimeCounter">计算中…</code>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="bc-footer-col">
+        <h3 class="bc-footer-heading">站点导航</h3>
+        <ul class="bc-footer-list bc-footer-list--2col">
+          {quickLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Community & Resources -->
+      <div class="bc-footer-col">
+        <h3 class="bc-footer-heading">社区与资源</h3>
+        <ul class="bc-footer-list">
+          <li>
+            <a href={SITE.links.qqGroup} target="_blank" rel="noopener noreferrer">
+              <MessageSquare size={15} aria-hidden="true" />
+              <span>官方 QQ 群 ({SITE.links.qqGroupNumber})</span>
+              <ExternalLink size={12} class="ext" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={SITE.links.clientDownload} target="_blank" rel="noopener noreferrer">
+              <Download size={15} aria-hidden="true" />
+              <span>整合包客户端下载 (123网盘)</span>
+              <ExternalLink size={12} class="ext" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={SITE.links.bilibili} target="_blank" rel="noopener noreferrer">
+              <Tv size={15} aria-hidden="true" />
+              <span>Bilibili 官方频道</span>
+              <ExternalLink size={12} class="ext" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={SITE.links.github} target="_blank" rel="noopener noreferrer">
+              <Code2 size={15} aria-hidden="true" />
+              <span>网站开源仓库 (GitHub)</span>
+              <ExternalLink size={12} class="ext" aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.links.email}`}>
+              <Mail size={15} aria-hidden="true" />
+              <span>{SITE.links.email}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bc-footer-bottom">
+      <div class="bc-footer-meta">
+        <span>© 2024–2026 Bluecraft Server. All rights reserved.</span>
+        <span class="sep">/</span>
+        <span>Built by {SITE.developers.join(' / ')}</span>
+      </div>
+
+      <div class="bc-footer-meta">
+        <a href={SITE.icp.url} target="_blank" rel="noopener noreferrer" class="bc-icp-link">
+          {SITE.icp.text}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .bc-footer {
+    position: relative;
+    padding-top: 64px;
+    padding-bottom: 36px;
+    background: #040710;
+    border-top: 1px solid var(--bc-border);
+  }
+
+  .bc-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .bc-footer-logo strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--bc-ink);
+  }
+
+  .bc-footer-logo span {
+    display: block;
+    font-family: var(--bc-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-footer-desc {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--bc-ink-secondary);
+    max-width: 400px;
+    line-height: 1.75;
+  }
+
+  .bc-uptime-box {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(13, 22, 41, 0.72);
+    border: 1px solid var(--bc-border);
+  }
+
+  .bc-uptime-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-uptime-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bc-ink);
+  }
+
+  .bc-footer-heading {
+    margin: 0 0 16px;
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bc-cyan);
+  }
+
+  .bc-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bc-footer-list--2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+
+  .bc-footer-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--bc-ink-secondary);
+    transition: color 160ms ease, transform 160ms ease;
+  }
+
+  .bc-footer-list a:hover {
+    color: var(--bc-cyan-bright);
+    transform: translateX(2px);
+  }
+
+  .bc-footer-list a .ext {
+    opacity: 0.55;
+  }
+
+  .bc-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    font-size: 12.5px;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bc-icp-link {
+    color: var(--bc-ink-secondary);
+    transition: color 160ms ease;
+  }
+
+  .bc-icp-link:hover {
+    color: var(--bc-cyan-bright);
+  }
+
+  .sep {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 920px) {
+    .bc-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
+
+<script>
+  const uptimeBox = document.querySelector<HTMLElement>('.bc-uptime-box[data-founded-at]');
+  const counterEl = document.getElementById('bcUptimeCounter');
+
+  if (uptimeBox && counterEl) {
+    const foundedMs = Date.parse(uptimeBox.dataset.foundedAt || '2024-08-25T00:00:00+08:00');
+    const tick = () => {
+      const diffSec = Math.max(0, Math.floor((Date.now() - foundedMs) / 1000));
+      const days = Math.floor(diffSec / 86400);
+      const hours = Math.floor((diffSec % 86400) / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      const pad = (n: number) => String(n).padStart(2, '0');
+      counterEl.textContent = `${days} 天 ${pad(hours)} 时 ${pad(mins)} 分 ${pad(secs)} 秒`;
+    };
+    tick();
+    window.setInterval(tick, 1000);
+  }
+</script>

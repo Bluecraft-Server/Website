@@ -1,0 +1,26 @@
+[
+  {
+    "name": "用户1",
+    "reason": "违规行为（示例数据）",
+    "bannedBy": "管理员A",
+    "date": "2025-01-01",
+    "type": "permanent",
+    "status": "永久封禁"
+  },
+  {
+    "name": "用户2",
+    "reason": "恶意评论（示例数据）",
+    "bannedBy": "管理员B",
+    "date": "2025-02-14",
+    "type": "temporary",
+    "status": "限时封禁"
+  },
+  {
+    "name": "用户3",
+    "reason": "账户盗用（示例数据）",
+    "bannedBy": "管理员C",
+    "date": "2025-03-20",
+    "type": "permanent",
+    "status": "永久封禁"
+  }
+]

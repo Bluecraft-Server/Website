@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Asumi",
+    "roles": ["OWNER", "DEV", "WEB", "OPS"],
+    "job": "服务器拥有者，服务器测试员，网站设计，服务器物理运维",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=2126887706&s=640"
+  },
+  {
+    "name": "汐羽",
+    "roles": ["OPS", "DEV"],
+    "job": "服务器内运维，服务器测试员",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1075099879&s=640"
+  },
+  {
+    "name": "3890P",
+    "roles": ["OPS", "Agent", "DEV"],
+    "job": "服务器运维，Agent 管理员，服务器测试员",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1046648392&s=640"
+  },
+  {
+    "name": "KFACBT",
+    "roles": ["OPS", "Web", "DEV"],
+    "job": "服务器运维，网页开发，服务器测试员",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=104616965&s=640"
+  },
+  {
+    "name": "gsk4130",
+    "roles": ["PVP", "YSM"],
+    "job": "PVP 武器数据调整，YSM 模型审核",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1339822665&s=640"
+  },
+  {
+    "name": "The_Yc",
+    "roles": ["ARCH", "LUGUAN", "RPG"],
+    "job": "服务器建筑师，鹭关宗宗主，副本制作",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=2478763282&s=640"
+  },
+  {
+    "name": "艾可希雅",
+    "roles": ["ARCH", "PLAN"],
+    "job": "服务器建筑师，任务制作",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1391742718&s=640"
+  },
+  {
+    "name": "Nokeya514",
+    "roles": ["RPG", "DEV"],
+    "job": "副本制作，服务器测试员",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=9027776&s=640"
+  },
+  {
+    "name": "encypt",
+    "roles": ["DEV", "PLAN"],
+    "job": "服务器测试员，任务制作",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1742441909&s=640"
+  },
+  {
+    "name": "Dr_Falling",
+    "roles": ["Mascot"],
+    "job": "服务器吉祥物",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3296786749&s=640"
+  },
+  {
+    "name": "杏子",
+    "roles": ["Mascot"],
+    "job": "服务器吉祥物",
+    "avatar": "https://q1.qlogo.cn/g?b=qq&nk=2099247681&s=640"
+  }
+]

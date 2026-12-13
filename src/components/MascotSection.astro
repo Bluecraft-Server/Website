@@ -1,0 +1,505 @@
+---
+import { Ruler, Scale, Droplets, Heart, Images, MessageSquare, X, ExternalLink } from '@lucide/astro';
+import { SITE } from '../data/site';
+
+const items = [
+  { img: '/images/mascot/item-ring.png', name: '游泳圈', note: '蓝色的，透明的，随时准备开启海滨假日模式。' },
+  { img: '/images/mascot/item-bag.png', name: '神奇的包', note: '里面装满游泳装备，或者一些奇怪的东西（谁知道呢）。' },
+  { img: '/images/mascot/item-gun.png', name: '速帕里46', note: '标志性蓝白涂装，战术感与清凉配色兼具。' },
+  { img: '/images/mascot/item-charm.png', name: '憨憨的挂件', note: '挂在枪身上的可爱小挂饰，意外地很解压。' },
+  { img: '/images/mascot/item-halo.png', name: '光环', note: '青色三角光环，Bluecraft 看板娘的专属徽记。' },
+];
+---
+
+<section class="bc-section bc-section--alt bc-mascot-section" id="mascot">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">服务器看板娘「绊」</h2>
+      <p class="bc-section-subtitle">
+        Bluecraft 社区的专属形象代表，陪伴各位老师度过每一次开荒与建筑日常。
+      </p>
+    </div>
+
+    <div class="bc-card bc-hud-frame bc-mascot-shell bc-reveal">
+      <!-- Left: Character Art Stage -->
+      <div class="bc-mascot-stage">
+        <div class="bc-mascot-aura" aria-hidden="true"></div>
+        <span class="bc-mascot-id-tag">UNIT // BC-KIZUNA-01</span>
+        <figure class="bc-mascot-figure">
+          <picture>
+            <source srcset="/images/mascot/kizuna.webp" type="image/webp" />
+            <img
+              src="/images/mascot/kizuna.png"
+              alt="Bluecraft 看板娘 绊"
+              width="1028"
+              height="1400"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+        <span class="bc-mascot-credit">Illust. @BC_KeoKE</span>
+      </div>
+
+      <!-- Right: Character Dossier & Interactive Gear -->
+      <div class="bc-mascot-info">
+        <div class="bc-mascot-name-row">
+          <div>
+            <span class="bc-mascot-en">KIZUNA</span>
+            <h3 class="bc-mascot-name">绊</h3>
+          </div>
+          <span class="bc-mascot-role-pill">Bluecraft 官方看板娘</span>
+        </div>
+
+        <ul class="bc-mascot-stats">
+          <li>
+            <Ruler size={14} aria-hidden="true" />
+            <span>身高</span>
+            <strong>160cm</strong>
+          </li>
+          <li>
+            <Scale size={14} aria-hidden="true" />
+            <span>体重</span>
+            <strong>70kg</strong>
+          </li>
+          <li>
+            <Droplets size={14} aria-hidden="true" />
+            <span>属性</span>
+            <strong>水系</strong>
+          </li>
+          <li>
+            <Heart size={14} aria-hidden="true" />
+            <span>最爱</span>
+            <strong>甜寿司</strong>
+          </li>
+        </ul>
+
+        <p class="bc-mascot-desc">
+          喜欢吃甜寿司的水系小女孩。头顶戴着「拼夕夕巨款太阳镜」，身后拖着蓝色的游泳圈，
+          手边还放着一个神奇的包——里面可能装着一些关于游泳的装备，或者一些奇怪的东西（谁知道呢）。
+        </p>
+
+        <div class="bc-gear-head">
+          <h4>随身物品 // PERSONAL GEAR</h4>
+          <span>点击查看物品详情</span>
+        </div>
+
+        <ul class="bc-gear-grid" id="bcMascotGear">
+          {items.map((item, idx) => (
+            <li>
+              <button
+                type="button"
+                class={`bc-gear-btn ${idx === 0 ? 'is-active' : ''}`}
+                data-gear-name={item.name}
+                data-gear-note={item.note}
+              >
+                <div class="bc-gear-thumb">
+                  <img src={item.img} alt={item.name} loading="lazy" decoding="async" />
+                </div>
+                <strong>{item.name}</strong>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="bc-gear-detail" id="bcGearDetail" aria-live="polite">
+          <span class="bc-gear-detail-name" id="bcGearDetailName">{items[0].name}</span>
+          <span class="bc-gear-detail-note" id="bcGearDetailNote">{items[0].note}</span>
+        </div>
+
+        <div class="bc-mascot-actions">
+          <button class="bc-btn bc-btn-primary" type="button" id="mascotSheetBtn">
+            <Images size={16} aria-hidden="true" />
+            <span>查看完整设定图</span>
+          </button>
+          <a
+            class="bc-btn bc-btn-outline"
+            href={SITE.links.qqGroup}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageSquare size={16} aria-hidden="true" />
+            <span>进群和她打招呼</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Character Sheet Lightbox -->
+<div class="bc-lightbox" id="mascotLightbox" role="dialog" aria-modal="true" aria-label="看板娘设定图" aria-hidden="true">
+  <button class="bc-lightbox-close" id="mascotLightboxClose" type="button" aria-label="关闭设定图">
+    <X size={20} aria-hidden="true" />
+  </button>
+  <div class="bc-mascot-lb-body">
+    <picture>
+      <source data-mascot-srcset="/images/mascot/kizuna-sheet.webp" type="image/webp" />
+      <img data-mascot-src="/images/mascot/kizuna-sheet.jpg" alt="看板娘 绊 设定图" />
+    </picture>
+  </div>
+  <p class="bc-mascot-lb-tip">
+    点击空白处或按 Esc 关闭 |
+    <a href="/images/mascot/kizuna-sheet.jpg" target="_blank" rel="noopener noreferrer">
+      新标签页查看原图 <ExternalLink size={12} aria-hidden="true" />
+    </a>
+  </p>
+</div>
+
+<style>
+  .bc-mascot-section {
+    overflow: hidden;
+  }
+
+  .bc-mascot-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .bc-mascot-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 24px 28px;
+    background: #070e1d;
+    border-right: 1px solid var(--bc-border-subtle);
+    min-height: 460px;
+  }
+
+  .bc-mascot-aura {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px dashed rgba(103, 232, 249, 0.24);
+    box-shadow: inset 0 0 60px rgba(56, 189, 248, 0.14);
+    pointer-events: none;
+  }
+
+  .bc-mascot-id-tag {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan);
+    padding: 4px 10px;
+    border-radius: var(--bc-radius-xs);
+    background: rgba(5, 8, 17, 0.72);
+    border: 1px solid var(--bc-border);
+  }
+
+  .bc-mascot-figure {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    max-width: 340px;
+    animation: bcFloat 6s ease-in-out infinite;
+  }
+
+  .bc-mascot-figure img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
+  }
+
+  .bc-mascot-credit {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-mascot-info {
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bc-mascot-name-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .bc-mascot-en {
+    display: block;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-mascot-name {
+    margin: 2px 0 0;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  .bc-mascot-role-pill {
+    padding: 5px 12px;
+    border-radius: var(--bc-radius-pill);
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-mascot-stats {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bc-mascot-stats li {
+    padding: 10px 12px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.65);
+    border: 1px solid var(--bc-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .bc-mascot-stats svg {
+    color: var(--bc-cyan);
+  }
+
+  .bc-mascot-stats span {
+    font-size: 11.5px;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-mascot-stats strong {
+    font-family: var(--bc-font-mono);
+    font-size: 14px;
+    color: var(--bc-ink);
+  }
+
+  .bc-mascot-desc {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.8;
+  }
+
+  .bc-gear-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .bc-gear-head h4 {
+    margin: 0;
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-gear-head span {
+    font-size: 12px;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-gear-grid {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bc-gear-btn {
+    width: 100%;
+    padding: 10px 6px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.65);
+    border: 1px solid var(--bc-border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .bc-gear-btn:hover {
+    border-color: var(--bc-border-strong);
+    transform: translateY(-2px);
+  }
+
+  .bc-gear-btn.is-active {
+    border-color: var(--bc-cyan-bright);
+    background: rgba(56, 189, 248, 0.16);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+  }
+
+  .bc-gear-thumb {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bc-gear-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .bc-gear-btn strong {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--bc-ink);
+    white-space: nowrap;
+  }
+
+  .bc-gear-detail {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+
+  .bc-gear-detail-name {
+    font-weight: 700;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-gear-detail-note {
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-mascot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Lightbox Body */
+  .bc-mascot-lb-body {
+    max-width: min(1120px, 92vw);
+    max-height: 82vh;
+    overflow: auto;
+    border-radius: var(--bc-radius-md);
+    border: 1px solid var(--bc-border-strong);
+    box-shadow: var(--bc-shadow-lg);
+  }
+
+  .bc-mascot-lb-body img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+  }
+
+  .bc-mascot-lb-tip {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-mascot-lb-tip a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--bc-cyan-bright);
+  }
+
+  @media (max-width: 960px) {
+    .bc-mascot-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .bc-mascot-stage {
+      border-right: 0;
+      border-bottom: 1px solid var(--bc-border-subtle);
+      min-height: 360px;
+    }
+
+    .bc-mascot-info {
+      padding: 24px 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bc-mascot-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bc-gear-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const gearContainer = document.getElementById('bcMascotGear');
+  const detailName = document.getElementById('bcGearDetailName');
+  const detailNote = document.getElementById('bcGearDetailNote');
+
+  gearContainer?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-gear-btn');
+    if (!btn) return;
+    gearContainer.querySelectorAll('.bc-gear-btn').forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    if (detailName) detailName.textContent = btn.dataset.gearName || '';
+    if (detailNote) detailNote.textContent = btn.dataset.gearNote || '';
+  });
+
+  // Character Sheet Lightbox
+  const sheetBtn = document.getElementById('mascotSheetBtn');
+  const lb = document.getElementById('mascotLightbox');
+  const lbClose = document.getElementById('mascotLightboxClose');
+  let sheetLoaded = false;
+
+  function setSheetOpen(open: boolean) {
+    if (!lb) return;
+    if (open && !sheetLoaded) {
+      const srcEl = lb.querySelector<HTMLSourceElement>('source[data-mascot-srcset]');
+      const imgEl = lb.querySelector<HTMLImageElement>('img[data-mascot-src]');
+      if (srcEl && srcEl.dataset.mascotSrcset) srcEl.srcset = srcEl.dataset.mascotSrcset;
+      if (imgEl && imgEl.dataset.mascotSrc) imgEl.src = imgEl.dataset.mascotSrc;
+      sheetLoaded = true;
+    }
+    lb.classList.toggle('is-open', open);
+    lb.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  sheetBtn?.addEventListener('click', () => setSheetOpen(true));
+  lbClose?.addEventListener('click', () => setSheetOpen(false));
+  lb?.addEventListener('click', (e) => {
+    if (e.target === lb) setSheetOpen(false);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb?.classList.contains('is-open')) setSheetOpen(false);
+  });
+</script>

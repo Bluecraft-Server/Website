@@ -1,0 +1,164 @@
+---
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/outfit/800.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FloatingControls from '../components/FloatingControls.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  solidNavbar?: boolean;
+  showBgm?: boolean;
+}
+
+const {
+  title = SITE.fullTitle,
+  description = SITE.description,
+  currentPath = '/',
+  solidNavbar = false,
+  showBgm = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://www.bluecraft.top').toString();
+const ogImageUrl = new URL('/images/mascot/kizuna-sheet.jpg', Astro.site ?? 'https://www.bluecraft.top').toString();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050811" />
+    <meta name="author" content={SITE.author} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <title>{title}</title>
+  </head>
+  <body data-server-host={SITE.server.host} data-server-port={SITE.server.port}>
+    <Navbar currentPath={currentPath} solid={solidNavbar} />
+
+    <main id="mainContent">
+      <slot />
+    </main>
+
+    <Footer />
+    <FloatingControls showBgm={showBgm} />
+
+    <div class="bc-toast" id="bcToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      import { queryServerStatus, broadcastServerStatus } from '../lib/serverStatus';
+
+      // Global Toast
+      let toastTimer: number | undefined;
+      const toastEl = document.getElementById('bcToast');
+
+      function showToast(message: string) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-show');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      (window as unknown as { __bcToast?: (msg: string) => void }).__bcToast = showToast;
+
+      // Global Copy Handler
+      async function copyText(text: string): Promise<boolean> {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {
+          // Fallback below
+        }
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      document.addEventListener('click', async (event) => {
+        const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-copy-text]');
+        if (!target) return;
+        const value = target.getAttribute('data-copy-text');
+        if (!value) return;
+        const ok = await copyText(value);
+        const successMsg = target.getAttribute('data-copy-success') || `已复制：${value}`;
+        showToast(ok ? successMsg : `复制失败，请手动复制：${value}`);
+      });
+
+      // Scroll Reveal Observer
+      const revealNodes = document.querySelectorAll<HTMLElement>('.bc-reveal');
+      if ('IntersectionObserver' in window && revealNodes.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -36px 0px' },
+        );
+        revealNodes.forEach((el) => observer.observe(el));
+      } else {
+        revealNodes.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Site-wide Server Status Bootstrap (ensures Navbar works on all subpages too)
+      const host = document.body.dataset.serverHost;
+      const port = Number(document.body.dataset.serverPort || '25565');
+      if (host) {
+        queryServerStatus(host, port).then((snapshot) => {
+          broadcastServerStatus(snapshot);
+        });
+      }
+    </script>
+  </body>
+</html>

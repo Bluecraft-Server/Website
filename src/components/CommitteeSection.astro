@@ -1,0 +1,254 @@
+---
+import committee from '../data/committee.json';
+
+const roleCategories = [
+  { key: 'ALL', label: '全部成员' },
+  { key: 'OWNER', label: '服主' },
+  { key: 'OPS', label: '运维 OPS' },
+  { key: 'DEV', label: '测试 DEV' },
+  { key: 'WEB', label: '网页 WEB' },
+  { key: 'ARCH', label: '建筑 ARCH' },
+  { key: 'RPG', label: '副本 RPG' },
+  { key: 'PVP', label: 'PVP / YSM' },
+  { key: 'PLAN', label: '策划 PLAN' },
+  { key: 'AGENT', label: 'Agent' },
+  { key: 'MASCOT', label: '吉祥物' },
+];
+
+function getInitials(name: string): string {
+  const cleaned = name.trim();
+  if (!cleaned) return 'BC';
+  return cleaned.slice(0, 2).toUpperCase();
+}
+---
+
+<section class="bc-section" id="committee">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">管理委员会</h2>
+      <p class="bc-section-subtitle">
+        由热爱 Minecraft 的核心志愿者组成，覆盖物理运维、建筑设计、副本策划、网页开发与社区服务。
+      </p>
+    </div>
+
+    <div class="bc-role-tabs bc-reveal" id="bcCommitteeTabs" role="tablist" aria-label="按职能筛选成员">
+      {roleCategories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class={`bc-role-tab ${idx === 0 ? 'is-active' : ''}`}
+          data-role-filter={cat.key}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="bc-committee-grid bc-reveal" id="bcCommitteeGrid">
+      {committee.map((member) => {
+        const normalizedRoles = member.roles.map((r) => r.toUpperCase());
+        return (
+          <article class="bc-card bc-card--interactive bc-member-card" data-roles={normalizedRoles.join(',')}>
+            <div class="bc-member-avatar-wrap">
+              <div class="bc-member-fallback" aria-hidden="true">{getInitials(member.name)}</div>
+              <img
+                class="bc-member-avatar"
+                src={member.avatar}
+                alt={`${member.name} 的头像`}
+                width="60"
+                height="60"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div class="bc-member-body">
+              <div class="bc-member-head">
+                <h3>{member.name}</h3>
+              </div>
+
+              <div class="bc-member-roles">
+                {member.roles.map((role) => (
+                  <span class={`bc-role-pill role-${role.toLowerCase()}`}>{role.toUpperCase()}</span>
+                ))}
+              </div>
+
+              <p class="bc-member-job">{member.job}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-role-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .bc-role-tab {
+    padding: 7px 14px;
+    border-radius: var(--bc-radius-pill);
+    border: 1px solid var(--bc-border);
+    background: rgba(13, 22, 41, 0.72);
+    color: var(--bc-ink-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .bc-role-tab:hover {
+    border-color: var(--bc-border-strong);
+    color: var(--bc-ink);
+  }
+
+  .bc-role-tab.is-active {
+    background: var(--bc-cyan);
+    border-color: transparent;
+    color: #04101f;
+  }
+
+  .bc-committee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bc-member-card {
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .bc-member-card.is-hidden {
+    display: none;
+  }
+
+  .bc-member-avatar-wrap {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.16);
+  }
+
+  .bc-member-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--bc-font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-member-avatar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bc-member-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .bc-member-head h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .bc-member-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+
+  .bc-role-pill {
+    font-family: var(--bc-font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: var(--bc-radius-xs);
+    color: var(--role-color, var(--bc-cyan-bright));
+    background: color-mix(in srgb, var(--role-color, #38bdf8) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--role-color, #38bdf8) 38%, transparent);
+  }
+
+  .role-owner { --role-color: var(--role-owner); }
+  .role-ops { --role-color: var(--role-ops); }
+  .role-dev { --role-color: var(--role-dev); }
+  .role-web { --role-color: var(--role-web); }
+  .role-pvp { --role-color: var(--role-pvp); }
+  .role-ysm { --role-color: var(--role-ysm); }
+  .role-arch { --role-color: var(--role-arch); }
+  .role-rpg { --role-color: var(--role-rpg); }
+  .role-plan { --role-color: var(--role-plan); }
+  .role-luguan { --role-color: var(--role-luguan); }
+  .role-agent { --role-color: var(--role-agent); }
+  .role-mascot { --role-color: var(--role-mascot); }
+
+  .bc-member-job {
+    margin: 0;
+    font-size: 13px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 960px) {
+    .bc-committee-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bc-committee-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const tabsWrap = document.getElementById('bcCommitteeTabs');
+  const memberCards = Array.from(document.querySelectorAll<HTMLElement>('.bc-member-card'));
+
+  tabsWrap?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('.bc-role-tab');
+    if (!btn) return;
+    const filter = btn.dataset.roleFilter || 'ALL';
+
+    tabsWrap.querySelectorAll<HTMLButtonElement>('.bc-role-tab').forEach((t) => {
+      const active = t === btn;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+
+    memberCards.forEach((card) => {
+      const roles = (card.dataset.roles || '').split(',');
+      const match =
+        filter === 'ALL' ||
+        roles.includes(filter) ||
+        (filter === 'PVP' && roles.includes('YSM'));
+      card.classList.toggle('is-hidden', !match);
+    });
+  });
+</script>

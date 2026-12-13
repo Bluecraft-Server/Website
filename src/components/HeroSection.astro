@@ -1,0 +1,482 @@
+---
+import { getImage } from 'astro:assets';
+import { Copy, Download, MessageSquare, Tv, ChevronDown, Sparkles, Server, Users, ShieldCheck } from '@lucide/astro';
+import { SITE } from '../data/site';
+import heroFallbackSrc from '../assets/architecture/1.png';
+
+const heroPoster = await getImage({
+  src: heroFallbackSrc,
+  width: 1600,
+  format: 'webp',
+  quality: 80,
+});
+---
+
+<section class="bc-hero" id="hero">
+  <!-- Background Media Layer -->
+  <div class="bc-hero-media" aria-hidden="true">
+    <img
+      class="bc-hero-poster"
+      src={heroPoster.src}
+      alt=""
+      width={heroPoster.attributes.width}
+      height={heroPoster.attributes.height}
+      fetchpriority="high"
+    />
+    <video
+      class="bc-hero-video"
+      id="bcHeroVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={heroPoster.src}
+    >
+      <source src="/video/Homepage_background.mp4" type="video/mp4" />
+    </video>
+    <div class="bc-hero-scrim"></div>
+    <div class="bc-hero-grid"></div>
+  </div>
+
+  <div class="bc-container bc-hero-content">
+    <!-- Top Live Status Badge -->
+    <div class="bc-hero-status-row">
+      <a href="#servers" class="bc-hero-pill" id="bcHeroStatusPill">
+        <span class="bc-dot is-loading" id="bcHeroDot"></span>
+        <span class="bc-hero-pill-label" id="bcHeroStatusText">正在检测服务器状态…</span>
+        <span class="bc-hero-pill-sep">//</span>
+        <span class="bc-hero-pill-loc">BARE-METAL CLUSTER</span>
+      </a>
+    </div>
+
+    <!-- Main Headline -->
+    <div class="bc-hero-copy">
+      <h1 class="bc-hero-title">
+        <span class="bc-hero-brand">BLUECRAFT</span>
+        <span class="bc-hero-tagline">纯自有物理机 — 公益 Minecraft 模组与轻插件社区</span>
+      </h1>
+      <p class="bc-hero-desc">
+        自 2024 年 8 月稳定运行至今。无氪金特权、无商业套路——集合工业科技、奇幻冒险、枪械对抗与高自由度建筑，与 3000+ 玩家一起构建长久留存的方块世界。
+      </p>
+    </div>
+
+    <!-- Focused Join Bar (IP Copy + Primary Actions) -->
+    <div class="bc-join-console bc-hud-frame">
+      <div class="bc-join-ip-row">
+        <div class="bc-join-ip-meta">
+          <span class="bc-join-ip-label">SERVER ADDRESS // JAVA EDITION</span>
+          <code class="bc-join-ip-value">{SITE.server.address}</code>
+        </div>
+        <button
+          class="bc-btn bc-btn-primary bc-join-copy-btn"
+          type="button"
+          data-copy-text={SITE.server.address}
+          data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+        >
+          <Copy size={16} aria-hidden="true" />
+          <span>一键复制 IP</span>
+        </button>
+      </div>
+
+      <div class="bc-join-actions">
+        <a
+          class="bc-btn bc-btn-outline"
+          href={SITE.links.clientDownload}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Download size={16} aria-hidden="true" />
+          <span>下载整合包</span>
+        </a>
+        <a
+          class="bc-btn bc-btn-outline"
+          href={SITE.links.qqGroup}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageSquare size={16} aria-hidden="true" />
+          <span>加入 QQ 群 ({SITE.links.qqGroupNumber})</span>
+        </a>
+        <a
+          class="bc-btn bc-btn-ghost"
+          href={SITE.links.bilibili}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Tv size={16} aria-hidden="true" />
+          <span>Bilibili 频道</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Key Trust Metrics -->
+    <div class="bc-hero-metrics">
+      <div class="bc-hero-metric">
+        <Server size={16} aria-hidden="true" />
+        <div>
+          <strong>4 台物理节点</strong>
+          <span>448GB 内存 / 双路 4090</span>
+        </div>
+      </div>
+      <div class="bc-hero-metric">
+        <ShieldCheck size={16} aria-hidden="true" />
+        <div>
+          <strong>100% 公益运营</strong>
+          <span>零氪金 / 绝不圈钱跑路</span>
+        </div>
+      </div>
+      <div class="bc-hero-metric">
+        <Users size={16} aria-hidden="true" />
+        <div>
+          <strong>3000+ 玩家足迹</strong>
+          <span>友善互助的二次元社区</span>
+        </div>
+      </div>
+      <div class="bc-hero-metric">
+        <Sparkles size={16} aria-hidden="true" />
+        <div>
+          <strong>持续进化生态</strong>
+          <span>工业模组 / 轻插件 / 存档复活</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="bc-scroll-cue" href="#quickstart" aria-label="向下滚动查看进服指南">
+    <span>SCROLL</span>
+    <ChevronDown size={16} aria-hidden="true" />
+  </a>
+</section>
+
+<style>
+  .bc-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--bc-nav-height) + 32px);
+    padding-bottom: 64px;
+    overflow: hidden;
+  }
+
+  .bc-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bc-hero-poster,
+  .bc-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.03);
+  }
+
+  .bc-hero-video {
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+
+  .bc-hero-video.is-ready {
+    opacity: 1;
+  }
+
+  .bc-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 17, 0.74);
+  }
+
+  .bc-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(103, 232, 249, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(103, 232, 249, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 85%);
+  }
+
+  .bc-hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .bc-hero-status-row {
+    margin-bottom: 22px;
+  }
+
+  .bc-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 16px;
+    border-radius: var(--bc-radius-pill);
+    background: rgba(8, 15, 31, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    backdrop-filter: blur(12px);
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    color: var(--bc-ink);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .bc-hero-pill:hover {
+    border-color: var(--bc-cyan-bright);
+    transform: translateY(-1px);
+  }
+
+  .bc-hero-pill-sep {
+    color: var(--bc-cyan);
+    opacity: 0.55;
+  }
+
+  .bc-hero-pill-loc {
+    color: var(--bc-ink-secondary);
+    letter-spacing: 0.08em;
+  }
+
+  .bc-hero-copy {
+    max-width: 820px;
+    margin-bottom: 30px;
+  }
+
+  .bc-hero-title {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bc-hero-brand {
+    font-family: var(--bc-font-sans);
+    font-size: clamp(46px, 8.2vw, 88px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--bc-cyan-bright);
+    text-shadow: 0 8px 32px rgba(56, 189, 248, 0.28);
+  }
+
+  .bc-hero-tagline {
+    font-size: clamp(18px, 2.3vw, 24px);
+    font-weight: 700;
+    color: var(--bc-ink);
+    letter-spacing: 0.02em;
+  }
+
+  .bc-hero-desc {
+    margin: 14px auto 0;
+    max-width: 650px;
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    color: var(--bc-ink-secondary);
+    line-height: 1.75;
+  }
+
+  /* Tactical Join Console */
+  .bc-join-console {
+    width: 100%;
+    max-width: 680px;
+    padding: 18px 20px;
+    border-radius: var(--bc-radius-md);
+    background: rgba(8, 16, 33, 0.82);
+    border: 1px solid var(--bc-border-strong);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--bc-shadow-lg), 0 0 42px rgba(56, 189, 248, 0.14);
+    margin-bottom: 34px;
+  }
+
+  .bc-join-ip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(4, 9, 20, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .bc-join-ip-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .bc-join-ip-label {
+    font-family: var(--bc-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-join-ip-value {
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 700;
+    color: #fff;
+    word-break: break-all;
+  }
+
+  .bc-join-copy-btn {
+    flex-shrink: 0;
+  }
+
+  .bc-join-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Bottom Metrics Strip */
+  .bc-hero-metrics {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bc-hero-metric {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(11, 19, 38, 0.62);
+    border: 1px solid var(--bc-border-subtle);
+    backdrop-filter: blur(10px);
+    text-align: left;
+  }
+
+  .bc-hero-metric svg {
+    color: var(--bc-cyan-bright);
+    flex-shrink: 0;
+  }
+
+  .bc-hero-metric strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--bc-ink);
+    line-height: 1.25;
+  }
+
+  .bc-hero-metric span {
+    display: block;
+    font-size: 12px;
+    color: var(--bc-ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Scroll Cue */
+  .bc-scroll-cue {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--bc-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--bc-ink-muted);
+    transition: color 180ms ease;
+  }
+
+  .bc-scroll-cue:hover {
+    color: var(--bc-cyan-bright);
+  }
+
+  @media (max-width: 860px) {
+    .bc-hero-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .bc-hero-video {
+      display: none;
+    }
+
+    .bc-hero-pill-sep,
+    .bc-hero-pill-loc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bc-join-ip-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .bc-join-actions {
+      grid-template-columns: 1fr;
+    }
+
+    .bc-hero-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc-hero-video {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import type { ServerStatusSnapshot } from '../lib/serverStatus';
+
+  const video = document.getElementById('bcHeroVideo') as HTMLVideoElement | null;
+  const heroDot = document.getElementById('bcHeroDot');
+  const heroStatusText = document.getElementById('bcHeroStatusText');
+
+  // Fade in video once ready (skip on reduced motion or mobile)
+  if (video) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (prefersReduced || isMobile) {
+      video.pause();
+      video.removeAttribute('autoplay');
+    } else {
+      const reveal = () => video.classList.add('is-ready');
+      if (video.readyState >= 2) {
+        reveal();
+      } else {
+        video.addEventListener('canplay', reveal, { once: true });
+      }
+    }
+  }
+
+  window.addEventListener('bc:server-status', (event) => {
+    const detail = (event as CustomEvent<ServerStatusSnapshot>).detail;
+    if (!detail || !heroDot || !heroStatusText) return;
+    heroDot.classList.remove('is-loading', 'is-online', 'is-offline');
+    if (detail.online) {
+      heroDot.classList.add('is-online');
+      heroStatusText.textContent = `服务器在线 | ${detail.playersOnline} / ${detail.playersMax} 人游玩中`;
+    } else {
+      heroDot.classList.add('is-offline');
+      heroStatusText.textContent = '服务器当前维护中 | 欢迎进群了解动态';
+    }
+  });
+</script>

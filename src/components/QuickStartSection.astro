@@ -1,0 +1,211 @@
+---
+import { Download, Copy, MessageSquare, ArrowRight } from '@lucide/astro';
+import { SITE } from '../data/site';
+
+const steps = [
+  {
+    num: '01',
+    code: 'GET CLIENT',
+    title: '下载官方整合包',
+    desc: '通过 123 网盘获取整合包并解压启动，建议为游戏分配 8~10GB 内存以获得最佳流畅度。',
+    cta: '前往 123 网盘下载',
+    href: SITE.links.clientDownload,
+    external: true,
+    icon: 'download',
+  },
+  {
+    num: '02',
+    code: 'CONNECT IP',
+    title: '复制并连接服务器',
+    desc: `打开多人游戏 → 添加服务器，填入地址 ${SITE.server.address} 即可直连进服。`,
+    cta: '复制服务器地址',
+    copyText: SITE.server.address,
+    icon: 'copy',
+  },
+  {
+    num: '03',
+    code: 'JOIN SQUAD',
+    title: '加入官方 QQ 群',
+    desc: `群号 ${SITE.links.qqGroupNumber}：获取整合包更新、维护公告、存档补偿咨询与组队开荒。`,
+    cta: '一键加入 QQ 群',
+    href: SITE.links.qqGroup,
+    external: true,
+    icon: 'qq',
+  },
+];
+---
+
+<section class="bc-section bc-section--compact bc-quickstart" id="quickstart">
+  <div class="bc-container">
+    <div class="bc-qs-header bc-reveal">
+      <div>
+        <h2 class="bc-qs-title">三步快速进服，即刻开启冒险</h2>
+      </div>
+      <a class="bc-qs-jump" href="#servers">
+        <span>查看实时在线状态</span>
+        <ArrowRight size={15} aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="bc-qs-grid bc-reveal">
+      {steps.map((step) => (
+        <article class="bc-card bc-card--interactive bc-qs-card">
+          <div class="bc-qs-top">
+            <span class="bc-qs-num">{step.num}</span>
+            <span class="bc-qs-code">{step.code}</span>
+          </div>
+
+          <h3>{step.title}</h3>
+          <p>{step.desc}</p>
+
+          <div class="bc-qs-foot">
+            {step.copyText ? (
+              <button
+                class="bc-qs-action"
+                type="button"
+                data-copy-text={step.copyText}
+                data-copy-success={`已复制服务器地址：${step.copyText}`}
+              >
+                <Copy size={15} aria-hidden="true" />
+                <span>{step.cta}</span>
+              </button>
+            ) : (
+              <a
+                class="bc-qs-action"
+                href={step.href}
+                target={step.external ? '_blank' : undefined}
+                rel={step.external ? 'noopener noreferrer' : undefined}
+              >
+                {step.icon === 'download' && <Download size={15} aria-hidden="true" />}
+                {step.icon === 'qq' && <MessageSquare size={15} aria-hidden="true" />}
+                <span>{step.cta}</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-quickstart {
+    background: var(--bc-bg);
+    border-bottom: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-qs-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+
+  .bc-qs-title {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .bc-qs-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--bc-cyan-bright);
+    padding: 8px 14px;
+    border-radius: var(--bc-radius-pill);
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+
+  .bc-qs-jump:hover {
+    transform: translateX(2px);
+    background: rgba(56, 189, 248, 0.2);
+  }
+
+  .bc-qs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .bc-qs-card {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bc-qs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .bc-qs-num {
+    font-family: var(--bc-font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-qs-code {
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--bc-ink-muted);
+    padding: 4px 9px;
+    border-radius: var(--bc-radius-xs);
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-qs-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bc-ink);
+  }
+
+  .bc-qs-card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .bc-qs-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--bc-cyan-bright);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .bc-qs-action:hover {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--bc-cyan-bright);
+    color: #fff;
+  }
+
+  @media (max-width: 880px) {
+    .bc-qs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

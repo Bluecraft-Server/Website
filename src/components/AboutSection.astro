@@ -1,0 +1,363 @@
+---
+import { getImage } from 'astro:assets';
+import { ShieldCheck, RefreshCw, Blocks, Play, Film, ExternalLink } from '@lucide/astro';
+import { SITE } from '../data/site';
+import videoBgSrc from '../assets/architecture/5.png';
+
+const videoThumb = await getImage({
+  src: videoBgSrc,
+  width: 960,
+  format: 'webp',
+  quality: 78,
+});
+
+const highlights = [
+  {
+    icon: 'shield',
+    title: '纯自有物理机，公益长久运营',
+    desc: '自 2024 年运行至今，所有硬件均为纯自有本地物理机搭建。管理组持续优化体验，绝不跑路、绝不圈钱。',
+  },
+  {
+    icon: 'refresh',
+    title: '高版本轻插件 & 经典存档复活',
+    desc: '历经多个周目迭代，当前主打高版本轻量插件玩法；同时我们正在借助新技术修复并复活承载老玩家回忆的一/二周目封存存档。',
+  },
+  {
+    icon: 'blocks',
+    title: '工业 / 冒险 / 趣味模组生态',
+    desc: '聚合机械动力与附属、通用机械、龙之研究、AE2、Alex 的生物与洞穴、暮色森林、农夫乐事、YSM 与 TACZ 等丰富内容。',
+  },
+];
+
+const modTags = [
+  '机械动力 Create',
+  '通用机械 Mekanism',
+  'AE2 应用能源',
+  '龙之研究',
+  'Alex 的生物 & 洞穴',
+  '暮色森林',
+  '遗物 Relics',
+  '农夫乐事',
+  '懒人厨房',
+  'YSM 模型',
+  'TACZ 枪械',
+];
+---
+
+<section class="bc-section" id="about">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">关于我们与玩法特色</h2>
+      <p class="bc-section-subtitle">
+        运营两年多的公益 Minecraft 社区，用心守护每一份热爱与建筑记忆。
+      </p>
+    </div>
+
+    <div class="bc-about-grid">
+      <div class="bc-about-left bc-reveal">
+        <div class="bc-feature-list">
+          {highlights.map((item) => (
+            <article class="bc-card bc-card--interactive bc-feature-card">
+              <div class="bc-feature-icon" aria-hidden="true">
+                {item.icon === 'shield' && <ShieldCheck size={20} />}
+                {item.icon === 'refresh' && <RefreshCw size={20} />}
+                {item.icon === 'blocks' && <Blocks size={20} />}
+              </div>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="bc-mod-tags" aria-label="核心模组标签">
+          {modTags.map((tag) => (
+            <span class="bc-mod-tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="bc-about-right bc-reveal">
+        <div class="bc-card bc-hud-frame bc-video-card">
+          <div class="bc-video-stage" id="bcPromoStage" data-embed-url={SITE.promoVideo.embedUrl}>
+            <div class="bc-video-poster">
+              <img
+                class="bc-video-poster-img"
+                src={videoThumb.src}
+                alt="Bluecraft B站宣传片封面"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bc-video-scrim"></div>
+              <button
+                class="bc-play-btn"
+                id="bcPromoPlayBtn"
+                type="button"
+                aria-label="播放 Bluecraft 服务器 B 站宣传片"
+              >
+                <Play size={26} aria-hidden="true" />
+              </button>
+              <div class="bc-video-caption">
+                <span class="bc-video-pill">BILIBILI // OFFICIAL TRAILER</span>
+                <strong>点击加载并播放官方宣传片</strong>
+                <small>按需加载，不抢占首屏带宽与背景音乐</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="bc-video-footer">
+            <span class="bc-video-bvid">
+              <Film size={15} aria-hidden="true" />
+              <span>BV 号：<code>{SITE.promoVideo.bvid}</code></span>
+            </span>
+            <a href={SITE.promoVideo.watchUrl} target="_blank" rel="noopener noreferrer">
+              <span>前往 B 站观看</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .bc-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .bc-feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .bc-feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--bc-radius-sm);
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--bc-cyan-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bc-feature-card h3 {
+    margin: 0 0 5px;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--bc-ink);
+  }
+
+  .bc-feature-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.7;
+  }
+
+  .bc-mod-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bc-mod-tag {
+    padding: 6px 12px;
+    border-radius: var(--bc-radius-pill);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--bc-ink-secondary);
+    background: rgba(13, 22, 41, 0.78);
+    border: 1px solid var(--bc-border);
+    transition: border-color 160ms ease, color 160ms ease;
+  }
+
+  .bc-mod-tag:hover {
+    border-color: var(--bc-border-strong);
+    color: var(--bc-cyan-bright);
+  }
+
+  /* Video Card */
+  .bc-video-card {
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .bc-video-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #040812;
+    overflow: hidden;
+  }
+
+  .bc-video-stage iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .bc-video-poster {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .bc-video-poster-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.62) saturate(1.1);
+    transition: transform 500ms var(--bc-ease);
+  }
+
+  .bc-video-poster:hover .bc-video-poster-img {
+    transform: scale(1.04);
+  }
+
+  .bc-video-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 17, 0.62);
+  }
+
+  .bc-play-btn {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 1px solid rgba(103, 232, 249, 0.65);
+    background: rgba(56, 189, 248, 0.24);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+    margin-bottom: 16px;
+    transition: transform 200ms var(--bc-ease), background-color 200ms ease;
+  }
+
+  .bc-play-btn svg {
+    margin-left: 3px;
+  }
+
+  .bc-play-btn:hover {
+    transform: scale(1.08);
+    background: var(--bc-cyan);
+    color: #04101f;
+  }
+
+  .bc-video-caption {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .bc-video-pill {
+    font-family: var(--bc-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan-bright);
+    padding: 4px 10px;
+    border-radius: var(--bc-radius-pill);
+    background: rgba(5, 8, 17, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .bc-video-caption strong {
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .bc-video-caption small {
+    font-size: 12.5px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-video-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--bc-border);
+    font-size: 13px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-video-bvid {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .bc-video-bvid code {
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-video-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-video-footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .bc-about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const promoStage = document.getElementById('bcPromoStage');
+  const promoPlayBtn = document.getElementById('bcPromoPlayBtn');
+
+  promoPlayBtn?.addEventListener('click', () => {
+    const embedUrl = promoStage?.dataset.embedUrl;
+    if (!promoStage || !embedUrl) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.title = 'Bluecraft 服务器宣传片';
+    iframe.allowFullscreen = true;
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('sandbox', 'allow-top-navigation allow-same-origin allow-forms allow-scripts');
+    promoStage.innerHTML = '';
+    promoStage.appendChild(iframe);
+  });
+</script>

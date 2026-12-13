@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Bluecraft Global Styles & Tactical Primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bc-bg);
+  color: var(--bc-ink);
+  font-family: var(--bc-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bc-bg);
+  color: var(--bc-ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle tactical grid backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: var(--bc-font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bc-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
+}
+
+/* Container & Sections */
+.bc-container {
+  width: 100%;
+  max-width: var(--bc-container);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 32px);
+}
+
+.bc-section {
+  position: relative;
+  padding-block: clamp(72px, 9vw, 112px);
+  scroll-margin-top: 68px;
+}
+
+.bc-section--alt {
+  background: var(--bc-bg-alt);
+  border-top: 1px solid var(--bc-border-subtle);
+  border-bottom: 1px solid var(--bc-border-subtle);
+}
+
+.bc-section--compact {
+  padding-block: clamp(44px, 5vw, 68px);
+}
+
+/* Section Headers */
+.bc-section-head {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.bc-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.bc-section-title {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--bc-ink);
+}
+
+.bc-section-subtitle {
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.4vw, 16.5px);
+  color: var(--bc-ink-secondary);
+  line-height: 1.75;
+}
+
+/* Tactical Glass Cards */
+.bc-card {
+  position: relative;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--bc-shadow-sm);
+  transition:
+    transform var(--bc-dur-base) var(--bc-ease),
+    border-color var(--bc-dur-base) var(--bc-ease),
+    box-shadow var(--bc-dur-base) var(--bc-ease),
+    background-color var(--bc-dur-base) var(--bc-ease);
+}
+
+.bc-card--interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--bc-border-strong);
+  box-shadow: var(--bc-shadow-md), var(--bc-glow-cyan);
+}
+
+/* HUD corner bracket decoration */
+.bc-hud-frame {
+  position: relative;
+}
+
+.bc-hud-frame::before,
+.bc-hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(103, 232, 249, 0.5);
+  border-style: solid;
+  z-index: 2;
+}
+
+.bc-hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: var(--bc-radius-md);
+}
+
+.bc-hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: var(--bc-radius-md);
+}
+
+/* Buttons */
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--bc-radius-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--bc-dur-fast) var(--bc-ease),
+    box-shadow var(--bc-dur-base) var(--bc-ease),
+    background-color var(--bc-dur-fast) var(--bc-ease),
+    border-color var(--bc-dur-fast) var(--bc-ease),
+    color var(--bc-dur-fast) var(--bc-ease);
+}
+
+.bc-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.bc-btn:active {
+  transform: scale(0.98);
+}
+
+.bc-btn-primary {
+  background: var(--bc-cyan);
+  color: #04101f;
+  font-weight: 700;
+  box-shadow: var(--bc-glow-btn);
+}
+
+.bc-btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--bc-cyan-bright);
+  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.44);
+}
+
+.bc-btn-outline {
+  background: rgba(14, 26, 49, 0.65);
+  border-color: var(--bc-border-strong);
+  color: var(--bc-ink);
+  backdrop-filter: blur(10px);
+}
+
+.bc-btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--bc-cyan-bright);
+  background: rgba(56, 189, 248, 0.14);
+  color: #fff;
+}
+
+.bc-btn-ghost {
+  background: transparent;
+  border-color: var(--bc-border);
+  color: var(--bc-ink-secondary);
+}
+
+.bc-btn-ghost:hover {
+  border-color: var(--bc-border-strong);
+  background: var(--bc-accent-softer);
+  color: var(--bc-ink);
+}
+
+.bc-btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Status Dots */
+.bc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--bc-ink-muted);
+}
+
+.bc-dot.is-online {
+  background: var(--bc-success);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18), 0 0 12px var(--bc-success);
+}
+
+.bc-dot.is-offline {
+  background: var(--bc-danger);
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.18);
+}
+
+.bc-dot.is-loading {
+  background: var(--bc-warn);
+  animation: bcPulse 1.4s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.bc-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--bc-dur-slow) var(--bc-ease),
+    transform var(--bc-dur-slow) var(--bc-ease);
+}
+
+.bc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global Toast */
+.bc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: var(--bc-radius-pill);
+  background: rgba(8, 16, 34, 0.94);
+  border: 1px solid var(--bc-border-glow);
+  color: var(--bc-ink);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--bc-shadow-lg), var(--bc-glow-cyan);
+  backdrop-filter: blur(14px);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--bc-ease),
+    transform 220ms var(--bc-ease);
+}
+
+.bc-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Shared Lightbox */
+.bc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 6, 15, 0.92);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--bc-ease);
+}
+
+.bc-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bc-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--bc-border-strong);
+  background: rgba(13, 22, 41, 0.85);
+  color: var(--bc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.bc-lightbox-close:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--bc-cyan-bright);
+  transform: scale(1.06);
+}
+
+/* Keyframes */
+@keyframes bcPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@keyframes bcFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

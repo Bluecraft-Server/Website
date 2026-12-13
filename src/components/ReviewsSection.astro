@@ -1,0 +1,347 @@
+---
+import { Quote, Search, Users, Award } from '@lucide/astro';
+import reviewsData from '../data/reviews.json';
+
+const featured = reviewsData.featured;
+const uniqueHonorWall = Array.from(new Set(reviewsData.honorWall));
+const INITIAL_REVIEWS = 9;
+---
+
+<section class="bc-section bc-section--alt" id="reviews">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">玩家评价与历史荣誉墙</h2>
+      <p class="bc-section-subtitle">
+        来自真实玩家的吐槽、整活与认可，以及在 Bluecraft 留下足迹的 {reviewsData.totalPlayersLabel} 位社区成员。
+      </p>
+    </div>
+
+    <!-- Featured Reviews Grid -->
+    <div class="bc-reviews-grid bc-reveal" id="bcReviewsGrid">
+      {featured.map((item, idx) => (
+        <article class={`bc-card bc-review-card ${idx >= INITIAL_REVIEWS ? 'is-extra' : ''}`}>
+          <Quote size={18} class="bc-review-quote" aria-hidden="true" />
+          <p class="bc-review-text">{item.comment}</p>
+          <footer class="bc-review-author">
+            <span class="bc-review-avatar" aria-hidden="true">{item.name.slice(0, 1).toUpperCase()}</span>
+            <strong>{item.name}</strong>
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    {featured.length > INITIAL_REVIEWS && (
+      <div class="bc-reviews-more bc-reveal">
+        <button
+          class="bc-btn bc-btn-outline"
+          id="bcReviewsToggle"
+          type="button"
+          data-expanded="false"
+          data-total={featured.length}
+        >
+          展开全部 {featured.length} 条精选玩家评价
+        </button>
+      </div>
+    )}
+
+    <!-- Searchable Honor Wall -->
+    <div class="bc-card bc-hud-frame bc-honor-panel bc-reveal">
+      <div class="bc-honor-head">
+        <div>
+          <span class="bc-honor-tag">
+            <Award size={14} aria-hidden="true" />
+            <span>HALL OF PLAYERS // HONOR WALL</span>
+          </span>
+          <h3>历史玩家荣誉墙</h3>
+          <p>
+            已收录 <strong>{uniqueHonorWall.length}</strong> 位代表玩家 ID（累计服务 {reviewsData.totalPlayersLabel} 位玩家），输入 ID 可快速查找你的名字。
+          </p>
+        </div>
+
+        <div class="bc-honor-search-wrap">
+          <label class="bc-honor-search">
+            <Search size={16} aria-hidden="true" />
+            <input
+              type="search"
+              id="bcHonorSearch"
+              placeholder="输入玩家 ID 检索…"
+              aria-label="搜索荣誉墙玩家 ID"
+            />
+          </label>
+          <span class="bc-honor-count" id="bcHonorCount">
+            <Users size={13} aria-hidden="true" />
+            <span>{uniqueHonorWall.length} 位</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="bc-honor-cloud" id="bcHonorCloud">
+        {uniqueHonorWall.map((name) => (
+          <span class="bc-honor-pill" data-player={name.toLowerCase()}>
+            {name}
+          </span>
+        ))}
+      </div>
+      <p class="bc-honor-empty" id="bcHonorEmpty" hidden>没有匹配到该玩家 ID，欢迎进服留下你的足迹！</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bc-review-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bc-review-card.is-extra {
+    display: none;
+  }
+
+  .bc-reviews-grid.is-expanded .bc-review-card.is-extra {
+    display: flex;
+  }
+
+  .bc-review-quote {
+    color: var(--bc-cyan);
+    opacity: 0.7;
+  }
+
+  .bc-review-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.72;
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .bc-review-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-review-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--bc-cyan-bright);
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bc-review-author strong {
+    font-family: var(--bc-font-mono);
+    font-size: 13px;
+    color: var(--bc-ink);
+  }
+
+  .bc-reviews-more {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Honor Wall */
+  .bc-honor-panel {
+    margin-top: 36px;
+    padding: 26px 28px;
+  }
+
+  .bc-honor-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--bc-border-subtle);
+    margin-bottom: 18px;
+  }
+
+  .bc-honor-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--bc-cyan);
+    margin-bottom: 6px;
+  }
+
+  .bc-honor-head h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .bc-honor-head p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-honor-head strong {
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-honor-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .bc-honor-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.78);
+    border: 1px solid var(--bc-border);
+    color: var(--bc-ink-muted);
+    min-width: 240px;
+    transition: border-color 160ms ease;
+  }
+
+  .bc-honor-search:focus-within {
+    border-color: var(--bc-cyan);
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-honor-search input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--bc-ink);
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .bc-honor-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-honor-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .bc-honor-pill {
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    color: var(--bc-ink-secondary);
+    padding: 5px 11px;
+    border-radius: var(--bc-radius-xs);
+    background: rgba(5, 10, 22, 0.68);
+    border: 1px solid var(--bc-border-subtle);
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+
+  .bc-honor-pill:hover {
+    border-color: var(--bc-border-strong);
+    color: var(--bc-cyan-bright);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .bc-honor-pill.is-hidden {
+    display: none;
+  }
+
+  .bc-honor-empty {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--bc-ink-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .bc-reviews-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bc-reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bc-honor-panel {
+      padding: 20px 18px;
+    }
+
+    .bc-honor-search {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const reviewsGrid = document.getElementById('bcReviewsGrid');
+  const reviewsToggle = document.getElementById('bcReviewsToggle');
+
+  reviewsToggle?.addEventListener('click', () => {
+    const expanded = reviewsToggle.dataset.expanded === 'true';
+    const next = !expanded;
+    reviewsToggle.dataset.expanded = String(next);
+    reviewsGrid?.classList.toggle('is-expanded', next);
+    const total = reviewsToggle.dataset.total || '';
+    reviewsToggle.textContent = next ? '收起部分评价' : `展开全部 ${total} 条精选玩家评价`;
+  });
+
+  const searchInput = document.getElementById('bcHonorSearch') as HTMLInputElement | null;
+  const honorPills = Array.from(document.querySelectorAll<HTMLElement>('.bc-honor-pill'));
+  const honorCount = document.getElementById('bcHonorCount');
+  const honorEmpty = document.getElementById('bcHonorEmpty');
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    honorPills.forEach((pill) => {
+      const match = !q || (pill.dataset.player || '').includes(q);
+      pill.classList.toggle('is-hidden', !match);
+      if (match) visible += 1;
+    });
+    if (honorCount) {
+      const span = honorCount.querySelector('span');
+      if (span) span.textContent = `${visible} 位`;
+    }
+    if (honorEmpty) {
+      honorEmpty.hidden = visible > 0;
+    }
+  });
+</script>

@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Bluecraft Design System — Dark Anime-Tech / Tactical HUD Tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bc-bg: #050811;
+  --bc-bg-alt: #080f1f;
+  --bc-bg-elevated: #0c162b;
+  --bc-surface: rgba(13, 22, 41, 0.72);
+  --bc-surface-solid: #0d1629;
+  --bc-surface-hover: rgba(18, 31, 58, 0.88);
+  --bc-glass: rgba(8, 15, 31, 0.78);
+  --bc-glass-strong: rgba(8, 14, 28, 0.92);
+
+  /* Borders & Hairlines */
+  --bc-border: rgba(125, 185, 255, 0.14);
+  --bc-border-subtle: rgba(125, 185, 255, 0.08);
+  --bc-border-strong: rgba(56, 189, 248, 0.36);
+  --bc-border-glow: rgba(103, 232, 249, 0.55);
+
+  /* Typography Ink */
+  --bc-ink: #f0f6ff;
+  --bc-ink-secondary: #9bb1d1;
+  --bc-ink-muted: #647c9e;
+
+  /* Brand & Tactical Accents */
+  --bc-cyan: #38bdf8;
+  --bc-cyan-bright: #67e8f9;
+  --bc-blue: #3b82f6;
+  --bc-indigo: #6366f1;
+  --bc-accent-soft: rgba(56, 189, 248, 0.12);
+  --bc-accent-softer: rgba(56, 189, 248, 0.06);
+
+  /* Semantic Status */
+  --bc-success: #34d399;
+  --bc-success-bg: rgba(52, 211, 153, 0.12);
+  --bc-success-border: rgba(52, 211, 153, 0.32);
+
+  --bc-warn: #fbbf24;
+  --bc-warn-bg: rgba(251, 191, 36, 0.12);
+  --bc-warn-border: rgba(251, 191, 36, 0.32);
+
+  --bc-danger: #f87171;
+  --bc-danger-bg: rgba(248, 113, 113, 0.12);
+  --bc-danger-border: rgba(248, 113, 113, 0.32);
+
+  /* Shadows & Glows */
+  --bc-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --bc-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --bc-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+  --bc-glow-cyan: 0 0 28px rgba(56, 189, 248, 0.22);
+  --bc-glow-btn: 0 8px 26px rgba(56, 189, 248, 0.34);
+
+  /* Fonts */
+  --bc-font-sans: 'Outfit', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  --bc-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Layout & Radii */
+  --bc-container: 1220px;
+  --bc-nav-height: 76px;
+  --bc-radius-xs: 6px;
+  --bc-radius-sm: 10px;
+  --bc-radius-md: 16px;
+  --bc-radius-lg: 22px;
+  --bc-radius-pill: 999px;
+
+  /* Motion */
+  --bc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bc-dur-fast: 160ms;
+  --bc-dur-base: 260ms;
+  --bc-dur-slow: 520ms;
+
+  /* Committee Role Colors */
+  --role-owner: #fbbf24;
+  --role-ops: #38bdf8;
+  --role-dev: #a78bfa;
+  --role-web: #67e8f9;
+  --role-pvp: #f87171;
+  --role-ysm: #f472b6;
+  --role-arch: #34d399;
+  --role-rpg: #fb923c;
+  --role-plan: #60a5fa;
+  --role-luguan: #c084fc;
+  --role-agent: #2dd4bf;
+  --role-mascot: #f9a8d4;
+}

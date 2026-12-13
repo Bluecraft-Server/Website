@@ -1,0 +1,73 @@
+{
+  "overview": [
+    { "value": "4 台", "label": "自建物理节点" },
+    { "value": "448 GB", "label": "集群总内存" },
+    { "value": "132 GB", "label": "GPU 总显存" },
+    { "value": "43 TB+", "label": "企业级高速存储" }
+  ],
+  "nodes": [
+    {
+      "id": "main",
+      "tag": "Node 01 · 核心节点",
+      "tagIcon": "bi-server",
+      "icon": "bi-cpu",
+      "title": "主服务器",
+      "model": "高性能游戏主服 & 本地大模型节点",
+      "specs": [
+        { "key": "CPU", "icon": "bi-cpu", "val": "AMD Ryzen 9 5950X" },
+        { "key": "RAM", "icon": "bi-memory", "val": "128GB" },
+        { "key": "GPU", "icon": "bi-gpu-card", "val": "NVIDIA TITAN V 12GB × 2" }
+      ],
+      "role": "承载 Bluecraft 核心服务端稳定运行，双路 TITAN V 显卡为本地 Qwen 4 35B 大语言模型提供推理算力支持。",
+      "chips": ["核心游戏服", "Qwen 4 35B", "双卡 TITAN V"]
+    },
+    {
+      "id": "storage",
+      "tag": "Node 02 · 存储节点",
+      "tagIcon": "bi-hdd-stack",
+      "icon": "bi-hdd-stack",
+      "title": "存储服务器",
+      "model": "戴尔 PowerEdge R340",
+      "specs": [
+        { "key": "CPU", "icon": "bi-cpu", "val": "Intel Xeon E-2134" },
+        { "key": "RAM", "icon": "bi-memory", "val": "32GB" },
+        { "key": "SSD", "icon": "bi-device-hdd", "val": "Intel S3610 800GB MLC 企业级固态" },
+        { "key": "HDD", "icon": "bi-hdd", "val": "西数 HC530 14TB × 2 + HA710 10TB × 1（企业级氦气盘）" }
+      ],
+      "role": "基于企业级机架平台与 MLC 固态 + 氦气机械盘组合，为服务器存档、备份、镜像与资源文件提供高可靠数据存储。",
+      "chips": ["PowerEdge R340", "企业级 MLC", "38TB 氦气盘阵列"]
+    },
+    {
+      "id": "agent",
+      "tag": "Node 03 · Agent 节点",
+      "tagIcon": "bi-robot",
+      "icon": "bi-robot",
+      "title": "Agent 服务器",
+      "model": "戴尔 Precision 5820",
+      "specs": [
+        { "key": "CPU", "icon": "bi-cpu", "val": "Intel Core i9-7900X" },
+        { "key": "RAM", "icon": "bi-memory", "val": "32GB" },
+        { "key": "GPU", "icon": "bi-gpu-card", "val": "NVIDIA GTX TITAN X 12GB" },
+        { "key": "SSD", "icon": "bi-device-hdd", "val": "Intel 傲腾 900P 280GB" }
+      ],
+      "role": "运行多个智能 Agent 协助管理服务器日常运行，并在 QQ 群内陪伴玩家、提供情绪价值；可联动调度主服务器的 Qwen 4 模型整理 Agent 兴趣点，并调用本地 GTX TITAN X 完成 TTS 语音合成。",
+      "chips": ["多 Agent 运维", "QQ 群互动", "Qwen 4 联动", "TTS 语音合成"]
+    },
+    {
+      "id": "ai",
+      "tag": "Node 04 · 算力节点",
+      "tagIcon": "bi-lightning-charge",
+      "icon": "bi-gpu-card",
+      "title": "AI 算力服务器",
+      "model": "泰安 sTRX4/SP3 平台",
+      "specs": [
+        { "key": "CPU", "icon": "bi-cpu", "val": "AMD EPYC 7352" },
+        { "key": "RAM", "icon": "bi-memory", "val": "256GB" },
+        { "key": "GPU", "icon": "bi-gpu-card", "val": "双路 RTX 4090 48GB（共 96GB 显存）" },
+        { "key": "SSD", "icon": "bi-device-hdd", "val": "Lexar 4TB" }
+      ],
+      "role": "提供澎湃本地多模态算力，为 Agent 驱动本地视频生成与 NoobAI 图像生成服务，同时支持小规模模型推理与训练任务。",
+      "chips": ["双路 RTX 4090 48G", "本地视频生成", "NoobAI 生图", "模型推理与训练"]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+---
+import { Home, Radio } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 - 页面未找到 | Bluecraft Server"
+  description="这个地方很奇怪，我们换个地方吧老师！"
+  currentPath="/404"
+  solidNavbar={true}
+  showBgm={false}
+>
+  <section class="bc-section bc-notfound">
+    <div class="bc-container bc-notfound-inner">
+      <div class="bc-notfound-visual">
+        <picture>
+          <source srcset="/images/mascot/kizuna.webp" type="image/webp" />
+          <img src="/images/mascot/kizuna.png" alt="Bluecraft 看板娘 绊" width="320" height="436" />
+        </picture>
+      </div>
+
+      <div class="bc-notfound-content">
+        <h1 class="bc-notfound-code">404</h1>
+        <p class="bc-notfound-msg">这个地方很奇怪，我们换个地方吧老师！</p>
+        <p class="bc-notfound-sub">
+          你访问的区块似乎尚未加载或已经搬迁。点击下方按钮可以立刻回到 Bluecraft 主页，或者查看服务器实时状态。
+        </p>
+        <div class="bc-notfound-actions">
+          <a class="bc-btn bc-btn-primary" href="/">
+            <Home size={16} aria-hidden="true" />
+            <span>返回主页面</span>
+          </a>
+          <a class="bc-btn bc-btn-outline" href="/#servers">
+            <Radio size={16} aria-hidden="true" />
+            <span>查看服务器状态</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bc-notfound {
+    min-height: calc(100svh - 140px);
+    padding-top: calc(var(--bc-nav-height) + 48px);
+    display: flex;
+    align-items: center;
+    background: var(--bc-bg);
+  }
+
+  .bc-notfound-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+    max-width: 920px;
+  }
+
+  .bc-notfound-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .bc-notfound-visual img {
+    width: 100%;
+    max-width: 290px;
+    height: auto;
+    filter: drop-shadow(0 20px 32px rgba(56, 189, 248, 0.25));
+    animation: bcFloat 6s ease-in-out infinite;
+  }
+
+  .bc-notfound-code {
+    margin: 4px 0 12px;
+    font-family: var(--bc-font-mono);
+    font-size: clamp(64px, 10vw, 112px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-notfound-msg {
+    margin: 0 0 10px;
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 700;
+    color: var(--bc-ink);
+  }
+
+  .bc-notfound-sub {
+    margin: 0 0 26px;
+    font-size: 15px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.75;
+  }
+
+  .bc-notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .bc-notfound-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .bc-notfound-actions {
+      justify-content: center;
+    }
+  }
+</style>

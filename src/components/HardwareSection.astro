@@ -1,0 +1,246 @@
+---
+import { Server, HardDrive, Bot, Zap, Cpu, CircuitBoard, Disc3 } from '@lucide/astro';
+import hardware from '../data/hardware.json';
+---
+
+<section class="bc-section bc-section--alt" id="hardware">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">纯自有物理机集群架构</h2>
+      <p class="bc-section-subtitle">
+        告别超售云服务器与卡顿限制。Bluecraft 全部业务运行于纯自有企业级物理机集群，兼顾高主频游戏运算、海量冷热存储与本地多模态 AI 算力。
+      </p>
+    </div>
+
+    <!-- Cluster Aggregate KPI Strip -->
+    <div class="bc-hw-overview bc-reveal">
+      {hardware.overview.map((stat, idx) => (
+        <div class="bc-card bc-hud-frame bc-hw-kpi">
+          <span class="bc-hw-kpi-idx">METRIC // 0{idx + 1}</span>
+          <strong class="bc-hw-kpi-val">{stat.value}</strong>
+          <span class="bc-hw-kpi-label">{stat.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Physical Nodes 2x2 Grid -->
+    <div class="bc-hw-grid bc-reveal">
+      {hardware.nodes.map((node) => (
+        <article class={`bc-card bc-card--interactive bc-hw-node bc-hw-node--${node.id}`}>
+          <div class="bc-hw-node-head">
+            <div class="bc-hw-node-icon" aria-hidden="true">
+              {node.id === 'main' && <Server size={20} />}
+              {node.id === 'storage' && <HardDrive size={20} />}
+              {node.id === 'agent' && <Bot size={20} />}
+              {node.id === 'ai' && <Zap size={20} />}
+              {!['main', 'storage', 'agent', 'ai'].includes(node.id) && <Server size={20} />}
+            </div>
+            <div>
+              <span class="bc-hw-node-tag">{node.tag.replace(/\s*·\s*/g, ' / ')}</span>
+              <h3>{node.title}</h3>
+              <p class="bc-hw-node-model">{node.model}</p>
+            </div>
+          </div>
+
+          <dl class="bc-hw-specs">
+            {node.specs.map((spec) => (
+              <div class="bc-hw-spec-row">
+                <dt>
+                  {spec.key.toUpperCase() === 'CPU' || spec.key.includes('处理') ? (
+                    <Cpu size={13} aria-hidden="true" />
+                  ) : ['RAM', 'GPU'].includes(spec.key.toUpperCase()) || spec.key.includes('内存') || spec.key.includes('显卡') ? (
+                    <CircuitBoard size={13} aria-hidden="true" />
+                  ) : (
+                    <Disc3 size={13} aria-hidden="true" />
+                  )}
+                  <span>{spec.key}</span>
+                </dt>
+                <dd>{spec.val}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="bc-hw-role">{node.role}</p>
+
+          <div class="bc-hw-chips">
+            {node.chips.map((chip) => (
+              <span>{chip}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-hw-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .bc-hw-kpi {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bc-hw-kpi-idx {
+    font-family: var(--bc-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-hw-kpi-val {
+    font-family: var(--bc-font-mono);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-hw-kpi-label {
+    font-size: 13.5px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-hw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .bc-hw-node {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bc-hw-node-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+
+  .bc-hw-node-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--bc-radius-sm);
+    background: var(--bc-accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--bc-cyan-bright);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bc-hw-node-tag {
+    display: block;
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--bc-cyan);
+    margin-bottom: 3px;
+  }
+
+  .bc-hw-node-head h3 {
+    margin: 0 0 3px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .bc-hw-node-model {
+    margin: 0;
+    font-size: 13px;
+    color: var(--bc-ink-muted);
+  }
+
+  .bc-hw-specs {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.72);
+    border: 1px solid var(--bc-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .bc-hw-spec-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    font-size: 13px;
+  }
+
+  .bc-hw-spec-row dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--bc-font-mono);
+    letter-spacing: 0.06em;
+    color: var(--bc-ink-muted);
+    font-weight: 600;
+  }
+
+  .bc-hw-spec-row dt svg {
+    color: var(--bc-cyan);
+    flex-shrink: 0;
+  }
+
+  .bc-hw-spec-row dd {
+    margin: 0;
+    font-family: var(--bc-font-mono);
+    font-size: 12.5px;
+    color: var(--bc-ink);
+  }
+
+  .bc-hw-role {
+    margin: 0 0 16px;
+    font-size: 13.8px;
+    color: var(--bc-ink-secondary);
+    line-height: 1.72;
+    flex: 1;
+  }
+
+  .bc-hw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .bc-hw-chips span {
+    font-family: var(--bc-font-mono);
+    font-size: 11.5px;
+    color: var(--bc-cyan-bright);
+    padding: 4px 10px;
+    border-radius: var(--bc-radius-pill);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+  }
+
+  @media (max-width: 960px) {
+    .bc-hw-overview {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bc-hw-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bc-hw-spec-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

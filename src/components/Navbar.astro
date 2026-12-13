@@ -1,0 +1,556 @@
+---
+import { Menu, X, Copy, ShieldAlert } from '@lucide/astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+  solid?: boolean;
+}
+
+const { currentPath = '/', solid = false } = Astro.props;
+const isHome = currentPath === '/';
+---
+
+<header class={`bc-nav ${solid ? 'is-scrolled' : ''}`} id="bcNavbar" data-is-home={String(isHome)}>
+  <div class="bc-nav-progress" id="bcNavProgress" aria-hidden="true"></div>
+
+  <div class="bc-container bc-nav-inner">
+    <a class="bc-brand" href="/" aria-label="Bluecraft 主页">
+      <img src="/images/BluecraftLogo.svg" alt="Bluecraft Logo" width="32" height="32" />
+      <div class="bc-brand-text">
+        <span class="bc-brand-name">BLUECRAFT</span>
+        <span class="bc-brand-sub">SERVER // 2024–2026</span>
+      </div>
+    </a>
+
+    <nav class="bc-nav-links" aria-label="主导航">
+      {SITE.navItems.map((item) => {
+        const isDanger = 'danger' in item && item.danger;
+        const isActive = isDanger ? currentPath === item.href : false;
+        return (
+          <a
+            href={item.href}
+            class={`bc-nav-link ${isDanger ? 'is-danger' : ''} ${isActive ? 'is-active' : ''}`}
+            data-section-id={item.sectionId}
+          >
+            {isDanger && <ShieldAlert size={14} aria-hidden="true" />}
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="bc-nav-actions">
+      <a class="bc-status-pill" href="/#servers" id="bcNavStatus" title="查看服务器实时状态">
+        <span class="bc-dot is-loading" id="bcNavStatusDot"></span>
+        <span class="bc-status-pill-text" id="bcNavStatusText">检测中…</span>
+      </a>
+
+      <button
+        class="bc-nav-copy"
+        type="button"
+        data-copy-text={SITE.server.address}
+        data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+        title={`点击复制 ${SITE.server.address}`}
+      >
+        <Copy size={14} aria-hidden="true" />
+        <span>复制 IP</span>
+      </button>
+
+      <button
+        class="bc-nav-burger"
+        id="bcNavBurger"
+        type="button"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="bcMobileDrawer"
+      >
+        <Menu size={20} class="icon-menu" aria-hidden="true" />
+        <X size={20} class="icon-close" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="bc-drawer" id="bcMobileDrawer" aria-hidden="true">
+  <div class="bc-drawer-backdrop" id="bcDrawerBackdrop"></div>
+  <div class="bc-drawer-panel" role="dialog" aria-label="移动导航菜单">
+    <div class="bc-drawer-head">
+      <span class="bc-drawer-title">NAVIGATION // MENU</span>
+      <button class="bc-drawer-close" id="bcDrawerClose" type="button" aria-label="关闭菜单">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="bc-drawer-links">
+      {SITE.navItems.map((item) => {
+        const isDanger = 'danger' in item && item.danger;
+        return (
+          <a
+            href={item.href}
+            class={`bc-drawer-link ${isDanger ? 'is-danger' : ''}`}
+            data-drawer-link
+          >
+            <span>{item.label}</span>
+            <span class="bc-drawer-code">{item.sectionId.toUpperCase()}</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="bc-drawer-foot">
+      <button
+        class="bc-btn bc-btn-primary bc-drawer-cta"
+        type="button"
+        data-copy-text={SITE.server.address}
+        data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+      >
+        <Copy size={16} aria-hidden="true" />
+        复制服务器 IP
+      </button>
+      <a class="bc-btn bc-btn-outline bc-drawer-cta" href={SITE.links.qqGroup} target="_blank" rel="noopener noreferrer">
+        加入官方 QQ 群 ({SITE.links.qqGroupNumber})
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bc-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    height: var(--bc-nav-height);
+    display: flex;
+    align-items: center;
+    background: rgba(5, 8, 17, 0.35);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      background-color 240ms var(--bc-ease),
+      border-color 240ms var(--bc-ease),
+      box-shadow 240ms var(--bc-ease),
+      height 240ms var(--bc-ease);
+  }
+
+  .bc-nav.is-scrolled {
+    height: 66px;
+    background: var(--bc-glass-strong);
+    border-bottom-color: var(--bc-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+
+  .bc-nav-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--bc-cyan);
+    box-shadow: 0 0 12px var(--bc-cyan);
+    pointer-events: none;
+    transition: width 80ms linear;
+  }
+
+  .bc-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .bc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+
+  .bc-brand img {
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
+  }
+
+  .bc-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .bc-brand-name {
+    font-family: var(--bc-font-sans);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--bc-ink);
+  }
+
+  .bc-brand-sub {
+    font-family: var(--bc-font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--bc-cyan);
+    opacity: 0.85;
+  }
+
+  .bc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--bc-radius-pill);
+    background: rgba(13, 22, 41, 0.56);
+    border: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: var(--bc-radius-pill);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--bc-ink-secondary);
+    transition:
+      color var(--bc-dur-fast) ease,
+      background-color var(--bc-dur-fast) ease;
+  }
+
+  .bc-nav-link:hover {
+    color: var(--bc-ink);
+    background: rgba(56, 189, 248, 0.1);
+  }
+
+  .bc-nav-link.is-active {
+    color: var(--bc-cyan-bright);
+    background: rgba(56, 189, 248, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
+  }
+
+  .bc-nav-link.is-danger {
+    color: #fca5a5;
+  }
+
+  .bc-nav-link.is-danger:hover,
+  .bc-nav-link.is-danger.is-active {
+    color: #fecaca;
+    background: var(--bc-danger-bg);
+    box-shadow: inset 0 0 0 1px var(--bc-danger-border);
+  }
+
+  .bc-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .bc-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: var(--bc-radius-pill);
+    background: rgba(13, 22, 41, 0.72);
+    border: 1px solid var(--bc-border);
+    font-family: var(--bc-font-mono);
+    font-size: 12px;
+    color: var(--bc-ink-secondary);
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .bc-status-pill:hover {
+    border-color: var(--bc-border-strong);
+    color: var(--bc-ink);
+    background: rgba(18, 31, 58, 0.85);
+  }
+
+  .bc-nav-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--bc-radius-pill);
+    border: 1px solid rgba(103, 232, 249, 0.4);
+    background: var(--bc-cyan);
+    color: #04101f;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.3);
+    transition: transform 160ms var(--bc-ease), filter 160ms ease;
+  }
+
+  .bc-nav-copy:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .bc-nav-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--bc-radius-sm);
+    border: 1px solid var(--bc-border);
+    background: rgba(13, 22, 41, 0.75);
+    color: var(--bc-ink);
+    cursor: pointer;
+  }
+
+  .bc-nav-burger .icon-close {
+    display: none;
+  }
+
+  .bc-nav-burger[aria-expanded='true'] .icon-menu {
+    display: none;
+  }
+
+  .bc-nav-burger[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  /* Mobile Drawer */
+  .bc-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms var(--bc-ease);
+  }
+
+  .bc-drawer.is-open {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .bc-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .bc-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    background: #080f1f;
+    border-left: 1px solid var(--bc-border-strong);
+    box-shadow: -20px 0 48px rgba(0, 0, 0, 0.6);
+    transform: translateX(100%);
+    transition: transform 260ms var(--bc-ease);
+  }
+
+  .bc-drawer.is-open .bc-drawer-panel {
+    transform: translateX(0);
+  }
+
+  .bc-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--bc-border);
+  }
+
+  .bc-drawer-title {
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--bc-cyan);
+  }
+
+  .bc-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--bc-radius-xs);
+    border: 1px solid var(--bc-border);
+    background: transparent;
+    color: var(--bc-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .bc-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 18px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .bc-drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: var(--bc-radius-sm);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bc-ink);
+    border: 1px solid transparent;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .bc-drawer-link:hover {
+    background: var(--bc-accent-soft);
+    border-color: var(--bc-border);
+  }
+
+  .bc-drawer-link.is-danger {
+    color: #fca5a5;
+  }
+
+  .bc-drawer-code {
+    font-family: var(--bc-font-mono);
+    font-size: 10px;
+    color: var(--bc-ink-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .bc-drawer-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--bc-border);
+  }
+
+  .bc-drawer-cta {
+    width: 100%;
+  }
+
+  @media (max-width: 1080px) {
+    .bc-nav-links {
+      display: none;
+    }
+
+    .bc-nav-burger {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .bc-nav-copy {
+      display: none;
+    }
+
+    .bc-brand-sub {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import type { ServerStatusSnapshot } from '../lib/serverStatus';
+
+  const navbar = document.getElementById('bcNavbar');
+  const progress = document.getElementById('bcNavProgress');
+  const statusDot = document.getElementById('bcNavStatusDot');
+  const statusText = document.getElementById('bcNavStatusText');
+  const burger = document.getElementById('bcNavBurger');
+  const drawer = document.getElementById('bcMobileDrawer');
+  const drawerClose = document.getElementById('bcDrawerClose');
+  const drawerBackdrop = document.getElementById('bcDrawerBackdrop');
+
+  // Scroll state & progress bar
+  const isHome = navbar?.dataset.isHome === 'true';
+
+  function updateScrollUI() {
+    const scrollY = window.scrollY;
+    if (navbar && isHome) {
+      navbar.classList.toggle('is-scrolled', scrollY > 32);
+    }
+    if (progress) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)) : 0;
+      progress.style.width = `${pct}%`;
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  // Active section spy on Home
+  if (isHome) {
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.bc-nav-link[data-section-id]'));
+    const sectionMap = navLinks
+      .map((link) => {
+        const id = link.dataset.sectionId || '';
+        const section = document.getElementById(id);
+        return section ? { id, link, section } : null;
+      })
+      .filter((x): x is { id: string; link: HTMLAnchorElement; section: HTMLElement } => Boolean(x));
+
+    if (sectionMap.length > 0) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.id;
+              navLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.sectionId === activeId));
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+      );
+      sectionMap.forEach((item) => spy.observe(item.section));
+    }
+  }
+
+  // Live Status Listener
+  window.addEventListener('bc:server-status', (event) => {
+    const detail = (event as CustomEvent<ServerStatusSnapshot>).detail;
+    if (!detail || !statusDot || !statusText) return;
+    statusDot.classList.remove('is-loading', 'is-online', 'is-offline');
+    if (detail.online) {
+      statusDot.classList.add('is-online');
+      statusText.textContent = `在线 ${detail.playersOnline}/${detail.playersMax}`;
+    } else {
+      statusDot.classList.add('is-offline');
+      statusText.textContent = '离线 / 维护';
+    }
+  });
+
+  // Mobile Drawer
+  function setDrawerOpen(open: boolean) {
+    if (!drawer || !burger) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  burger?.addEventListener('click', () => {
+    const isOpen = drawer?.classList.contains('is-open');
+    setDrawerOpen(!isOpen);
+  });
+
+  drawerClose?.addEventListener('click', () => setDrawerOpen(false));
+  drawerBackdrop?.addEventListener('click', () => setDrawerOpen(false));
+  document.querySelectorAll('[data-drawer-link]').forEach((link) => {
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
+      setDrawerOpen(false);
+    }
+  });
+</script>

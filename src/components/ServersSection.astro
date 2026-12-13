@@ -1,0 +1,497 @@
+---
+import {
+  Radio,
+  Wrench,
+  CheckCircle2,
+  Copy,
+  MessageSquare,
+  RefreshCw,
+  ExternalLink,
+  Activity,
+  Users,
+  Cpu,
+  Clock,
+} from '@lucide/astro';
+import { SITE } from '../data/site';
+
+const serverTypes = [
+  {
+    id: 'survival',
+    badge: '运行中',
+    badgeTone: 'live',
+    tag: '推荐 / 生存与工业',
+    title: '主要生存服务器',
+    subtitle: '适合生存建造、自动化产线与模组探索玩家',
+    features: [
+      '长期稳定运营，不轻易换档',
+      '合理限制极少数破坏平衡/卡服物品',
+      '内置材料商店，开荒过渡更丝滑',
+      '工业党福音：机械动力 / Mekanism / AE2 等',
+    ],
+    ctaLabel: '复制主服地址',
+    copyIp: true,
+  },
+  {
+    id: 'pvp',
+    badge: '开发中',
+    badgeTone: 'dev',
+    tag: '竞技 / 多模式对抗',
+    title: 'PVP 竞技服务器',
+    subtitle: '面向热爱枪械对抗与战术竞技的 PVP 玩家',
+    features: [
+      '搜寻与爆破（核心对抗玩法）',
+      '冲锋团队竞技（开发中）',
+      '据点争夺模式（开发中）',
+      '生化感染模式（开发中）',
+    ],
+    ctaLabel: '进群关注测试进度',
+    copyIp: false,
+  },
+];
+---
+
+<section class="bc-section bc-section--alt" id="servers">
+  <div class="bc-container">
+    <div class="bc-section-head bc-reveal">
+      <h2 class="bc-section-title">服务器分区与实时遥测</h2>
+      <p class="bc-section-subtitle">
+        清晰分区满足不同玩法偏好，下方提供实时在线人数、服务端版本与连接状态监测。
+      </p>
+    </div>
+
+    <!-- Server Type Cards -->
+    <div class="bc-server-grid bc-reveal">
+      {serverTypes.map((srv) => (
+        <article class={`bc-card bc-card--interactive bc-srv-card bc-srv-${srv.id}`}>
+          <div class="bc-srv-head">
+            <div>
+              <span class="bc-srv-tag">{srv.tag}</span>
+              <h3>{srv.title}</h3>
+              <p class="bc-srv-sub">{srv.subtitle}</p>
+            </div>
+            <span class={`bc-srv-badge bc-srv-badge--${srv.badgeTone}`}>
+              {srv.badgeTone === 'live' ? <Radio size={13} aria-hidden="true" /> : <Wrench size={13} aria-hidden="true" />}
+              <span>{srv.badge}</span>
+            </span>
+          </div>
+
+          <ul class="bc-srv-list">
+            {srv.features.map((feat) => (
+              <li>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="bc-srv-foot">
+            {srv.copyIp ? (
+              <button
+                class="bc-btn bc-btn-primary"
+                type="button"
+                data-copy-text={SITE.server.address}
+                data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+              >
+                <Copy size={16} aria-hidden="true" />
+                <span>{srv.ctaLabel}</span>
+              </button>
+            ) : (
+              <a
+                class="bc-btn bc-btn-outline"
+                href={SITE.links.qqGroup}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageSquare size={16} aria-hidden="true" />
+                <span>{srv.ctaLabel}</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Tactical Telemetry Dashboard -->
+    <div
+      class="bc-card bc-hud-frame bc-telemetry bc-reveal"
+      id="serverStatus"
+      data-server-ip={SITE.server.host}
+      data-server-port={SITE.server.port}
+    >
+      <div class="bc-telemetry-top">
+        <div class="bc-telemetry-title">
+          <span class="bc-dot is-loading" id="bcBoardDot"></span>
+          <div>
+            <h3>实时服务器状态 // LIVE TELEMETRY</h3>
+            <div class="bc-telemetry-addr">
+              <code>{SITE.server.address}</code>
+              <button
+                class="bc-mini-copy"
+                type="button"
+                data-copy-text={SITE.server.address}
+                data-copy-success={`已复制服务器地址：${SITE.server.address}`}
+                aria-label="复制服务器地址"
+              >
+                <Copy size={13} aria-hidden="true" />
+                <span>复制</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-telemetry-actions">
+          <button class="bc-btn bc-btn-ghost bc-btn-sm" id="bcStatusRefresh" type="button">
+            <RefreshCw size={14} aria-hidden="true" />
+            <span>刷新状态</span>
+          </button>
+          <a
+            class="bc-btn bc-btn-outline bc-btn-sm"
+            href={SITE.server.statusPageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>完整监测</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="bc-telemetry-grid">
+        <div class="bc-metric-box">
+          <span class="bc-metric-label"><Activity size={14} aria-hidden="true" /> 运行状态</span>
+          <strong class="bc-metric-val" id="bcStatState">检测中…</strong>
+        </div>
+        <div class="bc-metric-box">
+          <span class="bc-metric-label"><Users size={14} aria-hidden="true" /> 在线人数</span>
+          <strong class="bc-metric-val" id="bcStatPlayers">-- / --</strong>
+        </div>
+        <div class="bc-metric-box">
+          <span class="bc-metric-label"><Cpu size={14} aria-hidden="true" /> 服务端版本</span>
+          <strong class="bc-metric-val" id="bcStatVersion">--</strong>
+        </div>
+        <div class="bc-metric-box">
+          <span class="bc-metric-label"><Clock size={14} aria-hidden="true" /> 探针响应</span>
+          <strong class="bc-metric-val" id="bcStatLatency">-- ms</strong>
+        </div>
+      </div>
+
+      <div class="bc-telemetry-foot">
+        <span class="bc-motd-label">MOTD //</span>
+        <span class="bc-motd-text" id="bcStatMotd">正在向远程状态节点请求数据…</span>
+        <span class="bc-checked-at" id="bcStatChecked"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc-server-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+
+  .bc-srv-card {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bc-srv-survival {
+    border-color: rgba(56, 189, 248, 0.28);
+    background: rgba(13, 25, 48, 0.86);
+  }
+
+  .bc-srv-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .bc-srv-tag {
+    display: inline-block;
+    font-family: var(--bc-font-mono);
+    font-size: 11.5px;
+    color: var(--bc-cyan);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .bc-srv-head h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--bc-ink);
+  }
+
+  .bc-srv-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-srv-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--bc-radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .bc-srv-badge--live {
+    color: var(--bc-success);
+    background: var(--bc-success-bg);
+    border: 1px solid var(--bc-success-border);
+  }
+
+  .bc-srv-badge--dev {
+    color: var(--bc-warn);
+    background: var(--bc-warn-bg);
+    border: 1px solid var(--bc-warn-border);
+  }
+
+  .bc-srv-list {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .bc-srv-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--bc-ink-secondary);
+  }
+
+  .bc-srv-list svg {
+    color: var(--bc-cyan);
+    flex-shrink: 0;
+  }
+
+  /* Telemetry Dashboard */
+  .bc-telemetry {
+    padding: 24px 26px;
+  }
+
+  .bc-telemetry-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--bc-border-subtle);
+    margin-bottom: 18px;
+  }
+
+  .bc-telemetry-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .bc-telemetry-title h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .bc-telemetry-addr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .bc-telemetry-addr code {
+    font-size: 13.5px;
+    color: var(--bc-cyan-bright);
+  }
+
+  .bc-mini-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: var(--bc-radius-xs);
+    border: 1px solid var(--bc-border);
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--bc-ink);
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .bc-mini-copy:hover {
+    border-color: var(--bc-cyan-bright);
+    background: rgba(56, 189, 248, 0.22);
+  }
+
+  .bc-telemetry-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bc-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .bc-metric-box {
+    padding: 14px 16px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.68);
+    border: 1px solid var(--bc-border-subtle);
+  }
+
+  .bc-metric-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--bc-ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .bc-metric-val {
+    display: block;
+    font-family: var(--bc-font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bc-metric-val.is-online {
+    color: var(--bc-success);
+  }
+
+  .bc-metric-val.is-offline {
+    color: var(--bc-danger);
+  }
+
+  .bc-telemetry-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: var(--bc-radius-sm);
+    background: rgba(5, 10, 22, 0.55);
+    border: 1px solid var(--bc-border-subtle);
+    font-size: 13px;
+  }
+
+  .bc-motd-label {
+    font-family: var(--bc-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bc-cyan);
+    letter-spacing: 0.1em;
+  }
+
+  .bc-motd-text {
+    color: var(--bc-ink-secondary);
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .bc-checked-at {
+    font-family: var(--bc-font-mono);
+    font-size: 11.5px;
+    color: var(--bc-ink-muted);
+  }
+
+  @media (max-width: 880px) {
+    .bc-server-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bc-telemetry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bc-telemetry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { queryServerStatus, broadcastServerStatus, type ServerStatusSnapshot } from '../lib/serverStatus';
+
+  const board = document.getElementById('serverStatus');
+  const dotEl = document.getElementById('bcBoardDot');
+  const stateEl = document.getElementById('bcStatState');
+  const playersEl = document.getElementById('bcStatPlayers');
+  const versionEl = document.getElementById('bcStatVersion');
+  const latencyEl = document.getElementById('bcStatLatency');
+  const motdEl = document.getElementById('bcStatMotd');
+  const checkedEl = document.getElementById('bcStatChecked');
+  const refreshBtn = document.getElementById('bcStatusRefresh') as HTMLButtonElement | null;
+
+  function renderTelemetry(data: ServerStatusSnapshot) {
+    if (dotEl) {
+      dotEl.classList.remove('is-loading', 'is-online', 'is-offline');
+      dotEl.classList.add(data.online ? 'is-online' : 'is-offline');
+    }
+    if (stateEl) {
+      stateEl.textContent = data.online ? 'ONLINE / 运行中' : 'OFFLINE / 维护中';
+      stateEl.classList.toggle('is-online', data.online);
+      stateEl.classList.toggle('is-offline', !data.online);
+    }
+    if (playersEl) {
+      playersEl.textContent = data.online ? `${data.playersOnline} / ${data.playersMax}` : '0 / --';
+    }
+    if (versionEl) {
+      versionEl.textContent = data.version || '--';
+    }
+    if (latencyEl) {
+      latencyEl.textContent = data.latencyMs !== null ? `${data.latencyMs} ms` : '-- ms';
+    }
+    if (motdEl) {
+      motdEl.textContent = data.motd;
+    }
+    if (checkedEl) {
+      checkedEl.textContent = `更新于 ${data.checkedAt}`;
+    }
+  }
+
+  window.addEventListener('bc:server-status', (event) => {
+    const detail = (event as CustomEvent<ServerStatusSnapshot>).detail;
+    if (detail) renderTelemetry(detail);
+  });
+
+  refreshBtn?.addEventListener('click', async () => {
+    const host = board?.dataset.serverIp;
+    const port = Number(board?.dataset.serverPort || '25565');
+    if (!host) return;
+    refreshBtn.disabled = true;
+    if (dotEl) {
+      dotEl.classList.remove('is-online', 'is-offline');
+      dotEl.classList.add('is-loading');
+    }
+    const snapshot = await queryServerStatus(host, port, true);
+    broadcastServerStatus(snapshot);
+    refreshBtn.disabled = false;
+  });
+</script>
